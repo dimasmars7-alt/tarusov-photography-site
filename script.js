@@ -120,6 +120,7 @@ function renderGallery() {
     const card = document.createElement('figure');
     card.className = `gallery-card ${offset === 0 ? 'current' : offset === -1 ? 'prev' : offset === 1 ? 'next' : offset < 0 ? 'far-prev' : 'far-next'}`;
     card.classList.add('gallery-entering');
+    if (offset === 0 && item.src.endsWith('/_DSF0777.jpg')) card.classList.add('studio-woman-frame');
     if (total === 1) card.classList.add('current');
     const img = document.createElement('img');
     img.alt = item.alt;
