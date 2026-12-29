@@ -79,11 +79,16 @@ function renderGallery() {
     card.className = `gallery-card ${offset === 0 ? 'current' : offset === -1 ? 'prev' : offset === 1 ? 'next' : offset < 0 ? 'far-prev' : 'far-next'}`;
     if (total === 1) card.classList.add('current');
     const img = document.createElement('img');
-    img.src = item.src;
     img.alt = item.alt;
     img.draggable = false;
+    const updateOrientation = () => {
+      card.classList.toggle('landscape', img.naturalWidth > img.naturalHeight);
+    };
+    img.addEventListener('load', updateOrientation);
+    img.src = item.src;
     card.append(img);
     galleryTrack.append(card);
+    if (img.complete && img.naturalWidth) updateOrientation();
   });
   portfolioTitle.textContent = `Портфолио: ${set.label}`;
   galleryStage.setAttribute('aria-label', `Кадры направления «${set.label}». Используйте стрелки для переключения`);
