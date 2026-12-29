@@ -520,3 +520,8 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
   .viewer-image,.gallery-card img,.viewer-close,.viewer-arrow,.viewer-hint{transition:none!important}
   .viewer-image.is-changing,.gallery-card.gallery-entering img{opacity:1!important;transform:none!important;filter:none!important}
 }
+
+
+/* Let clicks on the empty viewer area reach the dialog backdrop */
+.viewer-frame{pointer-events:none}
+.viewer-image,.viewer-caption{pointer-events:auto}
