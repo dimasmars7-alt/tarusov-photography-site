@@ -231,15 +231,43 @@ function moveGallery(direction, automatic = false) {
   if (!automatic) pauseFeaturedAutoplayForInteraction();
 }
 
+const boatDetail = document.querySelector('#boat-detail');
+const boatDirectionButton = document.querySelector('[data-portfolio-category="boat"]');
+
+function setBoatDetailOpen(isOpen) {
+  boatDetail.classList.toggle('is-open', isOpen);
+  boatDetail.setAttribute('aria-hidden', String(!isOpen));
+  boatDetail.toggleAttribute('inert', !isOpen);
+  boatDirectionButton.setAttribute('aria-expanded', String(isOpen));
+}
+
 document.querySelectorAll('[data-portfolio-category]').forEach((button) => {
   button.addEventListener('click', () => {
-    activeCategory = button.dataset.portfolioCategory;
+    const nextCategory = button.dataset.portfolioCategory;
+    const isRepeatBoatSelection = nextCategory === 'boat' && activeCategory === 'boat';
+    if (isRepeatBoatSelection) {
+      setBoatDetailOpen(!boatDetail.classList.contains('is-open'));
+      return;
+    }
+    activeCategory = nextCategory;
     activeIndex = 0;
     document.querySelectorAll('[data-portfolio-category]').forEach((item) => item.classList.toggle('is-active', item === button));
+    setBoatDetailOpen(nextCategory === 'boat');
     renderGallery();
     updateFeaturedAutoplay();
-    document.querySelector('#portfolio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (nextCategory !== 'boat') {
+      document.querySelector('#portfolio').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    }
   });
+});
+
+document.querySelector('[data-scroll-boat-portfolio]').addEventListener('click', (event) => {
+  event.preventDefault();
+  activeCategory = 'boat';
+  activeIndex = 0;
+  renderGallery();
+  updateFeaturedAutoplay();
+  document.querySelector('#portfolio').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
 });
 
 document.querySelector('.gallery-prev').addEventListener('click', () => moveGallery(-1));
