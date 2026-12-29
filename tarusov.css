@@ -583,3 +583,42 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
   .direction-detail,.direction-detail-button{transition:none!important}
   .direction-detail{transform:none}
 }
+
+
+/* Stable three-row services photo collage */
+.services-collage{
+  display:block;
+  height:clamp(320px,27vw,390px);
+  aspect-ratio:auto;
+  min-width:0;
+  overflow:hidden;
+}
+.services-collage-grid{
+  display:grid;
+  width:100%;
+  height:100%;
+  min-height:0;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  gap:6px;
+}
+.services-collage-photo{
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  max-width:100%;
+  object-fit:cover;
+  object-position:center;
+  border:1px solid #ee762b;
+  border-radius:3px;
+  background:#0b141a;
+}
+.services-collage-photo:nth-child(3){object-position:center 42%}
+@media(max-width:850px){
+  .services-collage{height:clamp(320px,68vw,480px)}
+}
+@media(max-width:380px){
+  .services-collage{height:320px}
+}
