@@ -628,3 +628,7 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
 .services-collage-photo:nth-child(1){object-position:center center}
 .services-collage-photo:nth-child(5){object-position:center 50%}
 .services-collage-photo:nth-child(6){object-position:center 18%}
+
+
+/* Match the original studio portrait framing in the services collage */
+.services-collage-photo:nth-child(6){object-position:center 0%}
