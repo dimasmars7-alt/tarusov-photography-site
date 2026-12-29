@@ -88,87 +88,44 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
   }
 }
 
-/* Generated collage with a closer boat frame and updated portrait */
+/* Services collage as a contained two-column, three-row grid */
 .services-collage{
   position:relative;
-  aspect-ratio:1.6;
+  width:100%;
   min-width:0;
+  height:auto;
+  aspect-ratio:auto;
+  box-sizing:border-box;
   overflow:hidden;
+  padding:6px;
   border:1px solid rgba(217,181,140,.24);
   border-radius:10px;
   background:#0b141a;
   box-shadow:0 16px 36px rgba(0,0,0,.32),0 0 28px rgba(235,103,39,.08);
 }
-.services-collage-image{
-  position:absolute;
-  inset:0;
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-.services-collage-panel{
-  position:absolute;
-  z-index:2;
-  overflow:hidden;
-  border:2px solid #ee762b;
-  border-radius:3px;
-  background:#101a20;
-}
-.services-collage-panel img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.services-collage-panel--boat{
-  left:6.5%;
-  top:1.4%;
-  width:43%;
-  height:28%;
-}
-.services-collage-panel--boat img{
-  object-position:center 64%;
-  transform:scale(1.1);
-}
-.services-collage-panel--walk{
-  left:6.5%;
-  top:69.5%;
-  width:43%;
-  height:30.5%;
-}
-.services-collage-panel--walk img{object-position:center 48%}
-@media(max-width:850px){
-  .services-collage{border-radius:8px}
-}
-.services-collage-business-row{
-  position:absolute;
-  z-index:2;
-  top:30.5%;
-  left:50%;
-  height:38%;
-  width:auto;
-  aspect-ratio:4.02 / 1;
-  transform:translateX(-50%);
+.services-collage-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  align-items:stretch;
-  gap:4px;
-  overflow:hidden;
-  background:#0b141a;
-}
-.services-business-photo{
-  display:block;
-  min-width:0;
+  align-items:center;
+  gap:6px;
   width:100%;
-  height:100%;
-  object-fit:cover;
+}
+.services-collage-photo{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  height:auto;
+  min-width:0;
+  max-width:100%;
+  object-fit:contain;
   object-position:center;
   border:1px solid #ee762b;
   border-radius:3px;
   background:#0b141a;
 }
-
+@media(max-width:380px){
+  .services-collage-grid{grid-template-columns:1fr}
+}
 
 /* Homepage portfolio photo collage */
 .hero{
