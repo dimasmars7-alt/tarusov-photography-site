@@ -141,6 +141,20 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
 @media(max-width:850px){
   .services-collage{border-radius:8px}
 }
+.services-collage-panel--business{
+  top:33.5%;
+  height:30.5%;
+  border-width:1px;
+  background:#0b141a;
+}
+.services-collage-panel--business-performance{left:6.5%;width:43%}
+.services-collage-panel--business-pair{left:50.5%;width:43%}
+.services-collage-panel--business img{
+  object-fit:contain;
+  object-position:center;
+  background:#0b141a;
+}
+
 
 /* Homepage portfolio photo collage */
 .hero{
