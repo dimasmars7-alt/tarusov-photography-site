@@ -9,7 +9,7 @@
 
 /* Оригинальный логотип TARUSOV из файла заказчика */
 .brand-home{display:flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:0}
-.brand-logo{display:block;object-fit:contain;mix-blend-mode:screen}
+.brand-logo{display:block;object-fit:contain;mix-blend-mode:normal}
 .brand-logo-header{width:142px;height:68px}
 .brand-home-footer{width:126px}
 .brand-logo-footer{width:126px;height:90px}
