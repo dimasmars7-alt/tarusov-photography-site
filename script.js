@@ -113,7 +113,7 @@ function renderGallery() {
   const photos = set.photos;
   const total = photos.length;
   galleryTrack.replaceChildren();
-  const slots = total === 1 ? [0] : [-2, -1, 0, 1, 2];
+  const slots = total === 1 ? [0] : [-1, 0, 1];
   slots.forEach((offset) => {
     const index = (activeIndex + offset + total) % total;
     const item = photos[index];
