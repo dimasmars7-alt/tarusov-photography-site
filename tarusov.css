@@ -149,7 +149,7 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:4px;
+  gap:6px;
   overflow:hidden;
   background:#0b141a;
 }
