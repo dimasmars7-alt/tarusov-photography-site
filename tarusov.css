@@ -54,3 +54,16 @@ body{background:linear-gradient(180deg,rgba(5,13,18,.86),rgba(5,13,18,.91)),url(
   .gallery-stage{height:335px}
   .gallery-card{width:clamp(190px,66vw,270px);height:clamp(250px,82vw,330px)}
 }
+
+
+/* Полноширинная обложка и нейтральная водная фактура */
+body{background:linear-gradient(180deg,#07141b 0%,#0b0d0f 52%,#08151b 100%)}
+body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none;opacity:.86;filter:blur(8px);background:radial-gradient(ellipse at 18% 24%,rgba(40,70,80,.34),transparent 42%),radial-gradient(ellipse at 78% 68%,rgba(30,57,68,.38),transparent 46%),repeating-linear-gradient(178deg,transparent 0 42px,rgba(217,181,140,.035) 44px,rgba(217,181,140,.012) 47px,transparent 52px 96px)}
+.hero{height:clamp(470px,49vw,610px);min-height:470px;background:linear-gradient(90deg,rgba(4,14,20,.91) 0%,rgba(4,14,20,.72) 27%,rgba(4,14,20,.16) 58%,rgba(4,14,20,.05) 100%),linear-gradient(112deg,transparent 48%,rgba(200,111,74,.12) 100%),url('https://static.tildacdn.com/tild3333-6463-4734-b435-636263633161/_MG_5132.jpg') center 56%/cover no-repeat,#06131a}
+.hero:after{height:150px;background:radial-gradient(ellipse at 70% 75%,rgba(200,111,74,.12),transparent 38%),linear-gradient(0deg,#0a171e 0%,rgba(10,23,30,.5) 43%,transparent 100%)}
+.hero-copy{margin-top:126px;max-width:460px}
+@media(max-width:850px){
+  body:before{filter:blur(10px);opacity:.74}
+  .hero{height:545px;min-height:545px;background:linear-gradient(180deg,rgba(4,14,20,.82) 0%,rgba(4,14,20,.52) 48%,rgba(4,14,20,.2) 100%),linear-gradient(110deg,rgba(4,14,20,.34),transparent 75%),url('https://static.tildacdn.com/tild3333-6463-4734-b435-636263633161/_MG_5132.jpg') center 56%/cover no-repeat,#06131a}
+  .hero-copy{margin-top:124px;max-width:330px}
+}
