@@ -4,7 +4,9 @@ const portfolio = {
   boat: {
     label: 'Катера и яхты',
     photos: [
-      { src: photo('tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg'), alt: 'Катер на воде в закатном свете' }
+      { src: photo('tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg'), alt: 'Катер на воде в закатном свете' },
+      { src: photo('tild3333-6463-4734-b435-636263633161/_MG_5132.jpg'), alt: 'Катер, кадр из портфолио съёмки на воде' },
+      { src: photo('tild3637-3066-4161-b632-663236346439/_MG_4887.jpg'), alt: 'Катер, кадр из портфолио съёмки на воде' }
     ]
   },
   auto: {
@@ -32,7 +34,10 @@ const portfolio = {
   business: {
     label: 'Коммерческие проекты',
     photos: [
-      { src: photo('tild3965-3665-4634-b033-376162353232/5O2pWNFz5z4.jpg'), alt: 'Выступление на сцене, репортажная съёмка' }
+      { src: photo('tild3965-3665-4634-b033-376162353232/5O2pWNFz5z4.jpg'), alt: 'Выступление на сцене, репортажная съёмка' },
+      { src: photo('tild3861-3135-4530-a462-363836386266/Mk8VRk47ar-pxKPqJ9KP.jpg'), alt: 'Сцена и выступление, кадр из репортажной серии' },
+      { src: photo('tild3139-6632-4430-a566-666531363330/-uqcLPkHOOY.jpg'), alt: 'Выступление, кадр из репортажной серии' },
+      { src: photo('tild3662-3438-4130-b233-643334346638/NZ048WBV1ZY.jpg'), alt: 'Коммерческое мероприятие, кадр из репортажной серии' }
     ]
   },
   studio: {
@@ -179,16 +184,3 @@ mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click'
   mobileMenu.classList.remove('is-open');
 }));
 
-document.querySelector('#booking-form').addEventListener('submit', (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const values = new FormData(form);
-  const subject = `Обсуждение съёмки — ${values.get('service')}`;
-  const body = [
-    `Имя: ${values.get('name')}`,
-    `Связь: ${values.get('contact')}`,
-    `Направление: ${values.get('service')}`,
-    `Задача: ${values.get('message') || 'не указана'}`
-  ].join('\n');
-  window.location.href = `mailto:tarusovdmit@yandex.ru?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-});
