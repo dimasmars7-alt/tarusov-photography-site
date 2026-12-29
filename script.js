@@ -171,7 +171,10 @@ function renderGallery(direction = 0) {
     card.setAttribute('role', 'button');
     card.tabIndex = 0;
     card.setAttribute('aria-label', `Открыть фотографию «${item.alt}», кадр ${index + 1} из ${total}`);
-    card.addEventListener('click', () => openPhoto(index));
+    card.addEventListener('click', () => {
+      if (Date.now() < suppressGalleryCardClickUntil) return;
+      openPhoto(index);
+    });
     card.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
@@ -243,14 +246,19 @@ galleryStage.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowRight') moveGallery(1);
 });
 let swipeStart = null;
+let suppressGalleryCardClickUntil = 0;
 galleryStage.addEventListener('pointerdown', (event) => { swipeStart = event.clientX; });
 galleryStage.addEventListener('pointerup', (event) => {
   if (swipeStart === null) return;
   const delta = event.clientX - swipeStart;
-  if (Math.abs(delta) > 48) moveGallery(delta < 0 ? 1 : -1);
+  if (Math.abs(delta) > 48) {
+    suppressGalleryCardClickUntil = Date.now() + 450;
+    moveGallery(delta < 0 ? 1 : -1);
+  }
   swipeStart = null;
 });
 galleryStage.addEventListener('pointercancel', () => { swipeStart = null; });
+document.querySelectorAll('[data-portfolio-category]').forEach((item) => item.classList.remove('is-active'));
 renderGallery();
 
 let viewerIdleTimer = 0;
