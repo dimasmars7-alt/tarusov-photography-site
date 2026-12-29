@@ -496,8 +496,8 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
 .viewer-close,.viewer-arrow{position:absolute;z-index:2;display:grid;place-items:center;border:1px solid rgba(244,241,234,.42);background:rgba(5,13,18,.74);color:var(--white);cursor:pointer;transition:opacity .18s ease,background .18s ease,filter .18s ease}
 .viewer-close{top:18px;right:22px;width:44px;height:44px;border-radius:50%;font:400 30px/1 var(--font-body)}
 .viewer-arrow{top:50%;width:48px;height:54px;margin-top:-27px;border-radius:9px;font:400 34px/1 var(--font-body)}
-.viewer-prev{left:clamp(12px,3.2vw,48px)}
-.viewer-next{right:clamp(12px,3.2vw,48px)}
+.viewer-prev{left:16px}
+.viewer-next{right:16px}
 .viewer-close:hover,.viewer-arrow:hover{background:rgba(18,30,37,.94);filter:brightness(1.12)}
 .viewer-caption{position:absolute;left:50%;bottom:18px;display:flex;align-items:center;gap:18px;transform:translateX(-50%);padding:9px 16px;border:1px solid rgba(244,241,234,.2);border-radius:8px;background:rgba(5,12,16,.74);backdrop-filter:blur(8px);font:500 12px/1.3 var(--font-head);white-space:nowrap}
 .viewer-counter{display:flex;align-items:center;gap:7px;font:600 13px var(--font-body)}
@@ -511,8 +511,8 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
   .viewer-image{max-width:calc(100vw - 104px);max-height:calc(100dvh - 136px)}
   .viewer-close{top:10px;right:12px;width:42px;height:42px}
   .viewer-arrow{width:40px;height:46px;margin-top:-23px;font-size:28px}
-  .viewer-prev{left:7px}
-  .viewer-next{right:7px}
+  .viewer-prev{left:10px}
+  .viewer-next{right:10px}
   .viewer-caption{bottom:14px;gap:11px;padding:8px 12px}
   .viewer-hint{top:15px;left:14px;font-size:10px}
 }
