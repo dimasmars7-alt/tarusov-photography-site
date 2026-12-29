@@ -88,13 +88,13 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
   }
 }
 
-/* Services collage as a contained two-column, three-row grid */
+/* Services collage restored to its earlier compact footprint */
 .services-collage{
   position:relative;
   width:100%;
   min-width:0;
   height:auto;
-  aspect-ratio:auto;
+  aspect-ratio:1.6;
   box-sizing:border-box;
   overflow:hidden;
   padding:6px;
@@ -106,25 +106,31 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
 .services-collage-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  align-items:center;
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  align-items:stretch;
   gap:6px;
   width:100%;
+  height:100%;
 }
 .services-collage-photo{
   display:block;
   box-sizing:border-box;
   width:100%;
-  height:auto;
+  height:100%;
   min-width:0;
   max-width:100%;
-  object-fit:contain;
+  object-fit:cover;
   object-position:center;
   border:1px solid #ee762b;
   border-radius:3px;
   background:#0b141a;
 }
+@media(max-width:850px){
+  .services-collage{aspect-ratio:auto;height:clamp(320px,62vw,480px)}
+}
 @media(max-width:380px){
-  .services-collage-grid{grid-template-columns:1fr}
+  .services-collage{height:350px}
+  .services-collage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* Homepage portfolio photo collage */
