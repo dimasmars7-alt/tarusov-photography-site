@@ -9,7 +9,6 @@ const portfolio = {
       { src: 'assets/portfolio/boats/axopar-rail-detail.png?v=2', alt: 'Полированная металлическая деталь катера Axopar' },
       { src: 'assets/portfolio/boats/axopar-verado-350.png?v=2', alt: 'Корма катера и подвесной мотор Verado 350' },
       { src: 'assets/portfolio/boats/boat-workshop-wide.jpg?v=2', alt: 'Катер на прицепе в мастерской' },
-      { src: 'assets/portfolio/boats/boat-through-orange-door.png?v=2', alt: 'Катер в ангаре за оранжевой дверной стойкой' }
     ]
   },
   auto: {
