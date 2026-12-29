@@ -439,12 +439,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   .hero-copy>p.hero-byline{animation-delay:.26s}
   .hero-copy>.hero-actions{animation-delay:.32s}
 }
-html.motion-observer-ready .reveal-on-scroll{opacity:0;transform:translateY(10px);transition:opacity .5s ease var(--reveal-delay,0ms),transform .5s ease var(--reveal-delay,0ms)}
-html.motion-observer-ready .reveal-on-scroll.is-revealed{opacity:1;transform:translateY(0)}
-html.motion-observer-ready .direction-card.reveal-on-scroll{transform:skewY(-2deg);transition:opacity .5s ease,border-color .28s,box-shadow .28s,transform .28s}
-html.motion-observer-ready .direction-card.reveal-on-scroll:nth-child(even){transform:skewY(2deg)}
-html.motion-observer-ready .direction-card.reveal-on-scroll.is-revealed,
-html.motion-observer-ready .direction-card.reveal-on-scroll.is-revealed:nth-child(even){opacity:1}
+html.motion-observer-ready .reveal-on-scroll:not(.direction-card){opacity:0;transform:translateY(10px);transition:opacity .5s ease var(--reveal-delay,0ms),transform .5s ease var(--reveal-delay,0ms)}
+html.motion-observer-ready .reveal-on-scroll:not(.direction-card).is-revealed{opacity:1;transform:translateY(0)}
+html.motion-observer-ready .direction-card.reveal-on-scroll{opacity:0;transition:opacity .5s ease,border-color .28s,box-shadow .28s,transform .28s}
+html.motion-observer-ready .direction-card.reveal-on-scroll.is-revealed{opacity:1}
 .process.motion-ready .process-line{transform:scaleX(0);transform-origin:left center;transition:transform .72s cubic-bezier(.22,.7,.25,1) .14s}
 .process.motion-ready.is-revealed .process-line{transform:scaleX(1)}
 .process-steps li{transition-delay:var(--reveal-delay,0ms)}
@@ -459,5 +457,7 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
   html.motion-observer-ready .reveal-on-scroll{opacity:1;transform:none;transition:none}
   .process.motion-ready .process-line{transform:none;transition:none}
   .gallery-card img{opacity:1;filter:none;transition:none}
+  .gallery-card.gallery-entering img{opacity:1;filter:none;transition:none}
+  html.motion-observer-ready .direction-card.reveal-on-scroll{opacity:1;transition:none}
   button,.header-cta,.hero-action,.service-more,.dialog-cta,.contacts-primary{transition:none}
 }

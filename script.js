@@ -254,7 +254,7 @@ if (!motionPreference?.matches && 'IntersectionObserver' in window) {
 
   const revealTargets = document.querySelectorAll(
     '.directions .section-heading, .direction-card, .portfolio .section-heading, .gallery, ' +
-    '.services .section-heading, .services-layout, .process-steps li, .about-photo-frame, ' +
+    '.services .section-heading, .services-layout, .process .section-heading, .process-steps li, .about-photo-frame, ' +
     '.about-copy, .contacts-copy, .booking-form'
   );
   document.documentElement.classList.add('motion-observer-ready');
@@ -265,7 +265,10 @@ if (!motionPreference?.matches && 'IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
-  revealTargets.forEach((element) => revealObserver.observe(element));
+  revealTargets.forEach((element) => {
+    element.classList.add('reveal-on-scroll');
+    revealObserver.observe(element);
+  });
 
   if (processSection) {
     const processLineObserver = new IntersectionObserver((entries, observer) => {
