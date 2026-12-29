@@ -396,3 +396,7 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
 body{isolation:isolate;background:#07141b}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(180deg,rgba(5,13,18,.58),rgba(5,13,18,.68)),url("assets/section-background.png");background-position:center,center;background-size:cover,cover;background-repeat:no-repeat,no-repeat}
 @media(max-width:850px){body::before{background-attachment:fixed;background-position:center,center;background-size:cover,cover}}
+
+/* Leave a clear top margin inside the clipped portfolio carousel */
+.gallery{padding-top:20px}
+@media(max-width:850px){.gallery{padding-top:18px}}
