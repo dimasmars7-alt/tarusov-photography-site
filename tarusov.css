@@ -199,3 +199,21 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
     background:linear-gradient(90deg,rgba(4,14,20,.78) 0%,rgba(4,14,20,.6) 48%,rgba(4,14,20,.14) 100%),linear-gradient(180deg,rgba(4,14,20,.4),transparent 65%);
   }
 }
+
+/* Single portfolio boat photo for the homepage cover */
+.hero{
+  background:
+    linear-gradient(90deg,rgba(4,14,20,.94) 0%,rgba(4,14,20,.8) 22%,rgba(4,14,20,.43) 43%,rgba(4,14,20,.08) 68%,rgba(4,14,20,.02) 100%),
+    linear-gradient(0deg,rgba(7,20,27,.42) 0%,transparent 42%),
+    url('https://static.tildacdn.com/tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg') center center/cover no-repeat,
+    #06131a;
+}
+.hero-collage{display:none!important}
+@media(max-width:850px){
+  .hero{
+    background:
+      linear-gradient(180deg,rgba(4,14,20,.75) 0%,rgba(4,14,20,.45) 52%,rgba(4,14,20,.25) 100%),
+      url('https://static.tildacdn.com/tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg') center center/cover no-repeat,
+      #06131a;
+  }
+}
