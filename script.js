@@ -303,8 +303,8 @@ function updateViewerPhoto(direction = 0) {
   viewerImage.style.setProperty('--viewer-enter-x', direction === 0 ? '0px' : `${direction * 22}px`);
   viewerImage.classList.add('is-changing');
   const finishTransition = () => requestAnimationFrame(() => {
-    positionViewerArrows();
     viewerImage.classList.remove('is-changing');
+    positionViewerArrows();
   });
   viewerImage.onload = finishTransition;
   viewerImage.onerror = finishTransition;
