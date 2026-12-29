@@ -73,7 +73,7 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
   background:
     linear-gradient(90deg,rgba(4,14,20,.94) 0%,rgba(4,14,20,.78) 22%,rgba(4,14,20,.42) 43%,rgba(4,14,20,.08) 68%,rgba(4,14,20,.04) 100%),
     linear-gradient(0deg,rgba(7,20,27,.34) 0%,transparent 42%),
-    url('assets/hero-cover.png?v=2') center center/cover no-repeat,
+    url('assets/hero-cover.png?v=3') center center/cover no-repeat,
     #06131a;
 }
 @media(max-width:850px){
@@ -81,7 +81,7 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
     background:
       linear-gradient(180deg,rgba(4,14,20,.74) 0%,rgba(4,14,20,.4) 48%,rgba(4,14,20,.28) 100%),
       linear-gradient(110deg,rgba(4,14,20,.36),transparent 82%),
-      url('assets/hero-cover.png?v=2') right center/auto 100% no-repeat,
+      url('assets/hero-cover.png?v=3') right center/auto 100% no-repeat,
       #06131a;
     background-size:100% 100%,100% 100%,auto 100%;
     background-position:center,center,right center;
