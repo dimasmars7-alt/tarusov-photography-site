@@ -427,3 +427,37 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hero-action-secondary:hover{background:rgba(7,14,18,.9)}
 @media(max-width:850px){.hero-actions{gap:8px 10px;margin-top:14px;max-width:295px}.hero-action{min-height:40px;padding:9px 12px;font-size:12px}}
 @media(max-width:420px){.hero-actions{display:grid;grid-template-columns:minmax(0,1fr);max-width:230px}.hero-action{width:100%}}
+
+/* Subtle motion, with layout and imagery kept static */
+@keyframes hero-copy-reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy>.accent-line,.hero-copy>h1,.hero-copy>h2,.hero-copy>p,.hero-copy>.hero-actions{animation:hero-copy-reveal .55s cubic-bezier(.22,.7,.25,1) both}
+  .hero-copy>.accent-line{animation-delay:.02s}
+  .hero-copy>h1{animation-delay:.08s}
+  .hero-copy>h2{animation-delay:.14s}
+  .hero-copy>p:nth-of-type(1){animation-delay:.2s}
+  .hero-copy>p.hero-byline{animation-delay:.26s}
+  .hero-copy>.hero-actions{animation-delay:.32s}
+}
+html.motion-observer-ready .reveal-on-scroll{opacity:0;transform:translateY(10px);transition:opacity .5s ease var(--reveal-delay,0ms),transform .5s ease var(--reveal-delay,0ms)}
+html.motion-observer-ready .reveal-on-scroll.is-revealed{opacity:1;transform:translateY(0)}
+html.motion-observer-ready .direction-card.reveal-on-scroll{transform:skewY(-2deg);transition:opacity .5s ease,border-color .28s,box-shadow .28s,transform .28s}
+html.motion-observer-ready .direction-card.reveal-on-scroll:nth-child(even){transform:skewY(2deg)}
+html.motion-observer-ready .direction-card.reveal-on-scroll.is-revealed,
+html.motion-observer-ready .direction-card.reveal-on-scroll.is-revealed:nth-child(even){opacity:1}
+.process.motion-ready .process-line{transform:scaleX(0);transform-origin:left center;transition:transform .72s cubic-bezier(.22,.7,.25,1) .14s}
+.process.motion-ready.is-revealed .process-line{transform:scaleX(1)}
+.process-steps li{transition-delay:var(--reveal-delay,0ms)}
+.gallery-card img{transition:opacity .28s ease,filter .28s ease}
+.gallery-card.gallery-entering img{opacity:0;filter:blur(2px)}
+button,.header-cta,.hero-action,.service-more,.dialog-cta,.contacts-primary{transition:filter .16s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:hover,.header-cta:hover,.hero-action:hover,.service-more:hover,.dialog-cta:hover,.contacts-primary:hover{filter:brightness(1.05)}
+button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialog-cta:active,.contacts-primary:active{filter:brightness(.88)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-copy>.accent-line,.hero-copy>h1,.hero-copy>h2,.hero-copy>p,.hero-copy>.hero-actions{animation:none;opacity:1;transform:none}
+  html.motion-observer-ready .reveal-on-scroll{opacity:1;transform:none;transition:none}
+  .process.motion-ready .process-line{transform:none;transition:none}
+  .gallery-card img{opacity:1;filter:none;transition:none}
+  button,.header-cta,.hero-action,.service-more,.dialog-cta,.contacts-primary{transition:none}
+}

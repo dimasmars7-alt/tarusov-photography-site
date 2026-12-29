@@ -119,6 +119,7 @@ function renderGallery() {
     const item = photos[index];
     const card = document.createElement('figure');
     card.className = `gallery-card ${offset === 0 ? 'current' : offset === -1 ? 'prev' : offset === 1 ? 'next' : offset < 0 ? 'far-prev' : 'far-next'}`;
+    card.classList.add('gallery-entering');
     if (total === 1) card.classList.add('current');
     const img = document.createElement('img');
     img.alt = item.alt;
@@ -126,11 +127,16 @@ function renderGallery() {
     const updateOrientation = () => {
       card.classList.toggle('landscape', img.naturalWidth > img.naturalHeight);
     };
-    img.addEventListener('load', updateOrientation);
-    img.src = item.src;
+    const showCardImage = () => {
+      if (img.complete && img.naturalWidth) updateOrientation();
+      requestAnimationFrame(() => card.classList.remove('gallery-entering'));
+    };
+    img.addEventListener('load', showCardImage, { once: true });
+    img.addEventListener('error', showCardImage, { once: true });
     card.append(img);
     galleryTrack.append(card);
-    if (img.complete && img.naturalWidth) updateOrientation();
+    img.src = item.src;
+    if (img.complete) showCardImage();
   });
   portfolioTitle.textContent = `Портфолио: ${set.label}`;
   galleryStage.setAttribute('aria-label', `Кадры направления «${set.label}». Используйте стрелки для переключения`);
@@ -238,4 +244,37 @@ mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click'
   menuToggle.setAttribute('aria-expanded', 'false');
   mobileMenu.classList.remove('is-open');
 }));
+
+const motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+if (!motionPreference?.matches && 'IntersectionObserver' in window) {
+  const processSection = document.querySelector('.process');
+  processSection?.classList.add('motion-ready');
+  const processSteps = document.querySelectorAll('.process-steps li');
+  processSteps.forEach((step, index) => step.style.setProperty('--reveal-delay', `${index * 85}ms`));
+
+  const revealTargets = document.querySelectorAll(
+    '.directions .section-heading, .direction-card, .portfolio .section-heading, .gallery, ' +
+    '.services .section-heading, .services-layout, .process-steps li, .about-photo-frame, ' +
+    '.about-copy, .contacts-copy, .booking-form'
+  );
+  document.documentElement.classList.add('motion-observer-ready');
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-revealed');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+  revealTargets.forEach((element) => revealObserver.observe(element));
+
+  if (processSection) {
+    const processLineObserver = new IntersectionObserver((entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      processSection.classList.add('is-revealed');
+      observer.disconnect();
+    }, { threshold: 0.12 });
+    processLineObserver.observe(processSection);
+  }
+}
+
 
