@@ -658,3 +658,7 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
   transform:scale(1.14);
   transform-origin:center center;
 }
+
+
+/* Restore the studio photo framing in the last collage cell */
+.services-collage-grid > .services-collage-photo:last-child{object-position:center 0%}
