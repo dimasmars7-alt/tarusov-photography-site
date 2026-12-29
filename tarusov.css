@@ -27,11 +27,11 @@ footer{min-height:96px}
 /* Корректировка главного кадра, морского фона и фокуса фотографий */
 body{background:linear-gradient(180deg,rgba(5,13,18,.86),rgba(5,13,18,.91)),url('https://static.tildacdn.com/tild3333-6463-4734-b435-636263633161/DSCF2054--_.jpg') center 72%/cover fixed no-repeat,#0B0D0F}
 .hero{background-size:100% 100%,100% 100%,66% auto;background-position:center,center,right 42%}
-.direction-card[data-portfolio-category="boat"] img{object-position:center 67%}
-.direction-card[data-portfolio-category="auto"] img{object-position:center 54%}
-.direction-card[data-portfolio-category="walk"] img{object-position:center 47%}
-.direction-card[data-portfolio-category="business"] img{object-position:center 55%}
-.direction-card[data-portfolio-category="studio"] img{object-position:center 43%}
+.direction-card[data-portfolio-category="boat"] img{object-position:center center}
+.direction-card[data-portfolio-category="auto"] img{object-position:center center}
+.direction-card[data-portfolio-category="walk"] img{object-position:center center}
+.direction-card[data-portfolio-category="business"] img{object-position:center center}
+.direction-card[data-portfolio-category="studio"] img{object-position:center center}
 @media(max-width:850px){
   .hero{background-size:100% 100%,100% 100%,cover;background-position:center,center,center 56%}
   body{background-attachment:scroll,fixed}
