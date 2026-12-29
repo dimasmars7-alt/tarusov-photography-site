@@ -68,6 +68,76 @@ portfolio.featured = {
   ]
 };
 
+const directionDetails = {
+  boat: {
+    title: 'Катера и яхты',
+    lead: 'Фото- и видеосъёмка водной техники — у причала, в ангаре или на воде.',
+    paragraphs: [
+      'Показываю катер или яхту целиком и в деталях: силуэт и корпус, интерьер, отделку, оборудование и движение. Формат съёмки подбираю под задачу — для сайта, объявления о продаже, презентации проекта или социальных сетей.',
+      'У каждой локации свои особенности. В ангаре важно аккуратно работать со светом и отражениями на корпусе и стёклах. На воде — выбрать ракурс и момент, чтобы передать движение, масштаб и атмосферу.'
+    ],
+    steps: [
+      ['Обсуждаем задачу', 'Определяем цель съёмки, локацию и что важно показать.'],
+      ['Выбираем формат', 'Фото, видео или оба формата вместе.'],
+      ['Проводим съёмку', 'Снимаем катер или яхту у причала, в ангаре или на воде в зависимости от задачи.']
+    ]
+  },
+  auto: {
+    title: 'Автомобили',
+    lead: 'Фото- и видеосъёмка автомобиля для личного проекта, публикации или презентации.',
+    paragraphs: [
+      'Показываю автомобиль целиком и в деталях: линии кузова, салон, оптику и характерные элементы. Акценты и формат съёмки выбираю под задачу и характер машины.',
+      'Перед съёмкой согласуем локацию и желаемое настроение. Во время работы учитываю свет и окружение, чтобы подобрать выразительные ракурсы и показать автомобиль аккуратно.'
+    ],
+    steps: [
+      ['Обсуждаем задачу', 'Определяем цель съёмки и важные особенности автомобиля.'],
+      ['Выбираем формат', 'Согласуем фото, видео или сочетание двух форматов и подбираем локацию.'],
+      ['Проводим съёмку', 'Снимаем общий образ автомобиля и значимые детали в выбранной локации.']
+    ]
+  },
+  walk: {
+    title: 'Индивидуальные прогулки',
+    lead: 'Портретная съёмка во время прогулки — в городе или на природе.',
+    paragraphs: [
+      'Подбираем место и настроение съёмки, чтобы фотографии отражали ваш характер. Можно сделать спокойные портреты, кадры в движении и фотографии с окружением.',
+      'Во время съёмки помогаю с позированием и обращаю внимание на свет, фон и композицию. Маршрут и основные идеи обсуждаем заранее.'
+    ],
+    steps: [
+      ['Обсуждаем идею', 'Выбираем настроение, образы и то, каким хочется видеть результат.'],
+      ['Подбираем место', 'Согласуем локацию и формат прогулки с учётом идеи съёмки.'],
+      ['Проводим съёмку', 'Двигаемся по локации и снимаем портреты в разных ракурсах и ситуациях.']
+    ]
+  },
+  business: {
+    title: 'Коммерческие проекты',
+    lead: 'Фото- и видеосъёмка для бизнеса, брендов и мероприятий.',
+    paragraphs: [
+      'Снимаю продукт, пространство, команду, рабочие процессы или событие. Содержание и визуальный подход подбираю под задачу проекта и площадки, где будут использоваться материалы.',
+      'Заранее согласуем ключевые сцены и формат. Во время съёмки уделяю внимание общим планам, рабочим деталям и атмосфере проекта.'
+    ],
+    steps: [
+      ['Обсуждаем задачу', 'Определяем цель проекта, аудиторию и ключевые сцены.'],
+      ['Согласуем план', 'Выбираем фото, видео или оба формата, уточняем локацию и последовательность.'],
+      ['Проводим съёмку', 'Снимаем согласованные сцены, детали и атмосферу проекта или события.']
+    ]
+  },
+  studio: {
+    title: 'Студийные фотосессии',
+    lead: 'Портретная фотосъёмка в студии с вниманием к свету и образу.',
+    paragraphs: [
+      'Подбираем характер света, фон и композицию под идею портретной съёмки. В кадре можно сделать акцент на образе, эмоциях или отдельных деталях.',
+      'Во время съёмки помогаю с позированием и слежу за тем, как свет и ракурс работают на портрет. Образы и пожелания обсуждаем заранее.'
+    ],
+    steps: [
+      ['Обсуждаем идею', 'Уточняем задачу, настроение и пожелания к образу.'],
+      ['Подбираем свет', 'Согласуем студию, фон и направление света под идею съёмки.'],
+      ['Проводим съёмку', 'Работаем с позированием, светом и несколькими вариантами композиции.']
+    ]
+  }
+};
+
+
+
 const services = {
   boat: {
     group: 'tech', label: 'Катера и яхты', price: 'от 8 000 ₽', image: portfolio.boat.photos[0],
@@ -231,40 +301,67 @@ function moveGallery(direction, automatic = false) {
   if (!automatic) pauseFeaturedAutoplayForInteraction();
 }
 
-const boatDetail = document.querySelector('#boat-detail');
-const boatDirectionButton = document.querySelector('[data-portfolio-category="boat"]');
+const directionDetail = document.querySelector('#direction-detail');
+const directionTitle = directionDetail.querySelector('[data-direction-title]');
+const directionLead = directionDetail.querySelector('[data-direction-lead]');
+const directionCopy = directionDetail.querySelector('[data-direction-copy]');
+const directionSteps = directionDetail.querySelector('[data-direction-steps]');
+const directionButtons = [...document.querySelectorAll('[data-portfolio-category]')];
 
-function setBoatDetailOpen(isOpen) {
-  boatDetail.classList.toggle('is-open', isOpen);
-  boatDetail.setAttribute('aria-hidden', String(!isOpen));
-  boatDetail.toggleAttribute('inert', !isOpen);
-  boatDirectionButton.setAttribute('aria-expanded', String(isOpen));
+function renderDirectionDetail(category) {
+  const detail = directionDetails[category];
+  if (!detail) return;
+  directionTitle.textContent = detail.title;
+  directionLead.textContent = detail.lead;
+  directionCopy.replaceChildren(...detail.paragraphs.map((text) => {
+    const paragraph = document.createElement('p');
+    paragraph.textContent = text;
+    return paragraph;
+  }));
+  directionSteps.replaceChildren(...detail.steps.map(([title, description], index) => {
+    const item = document.createElement('li');
+    const number = document.createElement('span');
+    number.className = 'direction-step-number';
+    number.textContent = String(index + 1).padStart(2, '0');
+    const content = document.createElement('div');
+    const heading = document.createElement('h4');
+    heading.textContent = title;
+    const paragraph = document.createElement('p');
+    paragraph.textContent = description;
+    content.append(heading, paragraph);
+    item.append(number, content);
+    return item;
+  }));
 }
 
-document.querySelectorAll('[data-portfolio-category]').forEach((button) => {
+function setDirectionDetailOpen(isOpen) {
+  directionDetail.classList.toggle('is-open', isOpen);
+  directionDetail.setAttribute('aria-hidden', String(!isOpen));
+  directionDetail.toggleAttribute('inert', !isOpen);
+  directionButtons.forEach((button) => {
+    button.setAttribute('aria-expanded', String(isOpen && button.dataset.portfolioCategory === activeCategory));
+  });
+}
+
+directionButtons.forEach((button) => {
   button.addEventListener('click', () => {
     const nextCategory = button.dataset.portfolioCategory;
-    const isRepeatBoatSelection = nextCategory === 'boat' && activeCategory === 'boat';
-    if (isRepeatBoatSelection) {
-      setBoatDetailOpen(!boatDetail.classList.contains('is-open'));
+    if (nextCategory === activeCategory) {
+      setDirectionDetailOpen(!directionDetail.classList.contains('is-open'));
       return;
     }
     activeCategory = nextCategory;
     activeIndex = 0;
-    document.querySelectorAll('[data-portfolio-category]').forEach((item) => item.classList.toggle('is-active', item === button));
-    setBoatDetailOpen(nextCategory === 'boat');
+    directionButtons.forEach((item) => item.classList.toggle('is-active', item === button));
+    renderDirectionDetail(nextCategory);
+    setDirectionDetailOpen(true);
     renderGallery();
     updateFeaturedAutoplay();
-    if (nextCategory !== 'boat') {
-      document.querySelector('#portfolio').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-    }
   });
 });
 
-document.querySelector('[data-scroll-boat-portfolio]').addEventListener('click', (event) => {
+document.querySelector('[data-scroll-direction-portfolio]').addEventListener('click', (event) => {
   event.preventDefault();
-  activeCategory = 'boat';
-  activeIndex = 0;
   renderGallery();
   updateFeaturedAutoplay();
   document.querySelector('#portfolio').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });

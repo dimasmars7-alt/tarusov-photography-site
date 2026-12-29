@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tarusov.css?v=47">
+  <link rel="stylesheet" href="tarusov.css?v=48">
 </head>
 <body>
   <header class="site-header">
@@ -43,38 +43,36 @@
     <section class="directions section-shell" id="directions" aria-labelledby="directions-title">
       <div class="section-heading"><span class="accent-line"></span><h2 id="directions-title">Направления съёмки</h2></div>
       <div class="direction-grid">
-        <button class="direction-card" type="button" data-portfolio-category="boat" aria-controls="boat-detail" aria-expanded="false"><img src="https://static.tildacdn.com/tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg" alt="Катер на воде в закатном свете"><span>Катера<br>и яхты</span></button>
-        <button class="direction-card" type="button" data-portfolio-category="auto"><img src="https://static.tildacdn.com/tild3632-3132-4034-b363-646130653636/_DSF5143.jpg" alt="Автомобильная фотосъёмка"><span>Автомобили</span></button>
-        <button class="direction-card" type="button" data-portfolio-category="walk"><img src="https://static.tildacdn.com/tild3465-3231-4139-b530-333332393536/_HNmls7mlZA.jpg" alt="Индивидуальный портрет на прогулке"><span>Индивидуальные<br>прогулки</span></button>
-        <button class="direction-card" type="button" data-portfolio-category="business"><img src="https://static.tildacdn.com/tild3965-3665-4634-b033-376162353232/5O2pWNFz5z4.jpg" alt="Съёмка выступления на сцене"><span>Коммерческие<br>проекты</span></button>
-        <button class="direction-card" type="button" data-portfolio-category="studio"><img src="https://static.tildacdn.com/tild6138-3934-4933-b464-333764656134/_DSF0690.jpg" alt="Студийная портретная фотосъёмка"><span>Студийные<br>фотосессии</span></button>
+        <button class="direction-card" type="button" data-portfolio-category="boat" aria-controls="direction-detail" aria-expanded="false" aria-controls="boat-detail" aria-expanded="false"><img src="https://static.tildacdn.com/tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg" alt="Катер на воде в закатном свете"><span>Катера<br>и яхты</span></button>
+        <button class="direction-card" type="button" data-portfolio-category="auto" aria-controls="direction-detail" aria-expanded="false"><img src="https://static.tildacdn.com/tild3632-3132-4034-b363-646130653636/_DSF5143.jpg" alt="Автомобильная фотосъёмка"><span>Автомобили</span></button>
+        <button class="direction-card" type="button" data-portfolio-category="walk" aria-controls="direction-detail" aria-expanded="false"><img src="https://static.tildacdn.com/tild3465-3231-4139-b530-333332393536/_HNmls7mlZA.jpg" alt="Индивидуальный портрет на прогулке"><span>Индивидуальные<br>прогулки</span></button>
+        <button class="direction-card" type="button" data-portfolio-category="business" aria-controls="direction-detail" aria-expanded="false"><img src="https://static.tildacdn.com/tild3965-3665-4634-b033-376162353232/5O2pWNFz5z4.jpg" alt="Съёмка выступления на сцене"><span>Коммерческие<br>проекты</span></button>
+        <button class="direction-card" type="button" data-portfolio-category="studio" aria-controls="direction-detail" aria-expanded="false"><img src="https://static.tildacdn.com/tild6138-3934-4933-b464-333764656134/_DSF0690.jpg" alt="Студийная портретная фотосъёмка"><span>Студийные<br>фотосессии</span></button>
       </div>
 
-      <div class="boat-detail" id="boat-detail" aria-hidden="true" inert>
-        <div class="boat-detail-inner">
-          <div class="boat-detail-overview">
-            <div class="boat-detail-intro">
-              <h2>Катера и яхты</h2>
-              <p>Фото- и видеосъёмка водной техники — у причала, в ангаре или на воде.</p>
+      <div class="direction-detail" id="direction-detail" aria-hidden="true" inert>
+        <div class="direction-detail-inner">
+          <div class="direction-detail-overview">
+            <div class="direction-detail-intro">
+              <h2 data-direction-title>Катера и яхты</h2>
+              <p data-direction-lead>Фото- и видеосъёмка водной техники — у причала, в ангаре или на воде.</p>
             </div>
-            <div class="boat-detail-copy">
+            <div class="direction-detail-copy" data-direction-copy>
               <p>Показываю катер или яхту целиком и в деталях: силуэт и корпус, интерьер, отделку, оборудование и движение. Формат съёмки подбираю под задачу — для сайта, объявления о продаже, презентации проекта или социальных сетей.</p>
               <p>У каждой локации свои особенности. В ангаре важно аккуратно работать со светом и отражениями на корпусе и стёклах. На воде — выбрать ракурс и момент, чтобы передать движение, масштаб и атмосферу.</p>
             </div>
           </div>
-
-          <div class="boat-detail-process" aria-labelledby="boat-process-title">
-            <h3 id="boat-process-title">Как проходит съёмка</h3>
-            <ol class="boat-detail-steps">
-              <li><span class="boat-step-number">01</span><div><h4>Обсуждаем задачу</h4><p>Определяем цель съёмки, локацию и что важно показать.</p></div></li>
-              <li><span class="boat-step-number">02</span><div><h4>Выбираем формат</h4><p>Фото, видео или оба формата вместе.</p></div></li>
-              <li><span class="boat-step-number">03</span><div><h4>Проводим съёмку</h4><p>Снимаем катер или яхту у причала, в ангаре или на воде в зависимости от задачи.</p></div></li>
+          <div class="direction-detail-process" aria-labelledby="direction-process-title">
+            <h3 id="direction-process-title">Как проходит съёмка</h3>
+            <ol class="direction-detail-steps" data-direction-steps>
+              <li><span class="direction-step-number">01</span><div><h4>Обсуждаем задачу</h4><p>Определяем цель съёмки, локацию и что важно показать.</p></div></li>
+              <li><span class="direction-step-number">02</span><div><h4>Выбираем формат</h4><p>Фото, видео или оба формата вместе.</p></div></li>
+              <li><span class="direction-step-number">03</span><div><h4>Проводим съёмку</h4><p>Снимаем катер или яхту у причала, в ангаре или на воде в зависимости от задачи.</p></div></li>
             </ol>
           </div>
-
-          <div class="boat-detail-actions">
-            <a class="boat-detail-button boat-detail-button-primary" href="#portfolio" data-scroll-boat-portfolio>Смотреть фотографии и видео</a>
-            <a class="boat-detail-button" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer">Обсудить съёмку</a>
+          <div class="direction-detail-actions">
+            <a class="direction-detail-button direction-detail-button-portfolio" href="#portfolio" data-scroll-direction-portfolio>Смотреть фотографии и видео</a>
+            <a class="direction-detail-button direction-detail-button-primary" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer">Обсудить съёмку</a>
           </div>
         </div>
       </div>
