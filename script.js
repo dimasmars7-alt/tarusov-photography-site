@@ -113,7 +113,7 @@ function renderGallery() {
   const photos = set.photos;
   const total = photos.length;
   galleryTrack.replaceChildren();
-  const slots = total === 1 ? [0] : [-1, 0, 1];
+  const slots = total === 1 ? [0] : [-2, -1, 0, 1, 2];
   slots.forEach((offset) => {
     const index = (activeIndex + offset + total) % total;
     const item = photos[index];
@@ -239,8 +239,3 @@ mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click'
   mobileMenu.classList.remove('is-open');
 }));
 
-
-document.querySelectorAll('.direction-card, .services-collage-panel').forEach((frame) => {
-  const image = frame.querySelector('img');
-  if (image) frame.style.setProperty('--frame-photo', `url("${image.currentSrc || image.src}")`);
-});
