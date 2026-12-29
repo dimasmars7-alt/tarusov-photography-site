@@ -622,3 +622,9 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
 @media(max-width:380px){
   .services-collage{height:320px}
 }
+
+
+/* Restore source framing for the lower services collage row */
+.services-collage-photo:nth-child(1){object-position:center center}
+.services-collage-photo:nth-child(5){object-position:center 50%}
+.services-collage-photo:nth-child(6){object-position:center 18%}
