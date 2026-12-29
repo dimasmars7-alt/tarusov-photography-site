@@ -366,3 +366,11 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
 @media(max-width:1000px){
   .hero-photo{object-position:68% center}
 }
+
+/* Match the hero title to the geometric, letter-spaced logo wordmark */
+.hero h1{
+  font-family:var(--font-body);
+  font-weight:600;
+  letter-spacing:.12em;
+  line-height:1.04;
+}
