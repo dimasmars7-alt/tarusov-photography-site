@@ -68,52 +68,22 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
   .hero-copy{margin-top:124px;max-width:330px}
 }
 
-/* Hero composition: photo on the right, clear text area on the left */
-.hero{background:linear-gradient(90deg,rgba(4,14,20,.96) 0%,rgba(4,14,20,.82) 24%,rgba(4,14,20,.1) 57%,rgba(4,14,20,0) 100%),linear-gradient(0deg,rgba(7,20,27,.22) 0%,transparent 42%),url('assets/hero-cover.png') right center/66% auto no-repeat,#06131a;background-size:100% 100%,100% 100%,66% auto;background-position:center,center,right center}
-@media(max-width:850px){.hero{background-size:100% 100%,100% 100%,auto 100%;background-position:center,center,right center}}
-
-
-/* Services price collage with complete photos visible */
-.services-collage{
-  display:grid;
-  grid-template-columns:1.2fr 1fr 1fr;
-  grid-template-rows:repeat(2,minmax(150px,1fr));
-  gap:8px;
-  min-height:308px;
-  align-content:stretch;
+/* Full-width hero photo continues beneath the text */
+.hero{
+  background:
+    linear-gradient(90deg,rgba(4,14,20,.94) 0%,rgba(4,14,20,.78) 22%,rgba(4,14,20,.42) 43%,rgba(4,14,20,.08) 68%,rgba(4,14,20,.04) 100%),
+    linear-gradient(0deg,rgba(7,20,27,.34) 0%,transparent 42%),
+    url('assets/hero-cover.png') center center/cover no-repeat,
+    #06131a;
 }
-.services-collage .collage-band{display:contents;height:auto;overflow:visible}
-.services-collage .collage-band::before,
-.services-collage .collage-band::after{display:none}
-.services-collage img{
-  display:block;
-  width:100%;
-  height:100%;
-  min-width:0;
-  min-height:0;
-  object-fit:contain;
-  object-position:center;
-  padding:4px;
-  border:1px solid rgba(244,241,234,.18);
-  border-radius:7px;
-  background:#101a20;
-  box-shadow:0 8px 20px rgba(0,0,0,.24);
-}
-.collage-band-tech img:first-child{grid-column:1;grid-row:1 / span 2}
-.collage-band-tech img:last-child{grid-column:2;grid-row:1}
-.collage-band-business img{grid-column:3;grid-row:1}
-.collage-band-people img:first-child{grid-column:2;grid-row:2}
-.collage-band-people img:last-child{grid-column:3;grid-row:2}
 @media(max-width:850px){
-  .services-collage{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-template-rows:150px repeat(2,135px);
-    gap:7px;
-    min-height:0;
+  .hero{
+    background:
+      linear-gradient(180deg,rgba(4,14,20,.74) 0%,rgba(4,14,20,.4) 48%,rgba(4,14,20,.28) 100%),
+      linear-gradient(110deg,rgba(4,14,20,.36),transparent 82%),
+      url('assets/hero-cover.png') right center/auto 100% no-repeat,
+      #06131a;
+    background-size:100% 100%,100% 100%,auto 100%;
+    background-position:center,center,right center;
   }
-  .collage-band-tech img:first-child{grid-column:1 / span 2;grid-row:1}
-  .collage-band-tech img:last-child{grid-column:1;grid-row:2}
-  .collage-band-business img{grid-column:2;grid-row:2}
-  .collage-band-people img:first-child{grid-column:1;grid-row:3}
-  .collage-band-people img:last-child{grid-column:2;grid-row:3}
 }
