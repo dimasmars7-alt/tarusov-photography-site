@@ -108,6 +108,26 @@ const currentNumber = document.querySelector('#gallery-current');
 const totalNumber = document.querySelector('#gallery-total');
 const portfolioTitle = document.querySelector('#portfolio-title');
 
+function fitGalleryCard(card, img, offset) {
+  if (!img.naturalWidth || !img.naturalHeight) return;
+  const stageWidth = galleryStage.clientWidth;
+  const stageHeight = galleryStage.clientHeight;
+  const isMobile = window.matchMedia('(max-width: 850px)').matches;
+  const isCurrent = offset === 0;
+  const ratio = img.naturalWidth / img.naturalHeight;
+  const maxWidth = isCurrent
+    ? Math.max(180, Math.min(520, stageWidth - (isMobile ? 74 : 220)))
+    : Math.max(150, Math.min(320, stageWidth * (isMobile ? 0.8 : 0.3)));
+  const maxHeight = isCurrent
+    ? Math.max(200, Math.min(isMobile ? 330 : 365, stageHeight - 18))
+    : Math.max(180, Math.min(isMobile ? 270 : 340, stageHeight - 36));
+  const scale = Math.min(maxWidth / img.naturalWidth, maxHeight / img.naturalHeight);
+  card.style.width = `${img.naturalWidth * scale}px`;
+  card.style.height = `${img.naturalHeight * scale}px`;
+  card.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+  card.classList.toggle('landscape', ratio > 1);
+}
+
 function renderGallery() {
   const set = portfolio[activeCategory];
   const photos = set.photos;
@@ -124,9 +144,7 @@ function renderGallery() {
     const img = document.createElement('img');
     img.alt = item.alt;
     img.draggable = false;
-    const updateOrientation = () => {
-      card.classList.toggle('landscape', img.naturalWidth > img.naturalHeight);
-    };
+    const updateOrientation = () => fitGalleryCard(card, img, offset);
     const showCardImage = () => {
       if (img.complete && img.naturalWidth) updateOrientation();
       requestAnimationFrame(() => card.classList.remove('gallery-entering'));
@@ -145,6 +163,21 @@ function renderGallery() {
   document.querySelector('.gallery-prev').disabled = total < 2;
   document.querySelector('.gallery-next').disabled = total < 2;
 }
+
+let galleryResizeFrame = 0;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(galleryResizeFrame);
+  galleryResizeFrame = requestAnimationFrame(() => {
+    galleryTrack.querySelectorAll('.gallery-card').forEach((card) => {
+      const img = card.querySelector('img');
+      const offset = card.classList.contains('current') ? 0
+        : card.classList.contains('prev') ? -1
+        : card.classList.contains('next') ? 1
+        : card.classList.contains('far-prev') ? -2 : 2;
+      if (img) fitGalleryCard(card, img, offset);
+    });
+  });
+}, { passive: true });
 
 function moveGallery(direction) {
   const total = portfolio[activeCategory].photos.length;
