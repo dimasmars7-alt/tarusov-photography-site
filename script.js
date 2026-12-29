@@ -4,8 +4,12 @@ const portfolio = {
   boat: {
     label: 'Катера и яхты',
     photos: [
-      { src: photo('tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg'), alt: 'Катер на воде в закатном свете' },
-      { src: photo('tild3637-3066-4161-b632-663236346439/_MG_4887.jpg'), alt: 'Катер, кадр из портфолио съёмки на воде' }
+      { src: photo('tild3637-3066-4161-b632-663236346439/_MG_4887.jpg'), alt: 'Белый катер Axopar на воде' },
+      { src: 'assets/portfolio/boats/axopar-hull.png', alt: 'Деталь корпуса катера Axopar в ангаре' },
+      { src: 'assets/portfolio/boats/axopar-rail-detail.png', alt: 'Полированная металлическая деталь катера Axopar' },
+      { src: 'assets/portfolio/boats/axopar-verado-350.png', alt: 'Корма катера и подвесной мотор Verado 350' },
+      { src: 'assets/portfolio/boats/boat-workshop-wide.jpg', alt: 'Катер на прицепе в мастерской' },
+      { src: 'assets/portfolio/boats/boat-through-orange-door.png', alt: 'Катер в ангаре за оранжевой дверной стойкой' }
     ]
   },
   auto: {
