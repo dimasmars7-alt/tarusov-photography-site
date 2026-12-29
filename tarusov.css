@@ -461,3 +461,7 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
   html.motion-observer-ready .direction-card.reveal-on-scroll{opacity:1;transition:none}
   button,.header-cta,.hero-action,.service-more,.dialog-cta,.contacts-primary{transition:none}
 }
+
+.direction-card span{opacity:.9;transition:opacity .28s ease,filter .28s ease}
+.direction-card:hover span,.direction-card.is-active span{opacity:1;filter:brightness(1.08)}
+@media(prefers-reduced-motion:reduce){.direction-card span{transition:none}}
