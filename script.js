@@ -49,6 +49,22 @@ const portfolio = {
   }
 };
 
+portfolio.featured = {
+  label: 'Избранное',
+  photos: [
+    portfolio.boat.photos[0],
+    portfolio.auto.photos[0],
+    portfolio.walk.photos[0],
+    portfolio.business.photos[0],
+    portfolio.studio.photos[0],
+    portfolio.boat.photos[1],
+    portfolio.auto.photos[4],
+    portfolio.walk.photos[2],
+    portfolio.business.photos[1],
+    portfolio.studio.photos[2]
+  ]
+};
+
 const services = {
   boat: {
     group: 'tech', label: 'Катера и яхты', price: 'от 8 000 ₽', image: portfolio.boat.photos[0],
@@ -100,13 +116,24 @@ const services = {
   }
 };
 
-let activeCategory = 'boat';
+let activeCategory = 'featured';
 let activeIndex = 0;
 const galleryTrack = document.querySelector('#gallery-track');
 const galleryStage = document.querySelector('#gallery-stage');
 const currentNumber = document.querySelector('#gallery-current');
 const totalNumber = document.querySelector('#gallery-total');
 const portfolioTitle = document.querySelector('#portfolio-title');
+const motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+let reducedMotion = Boolean(motionPreference?.matches);
+const galleryElement = document.querySelector('.gallery');
+const photoViewer = document.querySelector('#photo-viewer');
+const viewerImage = document.querySelector('#viewer-image');
+const viewerLabel = document.querySelector('#viewer-label');
+const viewerCurrent = document.querySelector('#viewer-current');
+const viewerTotal = document.querySelector('#viewer-total');
+const viewerClose = document.querySelector('.viewer-close');
+const viewerPrev = document.querySelector('.viewer-prev');
+const viewerNext = document.querySelector('.viewer-next');
 
 function fitGalleryCard(card, img, offset) {
   if (!img.naturalWidth || !img.naturalHeight) return;
@@ -128,7 +155,7 @@ function fitGalleryCard(card, img, offset) {
   card.classList.toggle('landscape', ratio > 1);
 }
 
-function renderGallery() {
+function renderGallery(direction = 0) {
   const set = portfolio[activeCategory];
   const photos = set.photos;
   const total = photos.length;
@@ -140,6 +167,17 @@ function renderGallery() {
     const card = document.createElement('figure');
     card.className = `gallery-card ${offset === 0 ? 'current' : offset === -1 ? 'prev' : offset === 1 ? 'next' : offset < 0 ? 'far-prev' : 'far-next'}`;
     card.classList.add('gallery-entering');
+    card.style.setProperty('--gallery-enter-x', `${direction * 18}px`);
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
+    card.setAttribute('aria-label', `Открыть фотографию «${item.alt}», кадр ${index + 1} из ${total}`);
+    card.addEventListener('click', () => openPhoto(index));
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openPhoto(index);
+      }
+    });
     if (total === 1) card.classList.add('current');
     const img = document.createElement('img');
     img.alt = item.alt;
@@ -179,11 +217,12 @@ window.addEventListener('resize', () => {
   });
 }, { passive: true });
 
-function moveGallery(direction) {
+function moveGallery(direction, automatic = false) {
   const total = portfolio[activeCategory].photos.length;
   if (total < 2) return;
   activeIndex = (activeIndex + direction + total) % total;
-  renderGallery();
+  renderGallery(direction);
+  if (!automatic) pauseFeaturedAutoplayForInteraction();
 }
 
 document.querySelectorAll('[data-portfolio-category]').forEach((button) => {
@@ -192,6 +231,7 @@ document.querySelectorAll('[data-portfolio-category]').forEach((button) => {
     activeIndex = 0;
     document.querySelectorAll('[data-portfolio-category]').forEach((item) => item.classList.toggle('is-active', item === button));
     renderGallery();
+    updateFeaturedAutoplay();
     document.querySelector('#portfolio').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
@@ -212,6 +252,171 @@ galleryStage.addEventListener('pointerup', (event) => {
 });
 galleryStage.addEventListener('pointercancel', () => { swipeStart = null; });
 renderGallery();
+
+let viewerIdleTimer = 0;
+let viewerSwipeStart = null;
+let suppressViewerBackdropClick = false;
+function showViewerControls() {
+  photoViewer.classList.remove('controls-hidden');
+  clearTimeout(viewerIdleTimer);
+  if (photoViewer.open) viewerIdleTimer = window.setTimeout(() => photoViewer.classList.add('controls-hidden'), 2600);
+}
+
+function updateViewerPhoto(direction = 0) {
+  const set = portfolio[activeCategory];
+  const photo = set.photos[activeIndex];
+  viewerImage.alt = photo.alt;
+  viewerLabel.textContent = set.label;
+  viewerCurrent.textContent = String(activeIndex + 1).padStart(2, '0');
+  viewerTotal.textContent = String(set.photos.length).padStart(2, '0');
+  viewerImage.style.setProperty('--viewer-enter-x', direction === 0 ? '0px' : `${direction * 22}px`);
+  viewerImage.classList.add('is-changing');
+  const finishTransition = () => requestAnimationFrame(() => viewerImage.classList.remove('is-changing'));
+  viewerImage.onload = finishTransition;
+  viewerImage.onerror = finishTransition;
+  viewerImage.src = photo.src;
+  if (viewerImage.complete && viewerImage.naturalWidth) finishTransition();
+}
+
+function openPhoto(index) {
+  activeIndex = index;
+  renderGallery();
+  photoViewer.showModal();
+  updateViewerPhoto(0);
+  showViewerControls();
+  updateFeaturedAutoplay();
+  viewerClose.focus({ preventScroll: true });
+}
+
+function changeViewerPhoto(direction) {
+  const total = portfolio[activeCategory].photos.length;
+  if (!total) return;
+  activeIndex = (activeIndex + direction + total) % total;
+  renderGallery(direction);
+  updateViewerPhoto(direction);
+  showViewerControls();
+  pauseFeaturedAutoplayForInteraction();
+}
+
+viewerClose.addEventListener('click', () => photoViewer.close());
+viewerPrev.addEventListener('click', () => changeViewerPhoto(-1));
+viewerNext.addEventListener('click', () => changeViewerPhoto(1));
+photoViewer.addEventListener('click', (event) => {
+  if (event.target !== photoViewer) return;
+  if (suppressViewerBackdropClick) {
+    suppressViewerBackdropClick = false;
+    return;
+  }
+  photoViewer.close();
+});
+photoViewer.addEventListener('close', () => {
+  clearTimeout(viewerIdleTimer);
+  photoViewer.classList.remove('controls-hidden');
+  pauseFeaturedAutoplayForInteraction();
+  updateFeaturedAutoplay();
+});
+photoViewer.addEventListener('pointermove', showViewerControls);
+photoViewer.addEventListener('pointerdown', (event) => {
+  showViewerControls();
+  viewerSwipeStart = { x: event.clientX, y: event.clientY };
+});
+photoViewer.addEventListener('pointerup', (event) => {
+  if (!viewerSwipeStart) return;
+  const dx = event.clientX - viewerSwipeStart.x;
+  const dy = event.clientY - viewerSwipeStart.y;
+  viewerSwipeStart = null;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+    suppressViewerBackdropClick = true;
+    window.setTimeout(() => { suppressViewerBackdropClick = false; }, 250);
+    changeViewerPhoto(dx < 0 ? 1 : -1);
+  }
+});
+photoViewer.addEventListener('pointercancel', () => { viewerSwipeStart = null; });
+photoViewer.addEventListener('keydown', (event) => {
+  showViewerControls();
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    changeViewerPhoto(-1);
+  } else if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    changeViewerPhoto(1);
+  }
+});
+
+let featuredAutoplayTimer = 0;
+let galleryVisible = false;
+let galleryHovered = false;
+let galleryFocused = false;
+let galleryTouching = false;
+let manualAutoplayPauseUntil = 0;
+function stopFeaturedAutoplay() {
+  clearTimeout(featuredAutoplayTimer);
+  featuredAutoplayTimer = 0;
+}
+function updateFeaturedAutoplay() {
+  stopFeaturedAutoplay();
+  if (activeCategory !== 'featured' || reducedMotion || !galleryVisible || galleryHovered || galleryFocused || galleryTouching || photoViewer.open || document.hidden) return;
+  const pauseRemaining = manualAutoplayPauseUntil - Date.now();
+  if (pauseRemaining > 0) {
+    featuredAutoplayTimer = window.setTimeout(() => {
+      manualAutoplayPauseUntil = 0;
+      updateFeaturedAutoplay();
+    }, pauseRemaining);
+    return;
+  }
+  featuredAutoplayTimer = window.setTimeout(() => {
+    featuredAutoplayTimer = 0;
+    if (activeCategory !== 'featured' || reducedMotion || photoViewer.open || galleryHovered || galleryFocused || galleryTouching || document.hidden) return;
+    moveGallery(1, true);
+    updateFeaturedAutoplay();
+  }, 5000);
+}
+function pauseFeaturedAutoplayForInteraction() {
+  manualAutoplayPauseUntil = Date.now() + 5000;
+  updateFeaturedAutoplay();
+}
+galleryElement.addEventListener('mouseenter', () => { galleryHovered = true; updateFeaturedAutoplay(); });
+galleryElement.addEventListener('mouseleave', () => { galleryHovered = false; updateFeaturedAutoplay(); });
+galleryElement.addEventListener('focusin', () => { galleryFocused = true; updateFeaturedAutoplay(); });
+galleryElement.addEventListener('focusout', (event) => {
+  if (!galleryElement.contains(event.relatedTarget)) {
+    galleryFocused = false;
+    updateFeaturedAutoplay();
+  }
+});
+galleryElement.addEventListener('pointerdown', (event) => {
+  if (event.pointerType === 'touch') {
+    galleryTouching = true;
+    updateFeaturedAutoplay();
+  }
+});
+galleryElement.addEventListener('pointerup', (event) => {
+  if (event.pointerType === 'touch') {
+    galleryTouching = false;
+    pauseFeaturedAutoplayForInteraction();
+  }
+});
+galleryElement.addEventListener('pointercancel', () => {
+  galleryTouching = false;
+  updateFeaturedAutoplay();
+});
+document.addEventListener('visibilitychange', updateFeaturedAutoplay);
+if (motionPreference?.addEventListener) {
+  motionPreference.addEventListener('change', (event) => {
+    reducedMotion = event.matches;
+    updateFeaturedAutoplay();
+  });
+}
+if ('IntersectionObserver' in window) {
+  const galleryVisibilityObserver = new IntersectionObserver((entries) => {
+    galleryVisible = entries.some((entry) => entry.isIntersecting);
+    updateFeaturedAutoplay();
+  }, { threshold: 0.2 });
+  galleryVisibilityObserver.observe(galleryElement);
+} else {
+  galleryVisible = true;
+  updateFeaturedAutoplay();
+}
 
 const serviceDialog = document.querySelector('#service-dialog');
 const dialogTitle = document.querySelector('#dialog-title');
@@ -278,7 +483,6 @@ mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click'
   mobileMenu.classList.remove('is-open');
 }));
 
-const motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 if (!motionPreference?.matches && 'IntersectionObserver' in window) {
   const processSection = document.querySelector('.process');
   processSection?.classList.add('motion-ready');

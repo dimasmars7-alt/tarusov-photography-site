@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tarusov.css?v=41">
+  <link rel="stylesheet" href="tarusov.css?v=42">
 </head>
 <body>
   <header class="site-header">
@@ -43,7 +43,7 @@
     <section class="directions section-shell" id="directions" aria-labelledby="directions-title">
       <div class="section-heading"><span class="accent-line"></span><h2 id="directions-title">Направления съёмки</h2></div>
       <div class="direction-grid">
-        <button class="direction-card is-active" type="button" data-portfolio-category="boat"><img src="https://static.tildacdn.com/tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg" alt="Катер на воде в закатном свете"><span>Катера<br>и яхты</span></button>
+        <button class="direction-card" type="button" data-portfolio-category="boat"><img src="https://static.tildacdn.com/tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg" alt="Катер на воде в закатном свете"><span>Катера<br>и яхты</span></button>
         <button class="direction-card" type="button" data-portfolio-category="auto"><img src="https://static.tildacdn.com/tild3632-3132-4034-b363-646130653636/_DSF5143.jpg" alt="Автомобильная фотосъёмка"><span>Автомобили</span></button>
         <button class="direction-card" type="button" data-portfolio-category="walk"><img src="https://static.tildacdn.com/tild3465-3231-4139-b530-333332393536/_HNmls7mlZA.jpg" alt="Индивидуальный портрет на прогулке"><span>Индивидуальные<br>прогулки</span></button>
         <button class="direction-card" type="button" data-portfolio-category="business"><img src="https://static.tildacdn.com/tild3965-3665-4634-b033-376162353232/5O2pWNFz5z4.jpg" alt="Съёмка выступления на сцене"><span>Коммерческие<br>проекты</span></button>
@@ -52,7 +52,7 @@
     </section>
 
     <section class="portfolio section-shell" id="portfolio" aria-labelledby="portfolio-title">
-      <div class="section-heading portfolio-heading"><span class="accent-line"></span><h2 id="portfolio-title">Портфолио: Катера и яхты</h2><span class="heading-chevron" aria-hidden="true"></span></div>
+      <div class="section-heading portfolio-heading"><span class="accent-line"></span><h2 id="portfolio-title">Портфолио: Избранное</h2><span class="heading-chevron" aria-hidden="true"></span></div>
       <div class="gallery" aria-label="Галерея портфолио">
         <div class="gallery-stage" id="gallery-stage" tabindex="0" aria-label="Кадры выбранного направления. Используйте стрелки для переключения">
           <div class="gallery-track" id="gallery-track"></div>
@@ -63,6 +63,20 @@
         <div class="gallery-count"><span class="count-rule"></span><strong id="gallery-current">01</strong><span>/</span><span id="gallery-total">01</span><span class="count-rule"></span></div>
       </div>
     </section>
+
+    <dialog class="photo-viewer" id="photo-viewer" aria-label="Полноэкранный просмотр фотографий">
+      <button class="viewer-close" type="button" aria-label="Закрыть просмотр">×</button>
+      <button class="viewer-arrow viewer-prev" type="button" aria-label="Предыдущий кадр">←</button>
+      <figure class="viewer-frame">
+        <img class="viewer-image" id="viewer-image" alt="">
+        <figcaption class="viewer-caption">
+          <span class="viewer-label" id="viewer-label">Избранное</span>
+          <span class="viewer-counter"><b id="viewer-current">01</b><span>/</span><span id="viewer-total">01</span></span>
+        </figcaption>
+      </figure>
+      <button class="viewer-arrow viewer-next" type="button" aria-label="Следующий кадр">→</button>
+      <p class="viewer-hint" aria-hidden="true">← → или свайп для перелистывания</p>
+    </dialog>
 
     <section class="services section-shell" id="services" aria-labelledby="services-title">
       <span class="anchor-target" id="pricing" aria-hidden="true"></span>
@@ -103,6 +117,6 @@
     </section>
   </main>
   <footer><a class="brand-home brand-home-footer" href="#top" aria-label="TARUSOV, на главную"><img class="brand-logo brand-logo-footer" src="assets/tarusov-logo.png?v=3" alt="TARUSOV — фото, видео, продакшен" width="126" height="90" style="width:126px;height:90px;object-fit:contain"></a><p>Фото и видео катеров, автомобилей, людей и коммерческих проектов<br>Санкт-Петербург и Ленинградская область</p><nav aria-label="Навигация в подвале"><a href="#portfolio">Портфолио</a><a href="#services">Услуги</a><a href="#about">О себе</a><a href="#contacts">Контакты</a></nav></footer>
-  <script src="script.js?v=13" defer></script>
+  <script src="script.js?v=14" defer></script>
 </body>
 </html>
