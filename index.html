@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0D0F">
+  <meta name="description" content="TARUSOV — фото и видео. Съёмка катеров, автомобилей, людей и коммерческих проектов в Санкт-Петербурге и Ленинградской области.">
+  <title>TARUSOV — фото и видео</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tarusov.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="TARUSOV, на главную">TARUSOV</a>
+    <nav class="desktop-nav" aria-label="Основная навигация">
+      <a href="#portfolio">Портфолио</a><a href="#services">Услуги</a><a href="#about">О себе</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="header-cta" href="https://t.me/Dmitry_tarusov" target="_blank" rel="noopener noreferrer">Обсудить съёмку</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Меню</button>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Навигация">
+    <a href="#portfolio">Портфолио</a><a href="#services">Услуги</a><a href="#about">О себе</a><a href="#contacts">Контакты</a><a href="https://t.me/Dmitry_tarusov" target="_blank" rel="noopener noreferrer">Обсудить съёмку</a>
+  </nav>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="accent-line"></span>
+        <h1 id="hero-title">TARUSOV</h1>
+        <h2>Фото и видео</h2>
+        <p>Съёмка катеров, автомобилей, людей и коммерческих проектов</p>
+        <p class="hero-byline">Дмитрий Тарусов · Санкт-Петербург и Ленинградская область</p>
+      </div>
+    </section>
+
+    <section class="directions section-shell" id="directions" aria-labelledby="directions-title">
+      <div class="section-heading"><span class="accent-line"></span><h2 id="directions-title">Направления съёмки</h2></div>
+      <div class="direction-grid">
+        <button class="direction-card is-active" type="button" data-portfolio-category="boat"><img src="https://static.tildacdn.com/tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg" alt="Катер на воде в закатном свете"><span>Катера<br>и яхты</span></button>
+        <button class="direction-card" type="button" data-portfolio-category="auto"><img src="https://static.tildacdn.com/tild3632-3132-4034-b363-646130653636/_DSF5143.jpg" alt="Автомобильная фотосъёмка"><span>Автомобили</span></button>
+        <button class="direction-card" type="button" data-portfolio-category="walk"><img src="https://static.tildacdn.com/tild3165-3730-4466-b839-356233336463/_MG_2982.jpg" alt="Портретная съёмка у воды"><span>Индивидуальные<br>прогулки</span></button>
+        <button class="direction-card" type="button" data-portfolio-category="business"><img src="https://static.tildacdn.com/tild3965-3665-4634-b033-376162353232/5O2pWNFz5z4.jpg" alt="Съёмка выступления на сцене"><span>Коммерческие<br>проекты</span></button>
+        <button class="direction-card" type="button" data-portfolio-category="studio"><img src="https://static.tildacdn.com/tild6138-3934-4933-b464-333764656134/_DSF0690.jpg" alt="Студийная портретная фотосъёмка"><span>Студийные<br>фотосессии</span></button>
+      </div>
+    </section>
+
+    <section class="portfolio section-shell" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="section-heading portfolio-heading"><span class="accent-line"></span><h2 id="portfolio-title">Портфолио: Катера и яхты</h2><span class="heading-chevron" aria-hidden="true"></span></div>
+      <div class="gallery" aria-label="Галерея портфолио">
+        <div class="gallery-stage" id="gallery-stage" tabindex="0" aria-label="Кадры выбранного направления. Используйте стрелки для переключения">
+          <div class="gallery-track" id="gallery-track"></div>
+          <button class="gallery-arrow gallery-prev" type="button" aria-label="Предыдущий кадр">←</button>
+          <button class="gallery-arrow gallery-next" type="button" aria-label="Следующий кадр">→</button>
+        </div>
+        <p class="swipe-hint"><span aria-hidden="true">← ☞ →</span> Свайпните, чтобы листать</p>
+        <div class="gallery-count"><span class="count-rule"></span><strong id="gallery-current">01</strong><span>/</span><span id="gallery-total">01</span><span class="count-rule"></span></div>
+      </div>
+    </section>
+
+    <section class="services section-shell" id="services" aria-labelledby="services-title">
+      <span class="anchor-target" id="pricing" aria-hidden="true"></span>
+      <div class="section-heading"><span class="accent-line"></span><h2 id="services-title">Услуги и стоимость</h2></div>
+      <div class="services-layout">
+        <div class="services-collage" aria-label="Фотографии направлений съёмки">
+          <div class="collage-band collage-band-tech"><img src="https://static.tildacdn.com/tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg" alt="Катер на воде"><img src="https://static.tildacdn.com/tild3639-6666-4563-a433-346536633331/_DSF5155.jpg" alt="Автомобиль на съёмке"></div>
+          <div class="collage-band collage-band-business"><img src="https://static.tildacdn.com/tild3965-3665-4634-b033-376162353232/5O2pWNFz5z4.jpg" alt="Выступление на сцене"></div>
+          <div class="collage-band collage-band-people"><img src="https://static.tildacdn.com/tild3165-3730-4466-b839-356233336463/_MG_2982.jpg" alt="Индивидуальная фотосессия"><img src="https://static.tildacdn.com/tild6138-3934-4933-b464-333764656134/_DSF0690.jpg" alt="Студийная фотосессия"></div>
+        </div>
+        <div class="service-list">
+          <article class="service-group"><span class="service-slash">/</span><div class="service-group-content"><h3>Техника</h3><ul><li><span>Катера и яхты</span><b>от 8 000 ₽</b></li><li><span>Автомобильная съёмка</span><b>от 6 000 ₽</b></li></ul><button class="service-more" type="button" data-open-service="tech">Подробнее</button></div></article>
+          <article class="service-group"><span class="service-slash">/</span><div class="service-group-content"><h3>Бизнес и события</h3><ul><li><span>Фото и видео для бизнеса</span><b>от 15 000 ₽</b></li><li><span>Репортажная съёмка</span><b>от 14 000 ₽</b></li></ul><button class="service-more" type="button" data-open-service="business">Подробнее</button></div></article>
+          <article class="service-group"><span class="service-slash">/</span><div class="service-group-content"><h3>Портреты</h3><ul><li><span>Студийная фотосессия</span><b>от 8 000 ₽</b></li><li><span>Индивидуальная фотосессия</span><b>от 5 000 ₽</b></li></ul><button class="service-more" type="button" data-open-service="portraits">Подробнее</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="service-dialog" id="service-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="Закрыть окно">×</button>
+      <div class="dialog-image"><img id="dialog-image" src="" alt=""></div>
+      <div class="dialog-content"><p class="dialog-kicker">СЪЁМКА TARUSOV</p><h2 id="dialog-title">Услуги</h2><div class="dialog-options" id="dialog-options"></div><p class="dialog-description" id="dialog-description"></p><p class="dialog-price" id="dialog-price"></p><a class="dialog-cta" id="dialog-cta" href="https://t.me/Dmitry_tarusov" target="_blank" rel="noopener noreferrer">Обсудить эту съёмку</a></div>
+    </dialog>
+
+    <section class="process section-shell" aria-labelledby="process-title">
+      <div class="section-heading"><span class="accent-line"></span><h2 id="process-title">Как проходит съёмка</h2></div>
+      <div class="process-line" aria-hidden="true"></div>
+      <ol class="process-steps"><li><b>01</b><span>Обсуждаем<br>задачу</span></li><li><b>02</b><span>Согласуем формат<br>и стоимость</span></li><li><b>03</b><span>Проводим<br>съёмку</span></li><li><b>04</b><span>Передаю готовый<br>материал</span></li></ol>
+    </section>
+
+    <section class="about section-shell" id="about" aria-labelledby="about-title">
+      <div class="about-photo-placeholder"><span>Место для оригинального рабочего кадра</span><small>Потребуется фото Дмитрия на съёмке</small></div>
+      <div class="about-copy"><span class="vertical-accent"></span><div><h2 id="about-title">Дмитрий Тарусов</h2><p>Фотограф и видеограф. Снимаю катера, автомобили, портреты и коммерческие проекты в Санкт-Петербурге и Ленинградской области.</p></div></div>
+    </section>
+
+    <section class="contacts section-shell" id="contacts" aria-labelledby="contacts-title">
+      <div class="contacts-copy"><div class="section-heading"><span class="accent-line"></span><h2 id="contacts-title">Обсудить съёмку</h2></div><p>Расскажите о задаче, примерной дате и месте. Обсудим формат съёмки.</p><div class="contact-links"><a href="https://t.me/Dmitry_tarusov" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://vk.ru/tarusov_ph" target="_blank" rel="noopener noreferrer">VK</a><a href="mailto:tarusovdmit@yandex.ru">tarusovdmit@yandex.ru</a></div></div>
+      <form class="booking-form" id="booking-form" action="mailto:tarusovdmit@yandex.ru" method="get"><h3>Записаться на съёмку</h3><label>Ваше имя<input name="name" type="text" autocomplete="name" required></label><label>Как с вами связаться<input name="contact" type="text" placeholder="Телефон, Telegram или email" required></label><label>Направление<select name="service" required><option value="" disabled selected>Выберите направление</option><option>Катера и яхты</option><option>Автомобильная съёмка</option><option>Фото и видео для бизнеса</option><option>Репортажная съёмка</option><option>Индивидуальная фотосессия</option><option>Студийная фотосессия</option></select></label><label>Задача<textarea name="message" rows="3"></textarea></label><button type="submit">Подготовить заявку</button><p class="form-hint">Откроется почта с заполненной заявкой. Проверьте её и нажмите «Отправить».</p></form>
+    </section>
+  </main>
+  <footer><a class="wordmark" href="#top">TARUSOV</a><p>Фото и видео катеров, автомобилей, людей и коммерческих проектов<br>Санкт-Петербург и Ленинградская область</p><nav aria-label="Навигация в подвале"><a href="#portfolio">Портфолио</a><a href="#services">Услуги</a><a href="#about">О себе</a><a href="#contacts">Контакты</a></nav></footer>
+  <script src="script.js?v=8" defer></script>
+</body>
+</html>
