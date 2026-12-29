@@ -218,16 +218,16 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
   }
 }
 
-/* Keep hero copy separate from the single boat photograph */
+
+/* Full-width hero photo also continues beneath the copy */
 .hero{
   background:#06131a;
 }
 .hero-photo{
   position:absolute;
   z-index:0;
-  top:0;
-  right:0;
-  width:64%;
+  inset:0;
+  width:100%;
   height:100%;
   display:block;
   object-fit:cover;
@@ -239,7 +239,7 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
   z-index:1;
   inset:0;
   pointer-events:none;
-  background:linear-gradient(90deg,#06131a 0%,#06131a 28%,rgba(6,19,26,.94) 36%,rgba(6,19,26,.46) 47%,rgba(6,19,26,.06) 63%,transparent 78%);
+  background:linear-gradient(90deg,rgba(4,14,20,.96) 0%,rgba(4,14,20,.88) 22%,rgba(4,14,20,.62) 40%,rgba(4,14,20,.26) 58%,rgba(4,14,20,.06) 80%);
 }
 .hero:after{z-index:1}
 .hero-copy{
@@ -252,15 +252,13 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
     min-height:680px;
   }
   .hero-photo{
-    top:auto;
-    bottom:0;
-    right:0;
+    inset:0;
     width:100%;
-    height:38%;
-    object-position:center 58%;
+    height:100%;
+    object-position:center center;
   }
   .hero:before{
-    background:linear-gradient(180deg,#06131a 0%,#06131a 44%,rgba(6,19,26,.7) 51%,rgba(6,19,26,0) 66%);
+    background:linear-gradient(90deg,rgba(4,14,20,.83) 0%,rgba(4,14,20,.68) 48%,rgba(4,14,20,.28) 100%),linear-gradient(180deg,rgba(4,14,20,.66) 0%,rgba(4,14,20,.2) 62%,rgba(4,14,20,.28) 100%);
   }
   .hero-copy{
     margin:104px 24px 0;
