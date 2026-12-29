@@ -5,11 +5,11 @@ const portfolio = {
     label: 'Катера и яхты',
     photos: [
       { src: photo('tild3637-3066-4161-b632-663236346439/_MG_4887.jpg'), alt: 'Белый катер Axopar на воде' },
-      { src: 'assets/portfolio/boats/axopar-hull.png', alt: 'Деталь корпуса катера Axopar в ангаре' },
-      { src: 'assets/portfolio/boats/axopar-rail-detail.png', alt: 'Полированная металлическая деталь катера Axopar' },
-      { src: 'assets/portfolio/boats/axopar-verado-350.png', alt: 'Корма катера и подвесной мотор Verado 350' },
-      { src: 'assets/portfolio/boats/boat-workshop-wide.jpg', alt: 'Катер на прицепе в мастерской' },
-      { src: 'assets/portfolio/boats/boat-through-orange-door.png', alt: 'Катер в ангаре за оранжевой дверной стойкой' }
+      { src: 'assets/portfolio/boats/axopar-hull.png?v=2', alt: 'Деталь корпуса катера Axopar в ангаре' },
+      { src: 'assets/portfolio/boats/axopar-rail-detail.png?v=2', alt: 'Полированная металлическая деталь катера Axopar' },
+      { src: 'assets/portfolio/boats/axopar-verado-350.png?v=2', alt: 'Корма катера и подвесной мотор Verado 350' },
+      { src: 'assets/portfolio/boats/boat-workshop-wide.jpg?v=2', alt: 'Катер на прицепе в мастерской' },
+      { src: 'assets/portfolio/boats/boat-through-orange-door.png?v=2', alt: 'Катер в ангаре за оранжевой дверной стойкой' }
     ]
   },
   auto: {
