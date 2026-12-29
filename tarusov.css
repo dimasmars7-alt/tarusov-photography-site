@@ -632,3 +632,29 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
 
 /* Match the original studio portrait framing in the services collage */
 .services-collage-photo:nth-child(6){object-position:center 0%}
+
+
+/* Match the supplied boat-collage reference without altering the source photo */
+.services-collage-photo-frame-boat{
+  display:block;
+  position:relative;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  border:1px solid #ee762b;
+  border-radius:3px;
+  background:#0b141a;
+}
+.services-collage-photo-frame-boat .services-collage-photo{
+  width:100%;
+  height:100%;
+  max-width:none;
+  border:0;
+  border-radius:0;
+  object-fit:cover;
+  object-position:center 58%;
+  transform:scale(1.14);
+  transform-origin:center center;
+}
