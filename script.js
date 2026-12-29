@@ -239,3 +239,8 @@ mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click'
   mobileMenu.classList.remove('is-open');
 }));
 
+
+document.querySelectorAll('.direction-card, .services-collage-panel').forEach((frame) => {
+  const image = frame.querySelector('img');
+  if (image) frame.style.setProperty('--frame-photo', `url("${image.currentSrc || image.src}")`);
+});
