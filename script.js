@@ -270,6 +270,29 @@ function showViewerControls() {
   if (photoViewer.open) viewerIdleTimer = window.setTimeout(() => photoViewer.classList.add('controls-hidden'), 2600);
 }
 
+function positionViewerArrows() {
+  if (!photoViewer.open || !viewerImage.naturalWidth) return;
+  const imageBounds = viewerImage.getBoundingClientRect();
+  const viewerWidth = photoViewer.clientWidth;
+  const prevWidth = viewerPrev.getBoundingClientRect().width || 48;
+  const nextWidth = viewerNext.getBoundingClientRect().width || 48;
+  const gap = Math.min(40, Math.max(24, viewerWidth * 0.025));
+  const edgeInset = window.matchMedia('(max-width: 600px)').matches ? 10 : 16;
+  const leftSpace = imageBounds.left;
+  const rightSpace = viewerWidth - imageBounds.right;
+  const left = leftSpace >= prevWidth + gap + edgeInset
+    ? imageBounds.left - gap - prevWidth
+    : edgeInset;
+  const right = rightSpace >= nextWidth + gap + edgeInset
+    ? viewerWidth - imageBounds.right - gap - nextWidth
+    : edgeInset;
+  viewerPrev.style.left = `${Math.round(left)}px`;
+  viewerNext.style.right = `${Math.round(right)}px`;
+}
+
+window.addEventListener('resize', positionViewerArrows, { passive: true });
+window.visualViewport?.addEventListener('resize', positionViewerArrows, { passive: true });
+
 function updateViewerPhoto(direction = 0) {
   const set = portfolio[activeCategory];
   const photo = set.photos[activeIndex];
@@ -279,7 +302,10 @@ function updateViewerPhoto(direction = 0) {
   viewerTotal.textContent = String(set.photos.length).padStart(2, '0');
   viewerImage.style.setProperty('--viewer-enter-x', direction === 0 ? '0px' : `${direction * 22}px`);
   viewerImage.classList.add('is-changing');
-  const finishTransition = () => requestAnimationFrame(() => viewerImage.classList.remove('is-changing'));
+  const finishTransition = () => requestAnimationFrame(() => {
+    positionViewerArrows();
+    viewerImage.classList.remove('is-changing');
+  });
   viewerImage.onload = finishTransition;
   viewerImage.onerror = finishTransition;
   viewerImage.src = photo.src;
