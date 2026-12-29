@@ -36,3 +36,21 @@ body{background:linear-gradient(180deg,rgba(5,13,18,.86),rgba(5,13,18,.91)),url(
   .hero{background-size:100% 100%,100% 100%,cover;background-position:center,center,center 56%}
   body{background-attachment:scroll,fixed}
 }
+
+
+/* Галерея портфолио увеличена для комфортного просмотра */
+.gallery{min-height:410px}
+.gallery-stage{height:360px;max-width:1160px}
+.gallery-card{width:clamp(200px,25vw,320px);height:clamp(265px,31vw,365px)}
+@media(max-width:850px){
+  .gallery{min-height:390px}
+  .gallery-stage{height:335px}
+  .gallery-card{width:clamp(195px,64vw,270px);height:clamp(255px,81vw,330px)}
+  .gallery-card.prev{transform:translate(-126%,-45%) rotate(-6deg) scale(.8)}
+  .gallery-card.next{transform:translate(26%,-45%) rotate(6deg) scale(.8)}
+}
+@media(max-width:420px){
+  .gallery{min-height:390px}
+  .gallery-stage{height:335px}
+  .gallery-card{width:clamp(190px,66vw,270px);height:clamp(250px,82vw,330px)}
+}
