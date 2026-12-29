@@ -525,3 +525,9 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
 /* Let clicks on the empty viewer area reach the dialog backdrop */
 .viewer-frame{pointer-events:none}
 .viewer-image,.viewer-caption{pointer-events:auto}
+
+
+/* Move the hero copy slightly lower while keeping the mobile layout compact */
+.hero-copy{margin-top:144px}
+@media(max-width:850px){.hero-copy{margin-top:116px}}
+@media(max-width:420px){.hero-copy{margin-top:108px}}
