@@ -133,9 +133,9 @@ body:before{content:"";position:fixed;inset:-22px;z-index:-1;pointer-events:none
 }
 .services-collage-panel--walk{
   left:6.5%;
-  top:calc(66% - 2px);
+  top:64.5%;
   width:43%;
-  height:calc(33.4% + 2px);
+  height:34.9%;
 }
 .services-collage-panel--walk img{object-position:center 48%}
 @media(max-width:850px){
