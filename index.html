@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tarusov.css?v=93">
+  <link rel="stylesheet" href="tarusov.css?v=94">
 </head>
 <body>
   <header class="site-header">
@@ -119,8 +119,11 @@
             <img class="services-collage-photo" src="assets/services-studio-wide.svg?v=1" alt="Студийная портретная фотосъёмка" loading="lazy" decoding="async">
           </div>
         </div>
-        <div class="service-list service-list-compact">
-          <article class="service-group">
+        <div class="service-list service-list-compact" tabindex="0" role="region" aria-roledescription="карусель" aria-label="Категории услуг">
+          <article class="service-group" role="group" aria-roledescription="слайд" aria-label="1 из 3"><div class="service-group-photos" aria-hidden="true">
+              <img src="https://static.tildacdn.com/tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg" alt="" loading="lazy" decoding="async">
+              <img src="https://static.tildacdn.com/tild3632-3132-4034-b363-646130653636/_DSF5143.jpg" alt="" loading="lazy" decoding="async">
+            </div>
             <span class="service-slash" aria-hidden="true">/</span>
             <div class="service-group-content">
               <h3>Техника</h3>
@@ -131,7 +134,10 @@
               <button class="service-more" type="button" data-open-service="tech">Услуги техники</button>
             </div>
           </article>
-          <article class="service-group">
+          <article class="service-group" role="group" aria-roledescription="слайд" aria-label="2 из 3"><div class="service-group-photos" aria-hidden="true">
+              <img src="assets/business-performance-expanded.svg?v=1" alt="" loading="lazy" decoding="async">
+              <img src="assets/business-welding-expanded-2to1.jpg" alt="" loading="lazy" decoding="async">
+            </div>
             <span class="service-slash" aria-hidden="true">/</span>
             <div class="service-group-content">
               <h3>Бизнес и события</h3>
@@ -142,7 +148,10 @@
               <button class="service-more" type="button" data-open-service="business">Съёмка для бизнеса</button>
             </div>
           </article>
-          <article class="service-group">
+          <article class="service-group" role="group" aria-roledescription="слайд" aria-label="3 из 3"><div class="service-group-photos" aria-hidden="true">
+              <img src="assets/services-portrait-field.png" alt="" loading="lazy" decoding="async">
+              <img src="assets/services-studio-wide.svg?v=1" alt="" loading="lazy" decoding="async">
+            </div>
             <span class="service-slash" aria-hidden="true">/</span>
             <div class="service-group-content">
               <h3>Портреты</h3>
@@ -154,11 +163,10 @@
             </div>
           </article>
         </div>
-        <div class="service-carousel-indicator" id="service-carousel-indicator" aria-label="Группа услуг 1 из 3">
-          <button type="button" class="service-carousel-dot is-active" data-service-slide="0" aria-label="Показать группу Техника" aria-current="true"></button>
-          <button type="button" class="service-carousel-dot" data-service-slide="1" aria-label="Показать группу Бизнес и события"></button>
-          <button type="button" class="service-carousel-dot" data-service-slide="2" aria-label="Показать группу Портреты"></button>
-          <span class="service-carousel-count" aria-live="polite">1 из 3</span>
+        <div class="service-carousel-indicator" id="service-carousel-indicator" aria-label="Группа услуг 01 из 03">
+          <button type="button" class="service-carousel-arrow" data-service-step="-1" aria-label="Предыдущая категория">‹</button>
+          <span class="service-carousel-count" aria-live="polite">01 / 03</span>
+          <button type="button" class="service-carousel-arrow" data-service-step="1" aria-label="Следующая категория">›</button>
         </div>
       </div>
     </section>
