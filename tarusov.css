@@ -843,3 +843,8 @@ footer#contacts nav a{font-size:13px;font-weight:600}
 @media(max-width:360px){
   .footer-contact-email{font-size:12px!important}
 }
+
+/* Keep VK and Dzen platform labels together in the footer */
+.footer-contact-links{grid-template-columns:max-content max-content minmax(0,1fr);column-gap:12px;row-gap:9px}
+.footer-contact-links>a:nth-child(3),.footer-contact-links>.footer-contact-email{grid-column:1/-1}
+@media(max-width:850px){.footer-contact-links{grid-template-columns:max-content max-content minmax(0,1fr);column-gap:12px;row-gap:7px}}
