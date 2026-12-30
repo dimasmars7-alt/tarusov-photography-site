@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tarusov.css?v=86">
+  <link rel="stylesheet" href="tarusov.css?v=87">
 </head>
 <body>
   <header class="site-header">
@@ -164,10 +164,13 @@
         <p class="dialog-kicker">СЪЁМКА TARUSOV</p>
         <h2 id="dialog-title">Услуги</h2>
         <p class="dialog-intro" id="dialog-intro"></p>
-        <div class="dialog-options" id="dialog-options"></div>
-        <div class="dialog-details" id="dialog-description"></div>
-        <a class="dialog-portfolio-link" id="dialog-portfolio" href="#portfolio">Посмотреть работы</a>
-        <a class="dialog-cta" id="dialog-cta" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer" data-open-contact-modal>Обсудить эту съёмку</a>
+        <div class="dialog-options" id="dialog-options" aria-label="Варианты услуг"></div>
+        <div class="dialog-tabs" id="dialog-tabs" role="tablist" aria-label="Условия выбранной услуги"></div>
+        <div class="dialog-details" id="dialog-description" role="tabpanel" tabindex="0" aria-live="polite"></div>
+        <div class="dialog-actions">
+          <a class="dialog-portfolio-link" id="dialog-portfolio" href="#portfolio">Посмотреть работы</a>
+          <a class="dialog-cta" id="dialog-cta" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer" data-open-contact-modal>Обсудить эту съёмку</a>
+        </div>
       </div>
     </dialog>
 
@@ -227,6 +230,6 @@
       <a href="#portfolio">Портфолио</a><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a>
     </nav>
   </footer>
-  <script src="script.js?v=34" defer></script>
+  <script src="script.js?v=35" defer></script>
 </body>
 </html>
