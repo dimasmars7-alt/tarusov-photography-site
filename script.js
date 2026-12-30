@@ -744,7 +744,11 @@ dialogPortfolio.addEventListener('click', () => {
   if (!portfolio[category]) return;
   activeCategory = category;
   activeIndex = 0;
+  directionButtons.forEach((button) => button.classList.toggle('is-active', button.dataset.portfolioCategory === category));
+  renderDirectionDetail(category);
+  setDirectionDetailOpen(true);
   renderGallery(0);
+  updateFeaturedAutoplay();
   serviceDialog.close();
 });
 
