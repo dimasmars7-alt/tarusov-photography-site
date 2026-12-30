@@ -808,6 +808,45 @@ dialogPortfolio.addEventListener('click', () => {
   serviceDialog.close();
 });
 
+const serviceCarousel = document.querySelector('.service-list-compact');
+const serviceCarouselCards = [...(serviceCarousel?.querySelectorAll('.service-group') || [])];
+const serviceCarouselDots = [...document.querySelectorAll('.service-carousel-dot')];
+const serviceCarouselStatus = document.querySelector('#service-carousel-indicator');
+const serviceCarouselCount = document.querySelector('.service-carousel-count');
+let serviceCarouselFrame = 0;
+function updateServiceCarouselIndicator() {
+  if (!serviceCarousel || window.innerWidth > 850 || !serviceCarouselCards.length) return;
+  const center = serviceCarousel.getBoundingClientRect().left + serviceCarousel.clientWidth / 2;
+  let activeIndex = 0;
+  let nearestDistance = Infinity;
+  serviceCarouselCards.forEach((card, index) => {
+    const bounds = card.getBoundingClientRect();
+    const distance = Math.abs(bounds.left + bounds.width / 2 - center);
+    if (distance < nearestDistance) { nearestDistance = distance; activeIndex = index; }
+  });
+  serviceCarouselDots.forEach((dot, index) => {
+    const active = index === activeIndex;
+    dot.classList.toggle('is-active', active);
+    if (active) dot.setAttribute('aria-current', 'true');
+    else dot.removeAttribute('aria-current');
+  });
+  if (serviceCarouselCount) serviceCarouselCount.textContent = `${activeIndex + 1} из ${serviceCarouselCards.length}`;
+  if (serviceCarouselStatus) serviceCarouselStatus.setAttribute('aria-label', `Группа услуг ${activeIndex + 1} из ${serviceCarouselCards.length}`);
+}
+function scheduleServiceCarouselIndicator() {
+  cancelAnimationFrame(serviceCarouselFrame);
+  serviceCarouselFrame = requestAnimationFrame(updateServiceCarouselIndicator);
+}
+serviceCarousel?.addEventListener('scroll', scheduleServiceCarouselIndicator, { passive: true });
+window.addEventListener('resize', scheduleServiceCarouselIndicator, { passive: true });
+serviceCarouselDots.forEach((dot) => dot.addEventListener('click', () => {
+  if (!serviceCarousel || window.innerWidth > 850) return;
+  const card = serviceCarouselCards[Number(dot.dataset.serviceSlide)];
+  if (!card) return;
+  card.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+}));
+scheduleServiceCarouselIndicator();
+
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('#mobile-menu');
 let mobileMenuScrollY = 0;
