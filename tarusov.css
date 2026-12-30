@@ -2010,3 +2010,5 @@ button,a{-webkit-tap-highlight-color:transparent}
 
 /* Keep the category photo pairs mobile-only so desktop composition stays unchanged. */
 .service-group-photos{display:none}
+
+@media(max-width:850px){.service-group-photos{display:grid}}
