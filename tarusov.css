@@ -1162,3 +1162,8 @@ button,a{-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:auto!important}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+@media(max-width:600px){
+  .viewer-close{width:44px;height:44px}
+  .viewer-arrow{width:44px;height:46px;margin-top:-23px}
+}
