@@ -810,7 +810,7 @@ dialogPortfolio.addEventListener('click', () => {
 
 const serviceCarousel = document.querySelector('.service-list-compact');
 const serviceCarouselCards = [...(serviceCarousel?.querySelectorAll('.service-group') || [])];
-const serviceCarouselDots = [...document.querySelectorAll('.service-carousel-dot')];
+const serviceCarouselArrows = [...document.querySelectorAll('.service-carousel-arrow')];
 const serviceCarouselStatus = document.querySelector('#service-carousel-indicator');
 const serviceCarouselCount = document.querySelector('.service-carousel-count');
 let serviceCarouselFrame = 0;
@@ -824,27 +824,40 @@ function updateServiceCarouselIndicator() {
     const distance = Math.abs(bounds.left + bounds.width / 2 - center);
     if (distance < nearestDistance) { nearestDistance = distance; activeIndex = index; }
   });
-  serviceCarouselDots.forEach((dot, index) => {
-    const active = index === activeIndex;
-    dot.classList.toggle('is-active', active);
-    if (active) dot.setAttribute('aria-current', 'true');
-    else dot.removeAttribute('aria-current');
+  if (serviceCarouselCount) serviceCarouselCount.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(serviceCarouselCards.length).padStart(2, '0')}`;
+  if (serviceCarouselStatus) serviceCarouselStatus.setAttribute('aria-label', `Группа услуг ${String(activeIndex + 1).padStart(2, '0')} из ${String(serviceCarouselCards.length).padStart(2, '0')}`);
+  serviceCarouselCards.forEach((card, index) => card.setAttribute('aria-label', `${String(index + 1).padStart(2, '0')} из ${String(serviceCarouselCards.length).padStart(2, '0')}`));
+  serviceCarouselArrows.forEach((arrow) => {
+    const step = Number(arrow.dataset.serviceStep);
+    arrow.disabled = (activeIndex === 0 && step < 0) || (activeIndex === serviceCarouselCards.length - 1 && step > 0);
   });
-  if (serviceCarouselCount) serviceCarouselCount.textContent = `${activeIndex + 1} из ${serviceCarouselCards.length}`;
-  if (serviceCarouselStatus) serviceCarouselStatus.setAttribute('aria-label', `Группа услуг ${activeIndex + 1} из ${serviceCarouselCards.length}`);
 }
 function scheduleServiceCarouselIndicator() {
   cancelAnimationFrame(serviceCarouselFrame);
   serviceCarouselFrame = requestAnimationFrame(updateServiceCarouselIndicator);
 }
-serviceCarousel?.addEventListener('scroll', scheduleServiceCarouselIndicator, { passive: true });
-window.addEventListener('resize', scheduleServiceCarouselIndicator, { passive: true });
-serviceCarouselDots.forEach((dot) => dot.addEventListener('click', () => {
+function moveServiceCarousel(step) {
   if (!serviceCarousel || window.innerWidth > 850) return;
-  const card = serviceCarouselCards[Number(dot.dataset.serviceSlide)];
-  if (!card) return;
-  card.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-}));
+  const center = serviceCarousel.getBoundingClientRect().left + serviceCarousel.clientWidth / 2;
+  let activeIndex = 0;
+  let nearestDistance = Infinity;
+  serviceCarouselCards.forEach((card, index) => {
+    const bounds = card.getBoundingClientRect();
+    const distance = Math.abs(bounds.left + bounds.width / 2 - center);
+    if (distance < nearestDistance) { nearestDistance = distance; activeIndex = index; }
+  });
+  const next = Math.max(0, Math.min(serviceCarouselCards.length - 1, activeIndex + step));
+  serviceCarouselCards[next]?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+}
+serviceCarousel?.addEventListener('scroll', scheduleServiceCarouselIndicator, { passive: true });
+serviceCarousel?.addEventListener('keydown', (event) => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (event.target.closest('button, a, input, textarea, select')) return;
+  event.preventDefault();
+  moveServiceCarousel(event.key === 'ArrowRight' ? 1 : -1);
+});
+window.addEventListener('resize', scheduleServiceCarouselIndicator, { passive: true });
+serviceCarouselArrows.forEach((arrow) => arrow.addEventListener('click', () => moveServiceCarousel(Number(arrow.dataset.serviceStep))));
 scheduleServiceCarouselIndicator();
 
 const menuToggle = document.querySelector('.menu-toggle');
