@@ -1316,3 +1316,43 @@ button,a{-webkit-tap-highlight-color:transparent}
   .service-dialog .dialog-content{padding-left:15px;padding-right:15px}
   .service-dialog .dialog-detail p,.service-dialog .dialog-detail-list li{font-size:12px}
 }
+
+/* Service actions use clear labels and a restrained tactile motion. */
+.service-more,
+.dialog-portfolio-link,
+.dialog-cta,
+.direction-detail-button{
+  transition:transform .22s cubic-bezier(.2,.7,.25,1),box-shadow .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease,filter .22s ease;
+}
+.service-more:hover,
+.dialog-portfolio-link:hover,
+.dialog-cta:hover,
+.direction-detail-button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 7px 18px rgba(230,91,16,.22);
+  filter:brightness(1.06);
+}
+.service-more:active,
+.dialog-portfolio-link:active,
+.dialog-cta:active,
+.direction-detail-button:active{
+  transform:translateY(0) scale(.98);
+  box-shadow:0 2px 7px rgba(230,91,16,.16);
+}
+.service-more:focus-visible,
+.dialog-portfolio-link:focus-visible,
+.dialog-cta:focus-visible,
+.direction-detail-button:focus-visible{
+  outline:2px solid #f3b26e;
+  outline-offset:3px;
+}
+.service-more::after{
+  display:inline-block;
+  transition:transform .22s cubic-bezier(.2,.7,.25,1);
+}
+.service-more:hover::after{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){
+  .service-more,.dialog-portfolio-link,.dialog-cta,.direction-detail-button,.service-more::after{
+    transition:none!important;
+  }
+}
