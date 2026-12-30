@@ -1772,3 +1772,41 @@ button,a{-webkit-tap-highlight-color:transparent}
   .service-dialog .dialog-detail p,.service-dialog .dialog-detail-list li{font-size:12px;line-height:1.3}
   .service-dialog .dialog-portfolio-link,.service-dialog .dialog-cta{min-height:42px;font-size:11px}
 }
+
+
+/* Desktop service dialogs: larger type and fuller use of the details column. */
+@media(min-width:851px){
+  .service-dialog .dialog-content{padding:30px clamp(32px,3.8vw,54px) 28px;gap:11px}
+  .service-dialog .dialog-kicker{font-size:11px}
+  .service-dialog .dialog-content h2{font-size:clamp(27px,2.4vw,32px);line-height:1.22}
+  .service-dialog .dialog-intro{font-size:15px;line-height:1.5}
+  .service-dialog .dialog-options{gap:10px}
+  .service-dialog .dialog-option{min-height:58px;padding:12px 14px}
+  .service-dialog .dialog-option span{font-size:14px;line-height:1.4}
+  .service-dialog .dialog-option b{font-size:14px}
+  .service-dialog .dialog-tabs{gap:8px}
+  .service-dialog .dialog-tab{min-height:46px;padding:9px 10px;font-size:13px;line-height:1.25}
+  .service-dialog .dialog-details{gap:15px 20px}
+  .service-dialog .dialog-detail:only-child{grid-column:1/-1}
+  .service-dialog .dialog-detail h3{margin-bottom:7px;font-size:13px}
+  .service-dialog .dialog-detail p{font-size:14px;line-height:1.5}
+  .service-dialog .dialog-detail-list{gap:7px 18px}
+  .service-dialog .dialog-detail-list li{font-size:13.5px;line-height:1.48;padding-left:13px}
+  .service-dialog .dialog-detail-cost{padding:12px 14px}
+  .service-dialog .dialog-actions{gap:10px;padding-top:10px}
+  .service-dialog .dialog-portfolio-link,.service-dialog .dialog-cta{min-height:50px;padding:10px 12px;font-size:13.5px}
+}
+@media(min-width:851px) and (max-height:650px){
+  .service-dialog .dialog-content{padding-top:17px;padding-bottom:15px;gap:7px}
+  .service-dialog .dialog-kicker{font-size:10px}
+  .service-dialog .dialog-content h2{font-size:25px}
+  .service-dialog .dialog-intro{font-size:13px;line-height:1.4}
+  .service-dialog .dialog-option{min-height:48px;padding:9px 12px}
+  .service-dialog .dialog-tabs{gap:6px}
+  .service-dialog .dialog-tab{min-height:38px;font-size:12px}
+  .service-dialog .dialog-details{gap:10px 16px}
+  .service-dialog .dialog-detail h3{font-size:11px;margin-bottom:4px}
+  .service-dialog .dialog-detail p,.service-dialog .dialog-detail-list li{font-size:12px;line-height:1.35}
+  .service-dialog .dialog-actions{padding-top:6px}
+  .service-dialog .dialog-portfolio-link,.service-dialog .dialog-cta{min-height:42px;font-size:12px}
+}
