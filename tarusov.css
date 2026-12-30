@@ -1717,3 +1717,18 @@ button,a{-webkit-tap-highlight-color:transparent}
   .service-dialog .dialog-option{min-height:43px;padding:7px 9px}
 }
 @media(prefers-reduced-motion:reduce){.service-dialog .dialog-option{transition:none!important}}
+
+
+/* Give the selected service photograph more presence while preserving its full frame. */
+@media(min-width:851px){
+  .service-dialog[open]{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+}
+@media(max-width:850px){
+  .service-dialog .dialog-image{height:clamp(100px,18svh,160px);min-height:96px;max-height:160px}
+}
+@media(max-width:380px){
+  .service-dialog .dialog-image{height:clamp(88px,17svh,140px);min-height:84px;max-height:140px}
+}
+@media(max-width:850px) and (max-height:650px){
+  .service-dialog .dialog-image{height:clamp(82px,16svh,104px);min-height:82px;max-height:104px}
+}
