@@ -1604,3 +1604,93 @@ button,a{-webkit-tap-highlight-color:transparent}
   .service-dialog .dialog-option{transition:none!important}
   .service-dialog[open]{scroll-behavior:auto}
 }
+
+
+/* Compact service-dialog tabs with fixed, always-visible actions. */
+.service-dialog[open]{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);grid-template-rows:minmax(0,1fr);width:min(1120px,calc(100vw - 48px));height:min(820px,calc(100dvh - 40px));max-width:none;max-height:calc(100dvh - 40px);overflow:hidden}
+.service-dialog .dialog-image{position:relative;inset:auto;align-self:stretch;width:100%;height:100%;min-width:0;min-height:0;padding:16px;overflow:hidden}
+.service-dialog .dialog-image img{width:100%;height:100%;object-fit:contain;object-position:center}
+.service-dialog .dialog-content{position:relative;box-sizing:border-box;display:grid;grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto;align-self:stretch;justify-self:stretch;width:100%;height:100%;min-width:0;min-height:0;max-width:none;margin:0;padding:24px clamp(24px,3vw,42px) 22px;gap:8px;overflow:hidden}
+.service-dialog .dialog-close{position:absolute;top:12px;right:12px;z-index:8;width:44px;height:44px;margin:0;border:1px solid rgba(244,241,234,.42);border-radius:50%;background:rgba(5,13,18,.92)}
+.service-dialog .dialog-kicker{margin:0 56px 0 0;font-size:10px}
+.service-dialog .dialog-content h2{margin:0 56px 0 0;font-size:clamp(21px,2.1vw,27px);line-height:1.2}
+.service-dialog .dialog-intro{margin:0;color:#d9ddda;font:400 13px/1.45 var(--font-head)}
+.service-dialog .dialog-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.service-dialog .dialog-option{min-width:0;min-height:46px;padding:9px 11px;border:1px solid rgba(244,241,234,.22);background:rgba(20,33,40,.9);transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.service-dialog .dialog-option.selected{border-color:#e8794e;background:rgba(200,111,74,.16);box-shadow:inset 3px 0 #d56a3e}
+.service-dialog .dialog-option span{min-width:0;font:500 12px/1.3 var(--font-head)}
+.service-dialog .dialog-option b{font-size:12px}
+.service-dialog .dialog-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:0}
+.service-dialog .dialog-tab{min-width:0;min-height:38px;padding:7px 8px;border:1px solid rgba(217,181,140,.28);border-radius:6px;background:rgba(10,22,29,.82);color:#d5d9d7;font:600 11px/1.2 var(--font-head);cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.service-dialog .dialog-tab:hover{border-color:#c86f4a;color:#fff4ea}
+.service-dialog .dialog-tab.is-active{border-color:#d9784d;background:rgba(200,111,74,.18);color:#fff3e8}
+.service-dialog .dialog-details{display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;min-width:0;min-height:0;margin:0;padding:2px 2px 2px 0;overflow:hidden}
+.service-dialog .dialog-detail{min-width:0;padding:0;border:0;border-radius:0;background:transparent}
+.service-dialog .dialog-detail h3{margin:0 0 5px;color:#e48a5c;font:700 11px/1.25 var(--font-body);letter-spacing:.035em;text-transform:uppercase}
+.service-dialog .dialog-detail p{margin:0;color:#d7d9d4;font:400 12px/1.42 var(--font-head);overflow-wrap:anywhere}
+.service-dialog .dialog-detail-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin:0;padding:0;list-style:none}
+.service-dialog .dialog-detail-list li{position:relative;min-width:0;padding-left:11px;color:#d7d9d4;font:400 11.5px/1.38 var(--font-head);overflow-wrap:anywhere}
+.service-dialog .dialog-detail-list li::before{content:"";position:absolute;left:1px;top:.58em;width:4px;height:4px;border-radius:50%;background:#e56a2e}
+.service-dialog .dialog-detail-cost{padding:9px 10px;border-left:2px solid #d56a3e;background:rgba(217,181,140,.07)}
+.service-dialog .dialog-detail-cost h3{color:#f0b185}
+.service-dialog .dialog-detail-cost p,.service-dialog .dialog-detail-cost li{color:#f1e7dc;font-weight:600}
+.service-dialog .dialog-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-self:end;min-width:0;padding-top:8px;border-top:1px solid rgba(217,181,140,.16)}
+.service-dialog .dialog-portfolio-link,.service-dialog .dialog-cta{align-self:stretch;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;margin:0;padding:8px 10px;font:600 12px/1.3 var(--font-head);text-align:center}
+.service-dialog .dialog-portfolio-link{border:1px solid rgba(217,181,140,.46);background:rgba(14,29,37,.9);color:#f4f1ea}
+.service-dialog .dialog-cta{border:1px solid #f05b00;background:#c84d06}
+.service-dialog .dialog-option:focus-visible,.service-dialog .dialog-tab:focus-visible,.service-dialog .dialog-close:focus-visible,.service-dialog .dialog-portfolio-link:focus-visible,.service-dialog .dialog-cta:focus-visible{outline:2px solid #ff9a4c;outline-offset:2px}
+@media(max-width:850px){
+.service-dialog[open]{position:fixed;inset:0;display:flex;flex-direction:column;width:100vw;height:100dvh;max-width:none;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;overflow:hidden}
+.service-dialog .dialog-image{flex:none;width:100%;height:clamp(82px,15svh,132px);min-height:82px;max-height:132px;padding:6px 12px}
+.service-dialog .dialog-content{flex:1 1 auto;display:grid;grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto;gap:6px;height:auto;min-height:0;padding:9px 16px calc(10px + env(safe-area-inset-bottom));overflow:hidden}
+.service-dialog .dialog-close{top:8px;right:10px;width:42px;height:42px}
+.service-dialog .dialog-kicker{font-size:9px;margin-right:52px}
+.service-dialog .dialog-content h2{font-size:21px;margin-right:52px}
+.service-dialog .dialog-intro{font-size:12px;line-height:1.35}
+.service-dialog .dialog-options{gap:6px}
+.service-dialog .dialog-option{min-height:40px;padding:7px 9px}
+.service-dialog .dialog-option span,.service-dialog .dialog-option b{font-size:11px;line-height:1.25}
+.service-dialog .dialog-tabs{gap:5px}
+.service-dialog .dialog-tab{min-height:34px;padding:5px 4px;font-size:10px}
+.service-dialog .dialog-details{display:block;min-height:0;padding:1px 1px 0 0;overflow:hidden}
+.service-dialog .dialog-detail h3{margin-bottom:4px;font-size:10px}
+.service-dialog .dialog-detail p,.service-dialog .dialog-detail-list li{font-size:11.5px;line-height:1.3}
+.service-dialog .dialog-detail-list{grid-template-columns:minmax(0,1fr);gap:3px}
+.service-dialog .dialog-detail+.dialog-detail{margin-top:8px}
+.service-dialog .dialog-detail-cost{padding:7px 9px}
+.service-dialog .dialog-actions{gap:6px;padding-top:6px}
+.service-dialog .dialog-portfolio-link,.service-dialog .dialog-cta{min-height:40px;padding:7px 6px;font-size:11px}
+}
+@media(max-width:380px){
+.service-dialog .dialog-image{height:clamp(64px,12svh,88px);min-height:64px;max-height:88px;padding:4px 10px}
+.service-dialog .dialog-content{padding-left:12px;padding-right:12px;gap:5px}
+.service-dialog .dialog-content h2{font-size:19px}
+.service-dialog .dialog-intro{font-size:11px}
+.service-dialog .dialog-option{min-height:37px;padding:6px 7px}
+.service-dialog .dialog-option span,.service-dialog .dialog-option b{font-size:10px}
+.service-dialog .dialog-tab{font-size:9px;min-height:32px}
+.service-dialog .dialog-detail h3{font-size:9px}
+.service-dialog .dialog-detail p,.service-dialog .dialog-detail-list li{font-size:10.5px;line-height:1.25}
+.service-dialog .dialog-actions{gap:5px}
+.service-dialog .dialog-portfolio-link,.service-dialog .dialog-cta{font-size:10px;min-height:38px}
+}
+@media(max-height:650px){
+.service-dialog[open]{height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)}
+.service-dialog .dialog-image{height:calc(100dvh - 24px)}
+.service-dialog .dialog-content{padding-top:16px;padding-bottom:14px;gap:6px}
+.service-dialog .dialog-detail-list{gap:3px 10px}
+}
+@media(max-width:850px) and (max-height:650px){
+.service-dialog[open]{height:100dvh;max-height:100dvh}
+.service-dialog .dialog-image{height:clamp(58px,11svh,74px);min-height:58px;max-height:74px}
+.service-dialog .dialog-content{padding-top:6px;padding-bottom:calc(7px + env(safe-area-inset-bottom));gap:4px}
+.service-dialog .dialog-intro{font-size:11px;line-height:1.25}
+.service-dialog .dialog-option{min-height:35px;padding:5px 7px}
+.service-dialog .dialog-tab{min-height:29px;font-size:9px}
+.service-dialog .dialog-detail h3{margin-bottom:3px}
+.service-dialog .dialog-detail-list{gap:2px}
+.service-dialog .dialog-detail p,.service-dialog .dialog-detail-list li{font-size:10px;line-height:1.2}
+.service-dialog .dialog-detail+.dialog-detail{margin-top:5px}
+.service-dialog .dialog-portfolio-link,.service-dialog .dialog-cta{min-height:36px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.service-dialog .dialog-option,.service-dialog .dialog-tab{transition:none!important}}
