@@ -2105,3 +2105,79 @@ button,a{-webkit-tap-highlight-color:transparent}
 /* Hide the desktop-only brand mark on phones without changing the existing mobile modal layout. */
 .dialog-brand-mark{display:none}
 @media(min-width:851px){.dialog-brand-mark{display:block}}
+
+/* Mobile gallery containment and category-specific service-photo framing. */
+@media(max-width:850px){
+  .portfolio{overflow:hidden}
+  .gallery{
+    min-height:0;
+    overflow:hidden;
+    padding:2px 0 10px;
+    isolation:isolate;
+  }
+  .gallery-stage{
+    height:clamp(310px,52svh,370px);
+    max-width:100%;
+    margin-inline:auto;
+    padding:0 0 52px;
+    overflow:hidden;
+    box-sizing:border-box;
+    perspective:none;
+    touch-action:pan-y;
+  }
+  .gallery-track{
+    inset:0 0 52px;
+    overflow:hidden;
+  }
+  .gallery-card{
+    max-width:calc(100% - 28px);
+    max-height:calc(100% - 16px);
+    border-radius:9px;
+    transition:transform .28s ease,opacity .28s ease,border-color .28s ease;
+  }
+  .gallery-card.current{
+    left:50%;
+    top:50%;
+    max-width:calc(100% - 28px);
+    max-height:calc(100% - 16px);
+    transform:translate(-50%,-50%);
+  }
+  .gallery-card.prev,.gallery-card.next,.gallery-card.far-prev,.gallery-card.far-next{display:none}
+  .gallery-card img{
+    width:100%;
+    height:100%;
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    object-position:center;
+  }
+  .gallery-arrow{
+    top:auto;
+    bottom:4px;
+    width:44px;
+    height:44px;
+    transform:none;
+  }
+  .gallery-prev{left:calc(50% - 54px);right:auto}
+  .gallery-next{right:calc(50% - 54px);left:auto}
+  .gallery-count{min-height:34px;margin-top:3px;font-size:15px}
+  .gallery-count strong{font-size:17px}
+  .swipe-hint{margin:2px 0 1px}
+  .service-group-photos{overflow:hidden;isolation:isolate;border-radius:5px}
+  .service-group-photos img{border-radius:3px}
+  .service-group:nth-child(1) .service-group-photos img:first-child{object-position:center 72%}
+  .service-group:nth-child(1) .service-group-photos img:last-child{object-position:center center}
+  .service-group:nth-child(2) .service-group-photos img:first-child{object-position:center 40%}
+  .service-group:nth-child(2) .service-group-photos img:last-child{object-position:38% center}
+  .service-group:nth-child(3) .service-group-photos img:first-child{object-position:50% 42%}
+  .service-group:nth-child(3) .service-group-photos img:last-child{object-position:58% 34%}
+}
+@media(max-width:380px){
+  .gallery-stage{height:clamp(290px,50svh,330px)}
+  .gallery-stage{padding-bottom:50px}
+  .gallery-track{inset:0 0 50px}
+  .gallery-arrow{bottom:3px;width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .gallery-card{transition:none}
+}
