@@ -2101,3 +2101,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   .dialog-brand-mark{width:64px;height:36px}
   .service-dialog .dialog-actions{padding-top:6px}
 }
+
+/* Hide the desktop-only brand mark on phones without changing the existing mobile modal layout. */
+.dialog-brand-mark{display:none}
+@media(min-width:851px){.dialog-brand-mark{display:block}}
