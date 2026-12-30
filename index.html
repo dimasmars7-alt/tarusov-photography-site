@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tarusov.css?v=76">
+  <link rel="stylesheet" href="tarusov.css?v=77">
 </head>
 <body>
   <header class="site-header">
@@ -17,11 +17,11 @@
     <nav class="desktop-nav" aria-label="Основная навигация">
       <a href="#portfolio">Портфолио</a><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a>
     </nav>
-    <a class="header-cta" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer">Обсудить съёмку</a>
+    <a class="header-cta" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer" data-open-contact-modal>Обсудить съёмку</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Меню</button>
   </header>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Навигация">
-    <a href="#portfolio">Портфолио</a><a href="#services">Услуги</a><a href="#about">О себе</a><a href="#contacts">Контакты</a><a href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer">Обсудить съёмку</a>
+    <a href="#portfolio">Портфолио</a><a href="#services">Услуги</a><a href="#about">О себе</a><a href="#contacts">Контакты</a><a href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer" data-open-contact-modal>Обсудить съёмку</a>
   </nav>
 
   <main id="top">
@@ -34,7 +34,7 @@
         <p>Фото- и видеосъёмка катеров, автомобилей, портретов и коммерческих проектов.</p>
         <p class="hero-byline">Санкт-Петербург и Ленинградская область.</p>
         <div class="hero-actions">
-          <a class="hero-action hero-action-primary" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer">Обсудить съёмку</a>
+          <a class="hero-action hero-action-primary" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer" data-open-contact-modal>Обсудить съёмку</a>
           <a class="hero-action hero-action-secondary" href="#portfolio">Смотреть портфолио</a>
         </div>
       </div>
@@ -72,7 +72,7 @@
           </div>
           <div class="direction-detail-actions">
             <a class="direction-detail-button direction-detail-button-portfolio" href="#portfolio" data-scroll-direction-portfolio>Смотреть фотографии и видео</a>
-            <a class="direction-detail-button direction-detail-button-primary" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer">Обсудить съёмку</a>
+            <a class="direction-detail-button direction-detail-button-primary" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer" data-open-contact-modal>Обсудить съёмку</a>
           </div>
         </div>
       </div>
@@ -149,10 +149,26 @@
       <div class="about-copy"><span class="vertical-accent"></span><div><h2 id="about-title">Дмитрий Тарусов</h2><p>Фотограф и видеограф. Снимаю катера и яхты, автомобили, портреты и коммерческие проекты в Санкт-Петербурге и Ленинградской области.</p></div></div>
     </section>
     <section class="about-cta section-shell" aria-label="Обсудить съёмку">
-      <a class="about-cta-button" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer">Обсудить съёмку <span aria-hidden="true">→</span></a>
+      <a class="about-cta-button" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer" data-open-contact-modal>Обсудить съёмку <span aria-hidden="true">→</span></a>
     </section>
 
-    </main>
+    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+    <div class="contact-dialog-shell">
+      <div class="contact-dialog-photo"><img src="assets/contact-boat-camera.svg?v=1" alt="Катер в ангаре и камера фотографа"></div>
+      <div class="contact-dialog-content">
+        <button class="contact-dialog-close" type="button" aria-label="Закрыть окно">×</button>
+        <h2 id="contact-dialog-title">Обсудить съёмку</h2>
+        <p>Напишите удобным способом и расскажите, что хотите снять. Обсудим задачу и подходящий формат.</p>
+        <div class="contact-dialog-methods" aria-label="Способы связи">
+          <a href="https://vk.ru/tarusov_ph" target="_blank" rel="noopener noreferrer"><span class="contact-dialog-label">ВКонтакте</span><span class="contact-dialog-value">Написать во VK</span></a>
+          <a href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer"><span class="contact-dialog-label">Telegram</span><span class="contact-dialog-value">Написать в Telegram</span></a>
+          <a href="mailto:Tarusov.dmitry.ph@yandex.ru"><span class="contact-dialog-label">Электронная почта</span><span class="contact-dialog-value contact-dialog-email">Tarusov.dmitry.ph@yandex.ru</span></a>
+          <a href="tel:+79939741561"><span class="contact-dialog-label">Телефон</span><span class="contact-dialog-value">+7 993 974-15-61</span></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  </main>
   <footer id="contacts" aria-label="Подвал сайта">
     <div class="footer-brand">
       <span class="footer-logo-window">
@@ -173,6 +189,6 @@
       <a href="#portfolio">Портфолио</a><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a>
     </nav>
   </footer>
-  <script src="script.js?v=25" defer></script>
+  <script src="script.js?v=26" defer></script>
 </body>
 </html>
