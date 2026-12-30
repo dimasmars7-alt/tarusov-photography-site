@@ -669,12 +669,51 @@ if ('IntersectionObserver' in window) {
   updateFeaturedAutoplay();
 }
 
+const serviceTabContent = {
+boat:{
+format:[{title:'Для кого и где',items:['Владельцам, верфям, сервисам, дилерам, прокату и продаже','Стоянка, причал, яхт-клуб, производство, сервис или съёмка на воде']}],
+composition:[{title:'Что входит',items:['Обсуждение задачи, результата, времени и локации','Съёмка до 1,5 часа','Судно снаружи, детали, оборудование и рабочее место капитана','15 фотографий в авторской обработке','Версии для сайта, объявлений и соцсетей','Передача через онлайн-галерею']}],
+terms:[{title:'Стоимость',type:'cost',items:['Фотосъёмка — от 8 000 ₽','Цена зависит от локации, времени, размера судна и формата']},{title:'Срок передачи',text:'Согласуется индивидуально.'}],
+extras:[{title:'Дополнительно',items:['Видео и вертикальный ролик','Съёмка с другого судна или аэросъёмка','Модели и сложный монтаж','Выезд за пределы Санкт-Петербурга']}]
+},
+auto:{
+format:[{title:'Формат',items:['Личное портфолио, соцсети, продажа, автоклуб или бизнес','Локацию и подачу выбираем под задачу и автомобиль']}],
+composition:[{title:'Что входит',items:['Обсуждение идеи и подбор локации','Съёмка до 1,5 часа','15 фотографий с авторской цветокоррекцией','Ретушь выбранных кадров','Полный размер и версии для соцсетей','Передача через онлайн-галерею']}],
+terms:[{title:'Стоимость',type:'cost',text:'Фотосъёмка — от 6 000 ₽. Итог зависит от задачи, локации, времени и необходимости видео.'},{title:'Срок передачи',text:'Согласуется индивидуально.'}],
+extras:[{title:'Дополнительно',items:['Динамичное видео или Reels','Съёмка автомобиля в движении','Дополнительные фотографии','Выезд по Ленинградской области']}]
+},
+business:{
+format:[{title:'Формат',items:['Продукт, команда, пространство или рабочий процесс','План и формат съёмки подбираются под задачу проекта']}],
+composition:[{title:'Что входит',items:['Обсуждение задачи, площадки и нужных материалов','Состав съёмки согласуем до подтверждения заказа','Количество фото и видео, монтаж и сроки определяются индивидуально']}],
+terms:[{title:'Стоимость',type:'cost',text:'От 15 000 ₽. Итог зависит от длительности, локаций и сцен, объёма фото и видео, монтажа, графики и срочности.'}]
+},
+report:{
+format:[{title:'Для чего подходит',items:['Концерты, выступления, конференции и деловые встречи','Презентации, открытия, корпоративные и частные события','Спорт, производство и рабочие процессы']}],
+composition:[{title:'Что входит',items:['Обсуждение задачи и программы, список обязательных кадров','Гости, участники, спикеры, детали и атмосфера события','Авторская цветокоррекция и базовая ретушь крупных портретов','Файлы в полном разрешении и версии для сайта и соцсетей','Передача через онлайн-галерею']}],
+terms:[{title:'Стоимость',type:'cost',items:['До 2 часов — 14 000 ₽','Каждый следующий час — 6 000 ₽','До 5 часов — 30 000 ₽','Полный день до 8 часов — 45 000 ₽']},{title:'Кадры и срок передачи',text:'Количество кадров и срок передачи согласуются индивидуально. Итоговая стоимость зависит от продолжительности, места, сроков обработки и дополнительных задач.'}],
+extras:[{title:'Дополнительно',items:['Готовые фото в день мероприятия или срочная обработка репортажа','Короткое вертикальное видео','Второй фотограф','Выезд по Ленинградской области']}]
+},
+studio:{
+format:[{title:'Формат',items:['Для портфолио, соцсетей, контента и подарочной съёмки','Помощь с выбором студии, образа и подготовкой референсов']}],
+composition:[{title:'Что входит',items:['Консультация и обсуждение идеи','Съёмка до 1 часа с помощью в позировании','Цветокоррекция удачных кадров','10 фотографий в авторской обработке','Передача через онлайн-галерею']}],
+terms:[{title:'Цена и бронирование',type:'cost',items:['Работа фотографа — от 8 000 ₽','Готовность — 7–10 дней','Предоплата для бронирования даты — 30%']}],
+extras:[{title:'Дополнительные расходы',items:['Аренда студии отдельно — в среднем 2 500–4 500 ₽ за час','Услуги визажиста и стилиста оплачиваются отдельно']}]
+},
+walk:{
+format:[{title:'Формат',items:['Портфолио, соцсети, знакомства, личный бренд или подарок','Прогулка или студия. Маршрут и место обсуждаем заранее']}],
+composition:[{title:'Что входит',items:['Предварительная консультация и обсуждение идеи','Подбор образа и локации','Съёмка до 1 часа с помощью в позировании','15 фотографий с авторской цветокоррекцией','Детальная ретушь 5 выбранных кадров','Полный размер, версии для соцсетей и онлайн-галерея']}],
+terms:[{title:'Стоимость',type:'cost',text:'От 5 000 ₽.'},{title:'Срок передачи',text:'Согласуется индивидуально.'}],
+extras:[{title:'Дополнительно',items:['Аренда студии и услуги визажиста','Дополнительные фотографии и срочная обработка','Выезд за пределы Санкт-Петербурга']}]
+}
+};
+
 const serviceDialog = document.querySelector('#service-dialog');
 const dialogTitle = document.querySelector('#dialog-title');
 const dialogIntro = document.querySelector('#dialog-intro');
 const dialogOptions = document.querySelector('#dialog-options');
 const dialogImage = document.querySelector('#dialog-image');
 const dialogDescription = document.querySelector('#dialog-description');
+const dialogTabs = document.querySelector('#dialog-tabs');
 const dialogPortfolio = document.querySelector('#dialog-portfolio');
 const dialogCta = document.querySelector('#dialog-cta');
 const serviceGroups = {
@@ -683,44 +722,45 @@ const serviceGroups = {
   portraits: { title: 'Портреты', items: ['studio', 'walk'] }
 };
 
-function selectService(key) {
-  const service = services[key];
-  if (!service) return;
-  dialogOptions.querySelectorAll('.dialog-option').forEach((button) => {
-    const selected = button.dataset.service === key;
-    button.classList.toggle('selected', selected);
-    button.setAttribute('aria-pressed', String(selected));
-  });
-  dialogImage.src = service.image.src;
-  dialogImage.alt = service.image.alt;
-  dialogIntro.textContent = service.summary;
-  dialogDescription.replaceChildren(...service.details.map((item) => {
-    const section = document.createElement('section');
-    section.className = item.type === 'cost' ? 'dialog-detail dialog-detail-cost' : 'dialog-detail';
-    const heading = document.createElement('h3');
-    heading.textContent = item.title;
-    section.append(heading);
-    if (item.items) {
-      const list = document.createElement('ul');
-      list.className = 'dialog-detail-list';
-      item.items.forEach((text) => {
-        const li = document.createElement('li');
-        li.textContent = text;
-        list.append(li);
-      });
-      section.append(list);
-    }
-    if (item.text) {
-      const paragraph = document.createElement('p');
-      paragraph.textContent = item.text;
-      section.append(paragraph);
-    }
+const serviceTabLabels={format:'Формат',composition:'Состав',terms:'Цена и сроки',extras:'Дополнительно'};
+let activeServiceKey=null;
+function renderServiceTab(key){
+  const sections=serviceTabContent[activeServiceKey]?.[key];
+  if(!sections?.length)return;
+  dialogTabs.querySelectorAll('[role="tab"]').forEach((tab)=>{const selected=tab.dataset.tab===key;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;tab.classList.toggle('is-active',selected)});
+  const activeTab=dialogTabs.querySelector('[data-tab="'+key+'"]');
+  dialogDescription.setAttribute('aria-labelledby',activeTab?.id||'');
+  dialogDescription.replaceChildren(...sections.map((item)=>{
+    const section=document.createElement('section');section.className=item.type==='cost'?'dialog-detail dialog-detail-cost':'dialog-detail';
+    const heading=document.createElement('h3');heading.textContent=item.title;section.append(heading);
+    if(item.items){const list=document.createElement('ul');list.className='dialog-detail-list';item.items.forEach((text)=>{const li=document.createElement('li');li.textContent=text;list.append(li)});section.append(list)}
+    if(item.text){const paragraph=document.createElement('p');paragraph.textContent=item.text;section.append(paragraph)}
     return section;
   }));
-  dialogPortfolio.textContent = service.portfolioLabel;
-  dialogPortfolio.dataset.portfolioCategory = service.portfolio;
-  dialogCta.textContent = service.discussLabel;
-  if (serviceDialog.open) serviceDialog.scrollTop = 0;
+}
+function selectService(key){
+  const service=services[key];if(!service)return;activeServiceKey=key;
+  dialogOptions.querySelectorAll('.dialog-option').forEach((button)=>{const selected=button.dataset.service===key;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected))});
+  dialogImage.src=service.image.src;dialogImage.alt=service.image.alt;dialogIntro.textContent=service.summary;
+  dialogTabs.replaceChildren();
+  const tabs=serviceTabContent[key]||{};
+  const availableTabs=Object.keys(serviceTabLabels).filter((tabKey)=>tabs[tabKey]?.length);
+  availableTabs.forEach((tabKey)=>{
+    const tab=document.createElement('button');tab.type='button';tab.className='dialog-tab';tab.id='dialog-tab-'+tabKey;tab.dataset.tab=tabKey;
+    tab.setAttribute('role','tab');tab.setAttribute('aria-controls','dialog-description');tab.setAttribute('aria-selected','false');tab.tabIndex=-1;tab.textContent=serviceTabLabels[tabKey];
+    tab.addEventListener('click',()=>renderServiceTab(tabKey));
+    tab.addEventListener('keydown',(event)=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();
+      const buttons=[...dialogTabs.querySelectorAll('[role="tab"]')],index=buttons.indexOf(tab);
+      const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+      buttons[next]?.focus();buttons[next]?.click();
+    });
+    dialogTabs.append(tab);
+  });
+  const firstTab=availableTabs.includes('composition')?'composition':availableTabs[0];
+  if(firstTab)renderServiceTab(firstTab);
+  dialogPortfolio.textContent=service.portfolioLabel;dialogPortfolio.dataset.portfolioCategory=service.portfolio;dialogCta.textContent=service.discussLabel;
+  if(serviceDialog.open)serviceDialog.scrollTop=0;
 }
 
 document.querySelectorAll('[data-open-service]').forEach((button) => {
