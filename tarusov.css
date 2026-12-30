@@ -666,3 +666,33 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
 /* v68: keep the full upper details visible in the concert and welding collage panels */
 .services-collage-grid > img.services-collage-photo:nth-child(3),
 .services-collage-grid > img.services-collage-photo:nth-child(4){object-position:50% 0% !important}
+
+
+/* Process timeline and about copy refinements */
+.process{padding-top:12px;padding-bottom:34px}
+.process .section-heading{margin-bottom:18px}
+.process-line{position:relative;inset:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;margin:0 7% 10px;height:12px;opacity:1;background:none}
+.process-line::before{content:"";position:absolute;left:12.5%;right:12.5%;top:50%;height:1px;background:rgba(217,181,140,.62)}
+.process-line span{position:relative;z-index:1;justify-self:center;width:8px;height:8px;border-radius:50%;background:#ee6a1a;box-shadow:0 0 0 3px rgba(238,106,26,.12)}
+.process-steps{padding:0 7%;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.process-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:9px;min-height:0}
+.process-steps b{font-size:23px}
+.process-steps li div{min-width:0}
+.process-steps h3{margin:2px 0 5px;color:#f0ede7;font:500 14px/1.28 var(--font-head)}
+.process-steps p{margin:0;color:#c5c6c1;font:400 12px/1.48 var(--font-head)}
+.about-copy{align-items:center}
+.about-copy h2{margin-bottom:10px}
+.about-copy p{max-width:540px}
+.about-copy p+p{margin-top:12px}
+@media(max-width:850px){
+  .process{padding-top:14px;padding-bottom:24px}
+  .process .section-heading{margin-bottom:16px}
+  .process-line{display:none}
+  .process-steps{position:relative;grid-template-columns:1fr;gap:15px;padding:0 2% 0 0}
+  .process-steps::before{content:"";position:absolute;left:7px;top:7px;bottom:10px;width:1px;background:rgba(217,181,140,.55)}
+  .process-steps li{position:relative;grid-template-columns:34px minmax(0,1fr);gap:10px;padding-left:28px}
+  .process-steps li::before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;background:#ee6a1a;box-shadow:0 0 0 3px rgba(238,106,26,.12)}
+  .process-steps h3{font-size:14px}
+  .process-steps p{font-size:12px}
+  .about{grid-template-columns:1fr;gap:16px}
+}
