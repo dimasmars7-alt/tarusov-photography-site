@@ -292,12 +292,16 @@ function fitGalleryCard(card, img, offset) {
   const isMobile = window.matchMedia('(max-width: 850px)').matches;
   const isCurrent = offset === 0;
   const ratio = img.naturalWidth / img.naturalHeight;
+  const availableWidth = isMobile ? galleryTrack.clientWidth : stageWidth;
+  const availableHeight = isMobile ? galleryTrack.clientHeight : stageHeight;
   const maxWidth = isCurrent
-    ? Math.max(180, Math.min(520, stageWidth - (isMobile ? 74 : 220)))
-    : Math.max(150, Math.min(320, stageWidth * (isMobile ? 0.8 : 0.3)));
+    ? (isMobile
+      ? Math.max(150, Math.min(520, availableWidth - 28))
+      : Math.max(180, Math.min(520, stageWidth - 220)))
+    : Math.max(150, Math.min(320, availableWidth * (isMobile ? 0.8 : 0.3)));
   const maxHeight = isCurrent
-    ? Math.max(200, Math.min(isMobile ? 330 : 365, stageHeight - 18))
-    : Math.max(180, Math.min(isMobile ? 270 : 340, stageHeight - 36));
+    ? Math.max(200, Math.min(isMobile ? 330 : 365, availableHeight - 18))
+    : Math.max(180, Math.min(isMobile ? 270 : 340, availableHeight - (isMobile ? 28 : 36)));
   const scale = Math.min(maxWidth / img.naturalWidth, maxHeight / img.naturalHeight);
   card.style.width = `${img.naturalWidth * scale}px`;
   card.style.height = `${img.naturalHeight * scale}px`;
