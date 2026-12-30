@@ -1889,3 +1889,33 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .service-list-compact{scroll-behavior:auto}
 }
+
+/* Accessible touch targets for the mobile services carousel indicator */
+@media (max-width: 850px) {
+  .service-carousel-dot {
+    position: relative;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    display: inline-grid;
+    place-items: center;
+  }
+  .service-carousel-dot::before {
+    content: "";
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 99px;
+    background: rgba(235, 230, 219, .38);
+    transition: width .2s ease, background-color .2s ease;
+  }
+  .service-carousel-dot.is-active::before {
+    width: 22px;
+    background: #d65a18;
+  }
+}
