@@ -253,6 +253,8 @@ function renderGallery(direction = 0) {
     const img = document.createElement('img');
     img.alt = item.alt;
     img.draggable = false;
+    img.loading = 'lazy';
+    img.decoding = 'async';
     const updateOrientation = () => fitGalleryCard(card, img, offset);
     const showCardImage = () => {
       if (img.complete && img.naturalWidth) updateOrientation();
