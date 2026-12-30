@@ -141,45 +141,127 @@ const directionDetails = {
 
 const services = {
   boat: {
-    group: 'tech', label: 'Катера и яхты', price: 'от 8 000 ₽', image: portfolio.boat.photos[0],
+    group: 'tech', label: 'Катера и яхты', price: 'от 8 000 ₽',
+    summary: 'Профессиональная съёмка катеров и яхт для владельцев, верфей, сервисных центров, дилеров, проката и продажи водной техники. Показываю судно целиком и в деталях — на стоянке, у причала, в сервисе или на воде.',
+    portfolio: 'boat', portfolioLabel: 'Посмотреть фотографии катеров и яхт', discussLabel: 'Обсудить съёмку',
+    image: portfolio.boat.photos[0],
     details: [
-      ['Что входит', 'Съёмка катера или яхты на воде или у причала, отбор и цветокоррекция. Стоимость зависит от длительности, числа судов, локации и выезда, времени суток, обработки и необходимости видео.'],
-      ['Результат', 'Фотографии JPG в высоком разрешении. Количество кадров и срок передачи согласуем заранее. Видео можно добавить по задаче.']
+      { title: 'Что входит', items: [
+        'Обсуждение задачи и желаемого результата',
+        'Помощь с выбором времени, маршрута и локации',
+        'Съёмка продолжительностью до 1,5 часов',
+        'Фотографии судна снаружи, деталей, оборудования и рабочего места капитана',
+        '15 фотографий в авторской обработке',
+        'Версии файлов для сайта, объявлений и социальных сетей',
+        'Передача готовых материалов через онлайн-галерею'
+      ] },
+      { title: 'Возможные места съёмки', text: 'На стоянке или причале, в яхт-клубе, на производстве или в сервисе, во время движения по воде, при передаче катера владельцу или для объявления о продаже.' },
+      { title: 'Дополнительно', text: 'Видео, вертикальный ролик, съёмка с другого судна, аэросъёмка, модели, сложный монтаж и выезд за пределы Санкт-Петербурга рассчитываются отдельно.' },
+      { title: 'Стоимость', type: 'cost', text: 'Фотосъёмка — от 8 000 ₽. Итоговая цена зависит от локации, продолжительности, размера судна и выбранного формата.' },
+      { title: 'Срок передачи', text: 'Если срок отдельно не указан, его согласуем индивидуально.' }
     ]
   },
   auto: {
-    group: 'tech', label: 'Автомобильная съёмка', price: 'от 6 000 ₽', image: portfolio.auto.photos[0],
+    group: 'tech', label: 'Автомобильная съёмка', price: 'от 6 000 ₽',
+    summary: 'Стильная фотосъёмка автомобиля для личного портфолио, социальных сетей, продажи, автоклуба или бизнеса. Помогаю выбрать локацию и показать автомобиль целостно и выразительно.',
+    portfolio: 'auto', portfolioLabel: 'Посмотреть автомобильные съёмки', discussLabel: 'Обсудить съёмку',
+    image: portfolio.auto.photos[0],
     details: [
-      ['Что входит', 'Съёмка автомобиля в выбранной локации, отбор и цветокоррекция. Стоимость зависит от времени, числа автомобилей, локации и выезда, света, ретуши и видеоформата.'],
-      ['Результат', 'Фотографии JPG в высоком разрешении. Количество кадров и срок передачи согласуем заранее. При необходимости обсудим короткое видео.']
+      { title: 'Что входит', items: [
+        'Обсуждение идеи и желаемого результата',
+        'Помощь с выбором подходящей локации',
+        'Фотосъёмка продолжительностью до 1,5 часов',
+        '15 фотографий в авторской цветокоррекции',
+        'Ретушь выбранных кадров',
+        'Фотографии в полном разрешении и версии для социальных сетей',
+        'Передача готовых материалов через онлайн-галерею'
+      ] },
+      { title: 'Дополнительно', text: 'Динамичное видео или Reels, съёмка автомобиля в движении, дополнительные фотографии и выезд по Ленинградской области.' },
+      { title: 'Стоимость', type: 'cost', text: 'Фотосъёмка — от 6 000 ₽. Итоговая цена зависит от задачи, локации, продолжительности и необходимости видеосъёмки.' },
+      { title: 'Срок передачи', text: 'Согласуется индивидуально.' }
     ]
   },
   business: {
-    group: 'business', label: 'Фото и видео для бизнеса', price: 'от 15 000 ₽', image: portfolio.business.photos[0],
+    group: 'business', label: 'Фото и видео для бизнеса', price: 'от 15 000 ₽',
+    summary: 'Фото- и видеосъёмка продукта, команды, пространства или рабочего процесса. Формат и план съёмки подбираются под задачу проекта.',
+    portfolio: 'business', portfolioLabel: 'Посмотреть проекты для бизнеса', discussLabel: 'Обсудить задачу',
+    image: portfolio.business.photos[0],
     details: [
-      ['Что входит', 'Съёмка продукта, команды, пространства или рабочего процесса по плану. Стоимость зависит от задачи, длительности, числа локаций и сцен, объёма фото и видео, монтажа, графики и срочности.'],
-      ['Результат', 'Обработанные фотографии и/или смонтированные ролики. Видео — вертикальное 9:16 для соцсетей или горизонтальное 16:9 для сайта и YouTube. Объём и сроки согласуем заранее.']
+      { title: 'Что входит', text: 'Предварительно обсуждаем задачу, площадку и то, какие материалы необходимы. Состав съёмки, количество фотографий и видео, монтаж и сроки согласуем до подтверждения заказа.' },
+      { title: 'Стоимость', type: 'cost', text: 'От 15 000 ₽. Итоговая цена зависит от длительности, количества локаций и сцен, объёма фото и видео, монтажа, графики и срочности.' }
     ]
   },
   report: {
-    group: 'business', label: 'Репортажная съёмка', price: 'от 14 000 ₽', image: portfolio.business.photos[0],
+    group: 'business', label: 'Репортажная съёмка', price: 'от 14 000 ₽',
+    summary: 'Съёмка мероприятий, выступлений, деловых встреч и рабочих процессов. Передаю атмосферу события, эмоции гостей и важные моменты без лишней постановки.',
+    portfolio: 'business', portfolioLabel: 'Посмотреть репортажные съёмки', discussLabel: 'Обсудить мероприятие',
+    image: portfolio.business.photos[0],
     details: [
-      ['Что входит', 'Фотосъёмка события: ключевые моменты, участники, детали и общие планы. Стоимость зависит от длительности, программы, числа площадок, объёма материалов, выезда и срочности.'],
-      ['Результат', 'Отобранные и цветокорректированные фотографии JPG. Количество кадров и срок передачи согласуем до мероприятия. Видеорепортаж можно включить отдельно.']
+      { title: 'Для чего подходит', text: 'Концерты и выступления, конференции и деловые мероприятия, презентации и открытия, корпоративные и частные события, спортивные соревнования, производство и рабочие процессы.' },
+      { title: 'Что входит', items: [
+        'Предварительное обсуждение задачи и программы мероприятия',
+        'Составление списка обязательных кадров',
+        'Съёмка гостей и участников, спикеров, деталей и атмосферы',
+        'Авторская цветокоррекция фотографий',
+        'Базовая ретушь крупных портретов',
+        'Фотографии в полном разрешении и версии для сайта и социальных сетей',
+        'Передача готового материала через онлайн-галерею'
+      ] },
+      { title: 'Стоимость', type: 'cost', items: [
+        'До 2 часов — 14 000 ₽',
+        'Каждый следующий час — 6 000 ₽',
+        'До 5 часов — 30 000 ₽',
+        'Полный день до 8 часов — 45 000 ₽'
+      ] },
+      { title: 'Дополнительно', text: 'Готовые фотографии в день мероприятия, срочная обработка всего репортажа, короткое вертикальное видео, второй фотограф и выезд по Ленинградской области. Итоговая стоимость зависит от продолжительности, места проведения, сроков обработки и дополнительных задач.' },
+      { title: 'Количество кадров и срок передачи', text: 'Согласуются индивидуально.' }
     ]
   },
   studio: {
-    group: 'portraits', label: 'Студийная фотосессия', price: 'от 8 000 ₽', image: portfolio.studio.photos[0],
+    group: 'portraits', label: 'Студийная фотосессия', price: 'от 8 000 ₽',
+    summary: 'Студийная фотосессия с профессиональным светом, помощью в подготовке образа и позировании. Подходит для личного портфолио, социальных сетей, контента и подарочной съёмки.',
+    portfolio: 'studio', portfolioLabel: 'Посмотреть студийные портреты', discussLabel: 'Обсудить фотосессию',
+    image: portfolio.studio.photos[0],
     details: [
-      ['Что входит', 'Портретная съёмка в студии, помощь с выбором образа и позированием, отбор и обработка. Стоимость зависит от длительности, студии, числа участников и образов, ретуши и дополнительных задач.'],
-      ['Результат', 'Фотографии JPG в высоком разрешении. Количество кадров и срок передачи согласуем заранее. Условия аренды студии уточним при выборе площадки.']
+      { title: 'Что входит', items: [
+        'Консультация и обсуждение идеи',
+        'Помощь с выбором студии и образа',
+        'Подготовка референсов',
+        'Съёмка продолжительностью до 1 часа',
+        'Помощь с позированием во время съёмки',
+        'Цветокоррекция удачных кадров',
+        '10 фотографий в авторской обработке',
+        'Передача готовых фотографий через онлайн-галерею'
+      ] },
+      { title: 'Стоимость и дополнительные расходы', type: 'cost', items: [
+        'Работа фотографа — от 8 000 ₽',
+        'Аренда студии оплачивается отдельно, в среднем 2 500–4 500 ₽ за час',
+        'Услуги визажиста и стилиста оплачиваются отдельно'
+      ] },
+      { title: 'Срок и бронирование', text: 'Срок готовности — 7–10 дней. Для бронирования даты необходима предоплата 30%.' }
     ]
   },
   walk: {
-    group: 'portraits', label: 'Индивидуальная фотосессия', price: 'от 5 000 ₽', image: portfolio.walk.photos[0],
+    group: 'portraits', label: 'Индивидуальная фотосессия', price: 'от 5 000 ₽',
+    summary: 'Фотосессия, для которой не нужно уметь позировать. Помогаю придумать идею, подобрать образ и локацию, подсказываю, как двигаться и чувствовать себя естественно перед камерой.',
+    portfolio: 'walk', portfolioLabel: 'Посмотреть индивидуальные фотосессии', discussLabel: 'Обсудить фотосессию',
+    image: portfolio.walk.photos[0],
     details: [
-      ['Что входит', 'Съёмка на прогулке в согласованной городской или природной локации, помощь с позированием и отбор кадров. Стоимость зависит от длительности, локации, выезда, образов, участников и ретуши.'],
-      ['Результат', 'Обработанные фотографии JPG в высоком разрешении. Количество кадров и срок передачи согласуем до съёмки.']
+      { title: 'Что входит', items: [
+        'Предварительная консультация',
+        'Обсуждение идеи и желаемого настроения',
+        'Помощь с выбором образа и локации',
+        'Съёмка продолжительностью до 1 часа',
+        'Помощь с позированием на протяжении всей съёмки',
+        '15 фотографий в авторской цветокоррекции',
+        'Детальная ретушь 5 выбранных кадров',
+        'Фотографии в полном разрешении и версии для социальных сетей',
+        'Передача готовых материалов через онлайн-галерею'
+      ] },
+      { title: 'Подходит для', text: 'Личного портфолио, социальных сетей, знакомств и личного бренда, подарка себе или близкому человеку, прогулочной или студийной съёмки.' },
+      { title: 'Дополнительно оплачиваются', text: 'Аренда студии, услуги визажиста, дополнительные фотографии, срочная обработка и выезд за пределы Санкт-Петербурга.' },
+      { title: 'Стоимость', type: 'cost', text: 'От 5 000 ₽.' },
+      { title: 'Срок передачи', text: 'Согласуется индивидуально.' }
     ]
   }
 };
@@ -580,10 +662,12 @@ if ('IntersectionObserver' in window) {
 
 const serviceDialog = document.querySelector('#service-dialog');
 const dialogTitle = document.querySelector('#dialog-title');
+const dialogIntro = document.querySelector('#dialog-intro');
 const dialogOptions = document.querySelector('#dialog-options');
 const dialogImage = document.querySelector('#dialog-image');
 const dialogDescription = document.querySelector('#dialog-description');
-const dialogPrice = document.querySelector('#dialog-price');
+const dialogPortfolio = document.querySelector('#dialog-portfolio');
+const dialogCta = document.querySelector('#dialog-cta');
 const serviceGroups = {
   tech: { title: 'Техника', items: ['boat', 'auto'] },
   business: { title: 'Бизнес и события', items: ['business', 'report'] },
@@ -592,44 +676,77 @@ const serviceGroups = {
 
 function selectService(key) {
   const service = services[key];
+  if (!service) return;
   dialogOptions.querySelectorAll('.dialog-option').forEach((button) => button.classList.toggle('selected', button.dataset.service === key));
   dialogImage.src = service.image.src;
   dialogImage.alt = service.image.alt;
-  dialogDescription.replaceChildren(...service.details.map(([title, text]) => {
-    const block = document.createElement('section');
-    block.className = 'dialog-detail';
+  dialogIntro.textContent = service.summary;
+  dialogDescription.replaceChildren(...service.details.map((item) => {
+    const section = document.createElement('section');
+    section.className = item.type === 'cost' ? 'dialog-detail dialog-detail-cost' : 'dialog-detail';
     const heading = document.createElement('h3');
-    heading.textContent = title;
-    const paragraph = document.createElement('p');
-    paragraph.textContent = text;
-    block.append(heading, paragraph);
-    return block;
+    heading.textContent = item.title;
+    section.append(heading);
+    if (item.items) {
+      const list = document.createElement('ul');
+      list.className = 'dialog-detail-list';
+      item.items.forEach((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        list.append(li);
+      });
+      section.append(list);
+    }
+    if (item.text) {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = item.text;
+      section.append(paragraph);
+    }
+    return section;
   }));
-  dialogPrice.textContent = service.price;
+  dialogPortfolio.textContent = service.portfolioLabel;
+  dialogPortfolio.dataset.portfolioCategory = service.portfolio;
+  dialogCta.textContent = service.discussLabel;
 }
 
 document.querySelectorAll('[data-open-service]').forEach((button) => {
   button.addEventListener('click', () => {
     const group = serviceGroups[button.dataset.openService];
     if (!group) return;
+    const requestedService = button.dataset.initialService;
+    const initialService = group.items.includes(requestedService) ? requestedService : group.items[0];
     dialogTitle.textContent = group.title;
     dialogOptions.replaceChildren();
-    group.items.forEach((key, index) => {
+    group.items.forEach((key) => {
       const service = services[key];
       const option = document.createElement('button');
       option.type = 'button';
       option.className = 'dialog-option';
       option.dataset.service = key;
-      option.innerHTML = `<span>${service.label}</span><b>${service.price}</b>`;
+      const label = document.createElement('span');
+      label.textContent = service.label;
+      const price = document.createElement('b');
+      price.textContent = service.price;
+      option.append(label, price);
       option.addEventListener('click', () => selectService(key));
       dialogOptions.append(option);
-      if (index === 0) selectService(key);
     });
+    selectService(initialService);
     serviceDialog.showModal();
   });
 });
-document.querySelector('.dialog-close').addEventListener('click', () => serviceDialog.close());
-serviceDialog.addEventListener('click', (event) => { if (event.target === serviceDialog) serviceDialog.close(); });
+serviceDialog.querySelector('.dialog-close').addEventListener('click', () => serviceDialog.close());
+serviceDialog.addEventListener('click', (event) => {
+  if (event.target === serviceDialog) serviceDialog.close();
+});
+dialogPortfolio.addEventListener('click', () => {
+  const category = dialogPortfolio.dataset.portfolioCategory;
+  if (!portfolio[category]) return;
+  activeCategory = category;
+  activeIndex = 0;
+  renderGallery(0);
+  serviceDialog.close();
+});
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('#mobile-menu');
