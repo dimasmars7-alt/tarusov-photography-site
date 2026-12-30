@@ -663,7 +663,6 @@ button:active,.header-cta:active,.hero-action:active,.service-more:active,.dialo
 /* Restore the studio photo framing in the last collage cell */
 .services-collage-grid > .services-collage-photo:last-child{object-position:center 50%}
 
-
-/* Middle collage row: reveal the raised hand and the top of the welding mask */
-.services-collage-grid > .services-collage-photo:nth-child(3),
-.services-collage-grid > .services-collage-photo:nth-child(4){object-position:center 0%}
+/* v68: keep the full upper details visible in the concert and welding collage panels */
+.services-collage-grid > img.services-collage-photo:nth-child(3),
+.services-collage-grid > img.services-collage-photo:nth-child(4){object-position:50% 0% !important}
