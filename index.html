@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tarusov.css?v=78">
+  <link rel="stylesheet" href="tarusov.css?v=79">
 </head>
 <body>
   <header class="site-header">
@@ -26,7 +26,7 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-photo" src="assets/hero-extended-correct.png" alt="" aria-hidden="true">
+      <img class="hero-photo" src="assets/hero-extended-correct.png" alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async">
       <div class="hero-copy">
         <span class="accent-line"></span>
         <h1 id="hero-title">TARUSOV</h1>
@@ -111,12 +111,12 @@
       <div class="services-layout">
         <div class="services-collage" aria-label="Коллаж фотографий для услуг и стоимости">
           <div class="services-collage-grid">
-            <div class="services-collage-photo-frame services-collage-photo-frame-boat"><img class="services-collage-photo" src="https://static.tildacdn.com/tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg" alt="Катер на воде в закатном свете"></div>
-            <img class="services-collage-photo" src="https://static.tildacdn.com/tild3632-3132-4034-b363-646130653636/_DSF5143.jpg" alt="Автомобильная фотосъёмка">
-            <img class="services-collage-photo" src="assets/business-performance-expanded.svg?v=1" alt="Выступление на сцене">
-            <img class="services-collage-photo" src="assets/business-welding-expanded-2to1.jpg" alt="Мастер сваривает металлическую деталь катера">
-            <img class="services-collage-photo" src="assets/services-portrait-field.png" alt="Прогулочная фотосъёмка: портрет в поле">
-            <img class="services-collage-photo" src="assets/services-studio-wide.svg?v=1" alt="Студийная портретная фотосъёмка">
+            <div class="services-collage-photo-frame services-collage-photo-frame-boat"><img class="services-collage-photo" src="https://static.tildacdn.com/tild6136-3936-4564-b933-633232343537/DSCF2054--_.jpg" alt="Катер на воде в закатном свете" loading="lazy" decoding="async"></div>
+            <img class="services-collage-photo" src="https://static.tildacdn.com/tild3632-3132-4034-b363-646130653636/_DSF5143.jpg" alt="Автомобильная фотосъёмка" loading="lazy" decoding="async">
+            <img class="services-collage-photo" src="assets/business-performance-expanded.svg?v=1" alt="Выступление на сцене" loading="lazy" decoding="async">
+            <img class="services-collage-photo" src="assets/business-welding-expanded-2to1.jpg" alt="Мастер сваривает металлическую деталь катера" loading="lazy" decoding="async">
+            <img class="services-collage-photo" src="assets/services-portrait-field.png" alt="Прогулочная фотосъёмка: портрет в поле" loading="lazy" decoding="async">
+            <img class="services-collage-photo" src="assets/services-studio-wide.svg?v=1" alt="Студийная портретная фотосъёмка" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="service-list">
@@ -145,7 +145,7 @@
     </section>
 
     <section class="about section-shell" id="about" aria-labelledby="about-title">
-      <div class="about-photo-frame"><img class="about-photo" src="assets/about-dmitry-wide.svg?v=1" alt="Дмитрий Тарусов с камерой"></div>
+      <div class="about-photo-frame"><img class="about-photo" src="assets/about-dmitry-wide.svg?v=1" alt="Дмитрий Тарусов с камерой" loading="lazy" decoding="async"></div>
       <div class="about-copy"><span class="vertical-accent"></span><div><h2 id="about-title">Дмитрий Тарусов</h2><p>Фотограф и видеограф. Снимаю катера и яхты, автомобили, портреты и коммерческие проекты в Санкт-Петербурге и Ленинградской области.</p></div></div>
     </section>
     <section class="about-cta section-shell" aria-label="Обсудить съёмку">
@@ -189,6 +189,6 @@
       <a href="#portfolio">Портфолио</a><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a>
     </nav>
   </footer>
-  <script src="script.js?v=28" defer></script>
+  <script src="script.js?v=29" defer></script>
 </body>
 </html>
