@@ -2181,3 +2181,5 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .gallery-card{transition:none}
 }
+
+@media(max-width:850px){.service-group:nth-child(1) .service-group-photos img:last-child{object-fit:contain;object-position:center;background:#101a20}}
