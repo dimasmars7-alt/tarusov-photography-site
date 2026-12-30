@@ -1180,8 +1180,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .service-offer-heading>b,.service-offer-price>b{flex:none;color:#f15b00;font:700 13px/1.35 var(--font-body);white-space:nowrap}
 .service-offer-price{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:none}
 .service-offer-price small{color:#c8b49e;font:500 9px/1.25 var(--font-head);white-space:nowrap}
-.service-offer>p{margin:4px 0 7px;color:#c9d0d2;font:400 11px/1.45 var(--font-head)}
-.service-offer .service-more{width:min(100%,150px);min-height:40px;padding:8px 12px;font-size:12px}
+.service-offer>p{margin:4px 0 7px;color:#c9d0d2;font:400 12px/1.45 var(--font-head)}
+.service-offer .service-more{width:min(100%,150px);min-height:44px;padding:9px 12px;font-size:12px}
 .service-dialog[open]{
   display:grid;
   grid-template-columns:minmax(0,43fr) minmax(0,57fr);
@@ -1245,9 +1245,9 @@ button,a{-webkit-tap-highlight-color:transparent}
 .service-dialog .dialog-details{display:grid;gap:10px;max-height:none;overflow:visible;margin:12px 0 14px;padding:0}
 .service-dialog .dialog-detail{min-width:0;padding:0;border:0;border-radius:0;background:transparent}
 .service-dialog .dialog-detail h3{margin:0 0 4px;color:#e48a5c;font:700 11px/1.35 var(--font-body);letter-spacing:.04em;text-transform:uppercase}
-.service-dialog .dialog-detail p{margin:0;color:#d7d9d4;font:400 11.5px/1.48 var(--font-head);overflow-wrap:anywhere}
+.service-dialog .dialog-detail p{margin:0;color:#d7d9d4;font:400 12.5px/1.5 var(--font-head);overflow-wrap:anywhere}
 .service-dialog .dialog-detail-list{display:grid;gap:3px;margin:0;padding:0;list-style:none}
-.service-dialog .dialog-detail-list li{position:relative;padding-left:13px;color:#d7d9d4;font:400 11.5px/1.45 var(--font-head);overflow-wrap:anywhere}
+.service-dialog .dialog-detail-list li{position:relative;padding-left:13px;color:#d7d9d4;font:400 12.5px/1.48 var(--font-head);overflow-wrap:anywhere}
 .service-dialog .dialog-detail-list li::before{content:"";position:absolute;left:1px;top:.62em;width:5px;height:5px;border-radius:50%;background:#e56a2e}
 .service-dialog .dialog-detail-cost{padding:9px 11px;border-left:2px solid #d56a3e;background:rgba(217,181,140,.07)}
 .service-dialog .dialog-detail-cost h3{color:#f0b185}
@@ -1302,7 +1302,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   .service-dialog .dialog-option span,.service-dialog .dialog-option b{font-size:13px}
   .service-dialog .dialog-details{gap:12px;margin:13px 0}
   .service-dialog .dialog-detail h3{font-size:12px}
-  .service-dialog .dialog-detail p,.service-dialog .dialog-detail-list li{font-size:12.5px;line-height:1.5}
+  .service-dialog .dialog-detail p,.service-dialog .dialog-detail-list li{font-size:13px;line-height:1.5}
   .service-dialog .dialog-detail-list{gap:5px}
   .service-dialog .dialog-detail-cost{padding:10px 12px}
   .service-dialog .dialog-portfolio-link,.service-dialog .dialog-cta{width:100%;min-height:46px;margin-top:8px}
