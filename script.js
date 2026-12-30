@@ -681,3 +681,38 @@ if (!motionPreference?.matches && 'IntersectionObserver' in window) {
 }
 
 
+
+
+// Open the contact dialog from every matching call-to-action, while retaining link destinations as fallbacks.
+const contactDialog = document.getElementById('contact-dialog');
+if (contactDialog) {
+  const closeContactDialog = contactDialog.querySelector('.contact-dialog-close');
+  let savedScrollStyles = null;
+  const openContactDialog = (event) => {
+    event.preventDefault();
+    if (contactDialog.open) return;
+    savedScrollStyles = {
+      html: document.documentElement.style.overflow,
+      body: document.body.style.overflow
+    };
+    document.documentElement.classList.add('contact-modal-open');
+    document.body.classList.add('contact-modal-open');
+    contactDialog.showModal();
+  };
+  document.querySelectorAll('[data-open-contact-modal]').forEach((trigger) => {
+    trigger.addEventListener('click', openContactDialog);
+  });
+  closeContactDialog?.addEventListener('click', () => contactDialog.close());
+  contactDialog.addEventListener('click', (event) => {
+    if (event.target === contactDialog) contactDialog.close();
+  });
+  contactDialog.addEventListener('close', () => {
+    document.documentElement.classList.remove('contact-modal-open');
+    document.body.classList.remove('contact-modal-open');
+    if (savedScrollStyles) {
+      document.documentElement.style.overflow = savedScrollStyles.html;
+      document.body.style.overflow = savedScrollStyles.body;
+      savedScrollStyles = null;
+    }
+  });
+}
