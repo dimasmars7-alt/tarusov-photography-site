@@ -686,7 +686,11 @@ const serviceGroups = {
 function selectService(key) {
   const service = services[key];
   if (!service) return;
-  dialogOptions.querySelectorAll('.dialog-option').forEach((button) => button.classList.toggle('selected', button.dataset.service === key));
+  dialogOptions.querySelectorAll('.dialog-option').forEach((button) => {
+    const selected = button.dataset.service === key;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
   dialogImage.src = service.image.src;
   dialogImage.alt = service.image.alt;
   dialogIntro.textContent = service.summary;
@@ -716,6 +720,7 @@ function selectService(key) {
   dialogPortfolio.textContent = service.portfolioLabel;
   dialogPortfolio.dataset.portfolioCategory = service.portfolio;
   dialogCta.textContent = service.discussLabel;
+  if (serviceDialog.open) serviceDialog.scrollTop = 0;
 }
 
 document.querySelectorAll('[data-open-service]').forEach((button) => {
@@ -731,6 +736,7 @@ document.querySelectorAll('[data-open-service]').forEach((button) => {
       const option = document.createElement('button');
       option.type = 'button';
       option.className = 'dialog-option';
+      option.setAttribute('aria-pressed', 'false');
       option.dataset.service = key;
       const label = document.createElement('span');
       label.textContent = service.label;
@@ -742,6 +748,7 @@ document.querySelectorAll('[data-open-service]').forEach((button) => {
     });
     selectService(initialService);
     serviceDialog.showModal();
+    serviceDialog.scrollTop = 0;
   });
 });
 serviceDialog.querySelector('.dialog-close').addEventListener('click', () => serviceDialog.close());
