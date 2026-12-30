@@ -143,7 +143,7 @@ const services = {
   boat: {
     group: 'tech', label: 'Катера и яхты', price: 'от 8 000 ₽',
     summary: 'Профессиональная съёмка катеров и яхт для владельцев, верфей, сервисных центров, дилеров, проката и продажи водной техники. Показываю судно целиком и в деталях — на стоянке, у причала, в сервисе или на воде.',
-    portfolio: 'boat', portfolioLabel: 'Посмотреть фотографии катеров и яхт', discussLabel: 'Обсудить съёмку',
+    portfolio: 'boat', portfolioLabel: 'Посмотреть съёмку катера', discussLabel: 'Обсудить съёмку катера',
     image: portfolio.boat.photos[0],
     details: [
       { title: 'Что входит', items: [
@@ -164,7 +164,7 @@ const services = {
   auto: {
     group: 'tech', label: 'Автомобильная съёмка', price: 'от 6 000 ₽',
     summary: 'Стильная фотосъёмка автомобиля для личного портфолио, социальных сетей, продажи, автоклуба или бизнеса. Помогаю выбрать локацию и показать автомобиль целостно и выразительно.',
-    portfolio: 'auto', portfolioLabel: 'Посмотреть автомобильные съёмки', discussLabel: 'Обсудить съёмку',
+    portfolio: 'auto', portfolioLabel: 'Посмотреть съёмку автомобиля', discussLabel: 'Обсудить съёмку автомобиля',
     image: portfolio.auto.photos[0],
     details: [
       { title: 'Что входит', items: [
@@ -184,7 +184,7 @@ const services = {
   business: {
     group: 'business', label: 'Фото и видео для бизнеса', price: 'от 15 000 ₽',
     summary: 'Фото- и видеосъёмка продукта, команды, пространства или рабочего процесса. Формат и план съёмки подбираются под задачу проекта.',
-    portfolio: 'business', portfolioLabel: 'Посмотреть проекты для бизнеса', discussLabel: 'Обсудить задачу',
+    portfolio: 'business', portfolioLabel: 'Посмотреть проекты для бизнеса', discussLabel: 'Обсудить съёмку для бизнеса',
     image: portfolio.business.photos[0],
     details: [
       { title: 'Что входит', text: 'Предварительно обсуждаем задачу, площадку и то, какие материалы необходимы. Состав съёмки, количество фотографий и видео, монтаж и сроки согласуем до подтверждения заказа.' },
@@ -194,7 +194,7 @@ const services = {
   report: {
     group: 'business', label: 'Репортажная съёмка', price: 'от 14 000 ₽',
     summary: 'Съёмка мероприятий, выступлений, деловых встреч и рабочих процессов. Передаю атмосферу события, эмоции гостей и важные моменты без лишней постановки.',
-    portfolio: 'business', portfolioLabel: 'Посмотреть репортажные съёмки', discussLabel: 'Обсудить мероприятие',
+    portfolio: 'business', portfolioLabel: 'Посмотреть репортажные съёмки', discussLabel: 'Обсудить репортаж',
     image: portfolio.business.photos[0],
     details: [
       { title: 'Для чего подходит', text: 'Концерты и выступления, конференции и деловые мероприятия, презентации и открытия, корпоративные и частные события, спортивные соревнования, производство и рабочие процессы.' },
@@ -220,7 +220,7 @@ const services = {
   studio: {
     group: 'portraits', label: 'Студийная фотосессия', price: 'от 8 000 ₽',
     summary: 'Студийная фотосессия с профессиональным светом, помощью в подготовке образа и позировании. Подходит для личного портфолио, социальных сетей, контента и подарочной съёмки.',
-    portfolio: 'studio', portfolioLabel: 'Посмотреть студийные портреты', discussLabel: 'Обсудить фотосессию',
+    portfolio: 'studio', portfolioLabel: 'Посмотреть студийную съёмку', discussLabel: 'Обсудить студийную фотосессию',
     image: portfolio.studio.photos[0],
     details: [
       { title: 'Что входит', items: [
@@ -244,7 +244,7 @@ const services = {
   walk: {
     group: 'portraits', label: 'Индивидуальная фотосессия', price: 'от 5 000 ₽',
     summary: 'Фотосессия, для которой не нужно уметь позировать. Помогаю придумать идею, подобрать образ и локацию, подсказываю, как двигаться и чувствовать себя естественно перед камерой.',
-    portfolio: 'walk', portfolioLabel: 'Посмотреть индивидуальные фотосессии', discussLabel: 'Обсудить фотосессию',
+    portfolio: 'walk', portfolioLabel: 'Посмотреть индивидуальную съёмку', discussLabel: 'Обсудить индивидуальную съёмку',
     image: portfolio.walk.photos[0],
     details: [
       { title: 'Что входит', items: [
@@ -385,6 +385,13 @@ const directionTitle = directionDetail.querySelector('[data-direction-title]');
 const directionLead = directionDetail.querySelector('[data-direction-lead]');
 const directionCopy = directionDetail.querySelector('[data-direction-copy]');
 const directionSteps = directionDetail.querySelector('[data-direction-steps]');
+const directionActionLabels = {
+  boat: { portfolio: 'Посмотреть съёмку катера', discuss: 'Обсудить съёмку катера' },
+  auto: { portfolio: 'Посмотреть съёмку автомобиля', discuss: 'Обсудить съёмку автомобиля' },
+  walk: { portfolio: 'Посмотреть индивидуальную съёмку', discuss: 'Обсудить индивидуальную съёмку' },
+  business: { portfolio: 'Посмотреть коммерческие проекты', discuss: 'Обсудить съёмку для бизнеса' },
+  studio: { portfolio: 'Посмотреть студийную съёмку', discuss: 'Обсудить студийную фотосессию' }
+};
 const directionButtons = [...document.querySelectorAll('[data-portfolio-category]')];
 
 function renderDirectionDetail(category) {
@@ -392,7 +399,9 @@ function renderDirectionDetail(category) {
   if (!detail) return;
   directionTitle.textContent = detail.title;
   directionLead.textContent = detail.lead;
-  directionDetail.querySelector('[data-scroll-direction-portfolio]').textContent = detail.portfolioButton || 'Смотреть фотографии и видео';
+  const actionLabels = directionActionLabels[category];
+  directionDetail.querySelector('[data-scroll-direction-portfolio]').textContent = actionLabels.portfolio;
+  directionDetail.querySelector('[data-open-contact-modal]').textContent = actionLabels.discuss;
   directionCopy.replaceChildren(...detail.paragraphs.map((text) => {
     const paragraph = document.createElement('p');
     paragraph.textContent = text;
