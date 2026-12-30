@@ -120,17 +120,76 @@
           </div>
         </div>
         <div class="service-list">
-          <article class="service-group"><span class="service-slash">/</span><div class="service-group-content"><h3>Техника</h3><ul><li><span>Катера и яхты</span><b>от 8 000 ₽</b></li><li><span>Автомобильная съёмка</span><b>от 6 000 ₽</b></li></ul><button class="service-more" type="button" data-open-service="tech">Подробнее</button></div></article>
-          <article class="service-group"><span class="service-slash">/</span><div class="service-group-content"><h3>Бизнес и события</h3><ul><li><span>Фото и видео для бизнеса</span><b>от 15 000 ₽</b></li><li><span>Репортажная съёмка</span><b>от 14 000 ₽</b></li></ul><button class="service-more" type="button" data-open-service="business">Подробнее</button></div></article>
-          <article class="service-group"><span class="service-slash">/</span><div class="service-group-content"><h3>Портреты</h3><ul><li><span>Студийная фотосессия</span><b>от 8 000 ₽</b></li><li><span>Индивидуальная фотосессия</span><b>от 5 000 ₽</b></li></ul><button class="service-more" type="button" data-open-service="portraits">Подробнее</button></div></article>
+          <article class="service-group">
+            <span class="service-slash" aria-hidden="true">/</span>
+            <div class="service-group-content">
+              <h3>Техника</h3>
+              <div class="service-offer-list">
+                <article class="service-offer">
+                  <div class="service-offer-heading"><h4>Катера и яхты</h4><b>от 8 000 ₽</b></div>
+                  <p>Съёмка судна и деталей на стоянке, у причала, в сервисе или на воде.</p>
+                  <button class="service-more" type="button" data-open-service="tech" data-initial-service="boat">Подробнее</button>
+                </article>
+                <article class="service-offer">
+                  <div class="service-offer-heading"><h4>Автомобильная съёмка</h4><b>от 6 000 ₽</b></div>
+                  <p>Фотосъёмка для личного портфолио, соцсетей, продажи, автоклуба или бизнеса.</p>
+                  <button class="service-more" type="button" data-open-service="tech" data-initial-service="auto">Подробнее</button>
+                </article>
+              </div>
+            </div>
+          </article>
+          <article class="service-group">
+            <span class="service-slash" aria-hidden="true">/</span>
+            <div class="service-group-content">
+              <h3>Бизнес и события</h3>
+              <div class="service-offer-list">
+                <article class="service-offer">
+                  <div class="service-offer-heading"><h4>Фото и видео для бизнеса</h4><b>от 15 000 ₽</b></div>
+                  <p>Съёмка продукта, команды, пространства или рабочего процесса под задачу проекта.</p>
+                  <button class="service-more" type="button" data-open-service="business" data-initial-service="business">Подробнее</button>
+                </article>
+                <article class="service-offer">
+                  <div class="service-offer-heading"><h4>Репортажная съёмка</h4><b>от 14 000 ₽</b></div>
+                  <p>Фоторепортаж мероприятий, выступлений, встреч и рабочих процессов.</p>
+                  <button class="service-more" type="button" data-open-service="business" data-initial-service="report">Подробнее</button>
+                </article>
+              </div>
+            </div>
+          </article>
+          <article class="service-group">
+            <span class="service-slash" aria-hidden="true">/</span>
+            <div class="service-group-content">
+              <h3>Портреты</h3>
+              <div class="service-offer-list">
+                <article class="service-offer">
+                  <div class="service-offer-heading"><h4>Студийная фотосессия</h4><b>от 8 000 ₽</b></div>
+                  <p>Портретная съёмка в студии со светом и помощью в подготовке образа.</p>
+                  <button class="service-more" type="button" data-open-service="portraits" data-initial-service="studio">Подробнее</button>
+                </article>
+                <article class="service-offer">
+                  <div class="service-offer-heading"><h4>Индивидуальная фотосессия</h4><b>от 5 000 ₽</b></div>
+                  <p>Съёмка с идеей, локацией и поддержкой в позировании.</p>
+                  <button class="service-more" type="button" data-open-service="portraits" data-initial-service="walk">Подробнее</button>
+                </article>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <dialog class="service-dialog" id="service-dialog" aria-labelledby="dialog-title">
-      <button class="dialog-close" type="button" aria-label="Закрыть окно">×</button>
       <div class="dialog-image"><img id="dialog-image" src="" alt=""></div>
-      <div class="dialog-content"><p class="dialog-kicker">СЪЁМКА TARUSOV</p><h2 id="dialog-title">Услуги</h2><div class="dialog-options" id="dialog-options"></div><div class="dialog-details" id="dialog-description"></div><p class="dialog-price" id="dialog-price"></p><a class="dialog-cta" id="dialog-cta" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer">Обсудить эту съёмку</a></div>
+      <div class="dialog-content">
+        <button class="dialog-close" type="button" aria-label="Закрыть окно">×</button>
+        <p class="dialog-kicker">СЪЁМКА TARUSOV</p>
+        <h2 id="dialog-title">Услуги</h2>
+        <p class="dialog-intro" id="dialog-intro"></p>
+        <div class="dialog-options" id="dialog-options"></div>
+        <div class="dialog-details" id="dialog-description"></div>
+        <a class="dialog-portfolio-link" id="dialog-portfolio" href="#portfolio">Посмотреть работы</a>
+        <a class="dialog-cta" id="dialog-cta" href="https://t.me/Tarusov_99" target="_blank" rel="noopener noreferrer" data-open-contact-modal>Обсудить эту съёмку</a>
+      </div>
     </dialog>
 
     <section class="process section-shell" aria-labelledby="process-title">
