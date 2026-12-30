@@ -2007,3 +2007,6 @@ button,a{-webkit-tap-highlight-color:transparent}
   .service-list-compact{scroll-behavior:auto}
   .service-carousel-arrow{transition:none}
 }
+
+/* Keep the category photo pairs mobile-only so desktop composition stays unchanged. */
+.service-group-photos{display:none}
