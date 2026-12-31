@@ -220,7 +220,7 @@ const services = {
   studio: {
     group: 'portraits', label: 'Студийная фотосессия', price: 'от 8 000 ₽',
     summary: 'Студийный портрет с профессиональным светом и помощью в образе и позировании. Для портфолио, соцсетей и контента.',
-    portfolio: 'studio', portfolioLabel: 'Примеры студийной фотосессии', discussLabel: 'Обсудить студийную фотосессию',
+    portfolio: 'studio', portfolioLabel: 'Примеры студийной съёмки', discussLabel: 'Обсудить фотосессию',
     image: portfolio.studio.photos[0],
     details: [
       { title: 'Что входит', items: [
@@ -244,7 +244,7 @@ const services = {
   walk: {
     group: 'portraits', label: 'Индивидуальная фотосессия', price: 'от 5 000 ₽',
     summary: 'Индивидуальная фотосессия с помощью в идее, подборе образа и локации. Подсказываю, как естественно двигаться перед камерой.',
-    portfolio: 'walk', portfolioLabel: 'Примеры индивидуальной фотосессии', discussLabel: 'Обсудить индивидуальную съёмку',
+    portfolio: 'walk', portfolioLabel: 'Примеры индивидуальной съёмки', discussLabel: 'Обсудить фотосессию',
     image: portfolio.walk.photos[0],
     details: [
       { title: 'Что входит', items: [
@@ -750,16 +750,45 @@ terms:[{title:'Стоимость',type:'cost',items:['До 2 часов — 14�
 extras:[{title:'Дополнительно',items:['Фотографии в день мероприятия','Срочная обработка всего репортажа','Короткое вертикальное видео','Второй фотограф','Выезд по Ленинградской области']}]
 },
 studio:{
-format:[{title:'Формат',items:['Фотосессия с профессиональным светом','Для личного портфолио, соцсетей, контента и подарочной съёмки']}],
-composition:[{title:'Что входит',steps:[["Подготовка","Обсуждаем идею и настроение. Помогаем выбрать студию и образ, готовим референсы."],["Съёмка","Фотосессия до 1 часа с помощью в позировании."],["Результат","10 фотографий в авторской обработке. Передача через онлайн-галерею."]]}],
-terms:[{title:'Цена и сроки',type:'cost',items:['Работа фотографа — от 8 000 ₽','Срок готовности — 7–10 дней','Предоплата для бронирования даты — 30%']}],
-extras:[{title:'Дополнительные расходы',items:['Аренда студии отдельно — ориентировочно 2 500–4 500 ₽ за час','Услуги визажиста и стилиста оплачиваются отдельно']}]
+format:[{title:'Формат',hideTitle:true,rows:[
+{icon:'people',label:'Для чего',text:'Личное портфолио, социальные сети, контент и подарочная съёмка.'},
+{icon:'studio',label:'Как проходит',text:'Профессиональный свет, помощь с выбором студии и образа, подсказки по позированию.'}
+]}],
+composition:[{title:'Состав',hideTitle:true,steps:[
+["Подготовка","Консультация, обсуждение идеи, выбор студии и образа, подготовка референсов.","clipboard"],
+["Съёмка","Фотосессия до 1 часа. Помощь с позированием.","camera"],
+["Результат","10 фотографий в авторской обработке. Передача через онлайн-галерею.","image"]
+]}],
+terms:[{title:'Цена и сроки',hideTitle:true,rows:[
+{icon:'coins',label:'Работа фотографа',value:'От 8 000 ₽'},
+{icon:'clock',label:'Срок готовности',text:'7–10 дней.'},
+{icon:'calendar',label:'Бронирование',text:'Предоплата 30% для бронирования даты.'}
+]}],
+extras:[{title:'Дополнительно',hideTitle:true,rows:[
+{icon:'studio',label:'Аренда студии',text:'Ориентировочно 2 500–4 500 ₽ за час. Оплачивается отдельно.'},
+{icon:'makeup',label:'Визажист и стилист',text:'Услуги оплачиваются отдельно.'}
+]}]
 },
 walk:{
-format:[{title:'Формат',items:['Для личного портфолио, соцсетей, знакомств, личного бренда или подарка','Помощь с идеей, образом, локацией и позированием']}],
-composition:[{title:'Что входит',steps:[["Подготовка","Проводим консультацию, обсуждаем идею и настроение, выбираем образ и локацию."],["Съёмка","Фотосессия до 1 часа. Подсказываем по позированию на протяжении съёмки."],["Результат","15 фотографий в авторской цветокоррекции и детальная ретушь 5 выбранных кадров. Передача через онлайн-галерею."]]}],
-terms:[{title:'Стоимость',type:'cost',text:'Индивидуальная фотосессия — от 5 000 ₽.'}],
-extras:[{title:'Дополнительно',items:['Аренда студии и услуги визажиста','Дополнительные фотографии и срочная обработка','Выезд за пределы Санкт-Петербурга']}]
+format:[{title:'Формат',hideTitle:true,rows:[
+{icon:'people',label:'Для чего',text:'Личное портфолио, социальные сети, знакомство, личный бренд или подарок.'},
+{icon:'plan',label:'Как проходит',text:'Помощь с идеей, образом и локацией. Подсказки по позированию во время съёмки.'}
+]}],
+composition:[{title:'Состав',hideTitle:true,steps:[
+["Подготовка","Предварительная консультация. Обсуждение идеи и настроения, помощь с выбором образа и локации.","clipboard"],
+["Съёмка","Фотосессия до 1 часа. Подсказки по позированию на протяжении съёмки.","camera"],
+["Результат","15 фотографий в авторской цветокоррекции и детальная ретушь 5 выбранных кадров. Передача через онлайн-галерею.","image"]
+]}],
+terms:[{title:'Цена и сроки',hideTitle:true,rows:[
+{icon:'coins',label:'Стоимость',value:'От 5 000 ₽'}
+]}],
+extras:[{title:'Дополнительно',hideTitle:true,rows:[
+{icon:'studio',label:'Аренда студии'},
+{icon:'makeup',label:'Услуги визажиста'},
+{icon:'image',label:'Дополнительные фотографии'},
+{icon:'clock',label:'Срочная обработка'},
+{icon:'location',label:'Выезд за пределы Санкт-Петербурга'}
+]}]
 }
 };
 const serviceDialog = document.querySelector('#service-dialog');
@@ -824,7 +853,7 @@ function renderServiceTab(key){
         const row=document.createElement('tr');
         const headingCell=document.createElement('th');
         headingCell.scope='row';
-        if(['business','boat','auto'].includes(activeServiceKey)&&iconName){
+        if(['business','boat','auto','studio','walk'].includes(activeServiceKey)&&iconName){
           const stageLabel=document.createElement('span');stageLabel.className='business-stage-heading';
           stageLabel.append(createBusinessIcon(iconName));
           const stageText=document.createElement('span');stageText.textContent=stageName;
@@ -839,7 +868,7 @@ function renderServiceTab(key){
       section.append(table);
     }
     if(item.rows?.length){
-      const rows=document.createElement('div');rows.className='business-detail-rows'+(key==='extras'&&['boat','auto'].includes(activeServiceKey)?' business-detail-rows--options-grid':'');
+      const rows=document.createElement('div');rows.className='business-detail-rows'+(key==='extras'&&['boat','auto','studio','walk'].includes(activeServiceKey)?' business-detail-rows--options-grid':'');
       item.rows.forEach((data)=>{
         const row=document.createElement('div');row.className='business-detail-row';
         if(!data.text&&!data.value)row.classList.add('business-detail-row--compact');
@@ -881,7 +910,7 @@ function selectService(key){
   });
   const firstTab=availableTabs.includes('composition')?'composition':availableTabs[0];
   if(firstTab)renderServiceTab(firstTab);
-  dialogPortfolio.textContent=key==='business'?'Примеры бизнес-съёмки':(['boat','auto'].includes(key)?'Примеры съёмки':service.portfolioLabel);dialogPortfolio.dataset.portfolioCategory=service.portfolio;dialogCta.textContent=(key==='business'||['boat','auto'].includes(key))?'Обсудить съёмку':service.discussLabel;dialogCta.href=key==='business'?'#contacts':'https://t.me/Tarusov_99';
+  dialogPortfolio.textContent=key==='business'?'Примеры бизнес-съёмки':(['boat','auto'].includes(key)?'Примеры съёмки':service.portfolioLabel);dialogPortfolio.dataset.portfolioCategory=service.portfolio;dialogCta.textContent=(key==='business'||['boat','auto'].includes(key))?'Обсудить съёмку':service.discussLabel;dialogCta.href=(key==='business'||['studio','walk'].includes(key))?'#contacts':'https://t.me/Tarusov_99';
   if(serviceDialog.open)serviceDialog.scrollTop=0;
 }
 
