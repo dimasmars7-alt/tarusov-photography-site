@@ -883,13 +883,23 @@ footer#contacts nav a{font-size:13px;font-weight:600}
   overflow:hidden;
   background:#071116;
 }
+.contact-dialog-photo::before{
+  position:absolute;
+  inset:-28px;
+  content:"";
+  background:url("assets/contact-boat-camera.svg?v=2") center/cover no-repeat;
+  filter:blur(24px) brightness(.42) saturate(.82);
+  transform:scale(1.05);
+}
 .contact-dialog-photo img{
+  position:relative;
+  z-index:1;
   display:block;
-  width:100%;
+  width:58%;
   height:100%;
-  object-fit:cover;
-  object-position:center center;
-  opacity:.92;
+  object-fit:contain;
+  object-position:left center;
+  opacity:1;
 }
 .contact-dialog-shell::before{
   position:absolute;
@@ -1068,7 +1078,7 @@ html.contact-modal-open,body.contact-modal-open{overflow:hidden}
   }
   .contact-dialog-shell::before{display:none}
   .contact-dialog-photo{height:40%;min-height:220px}
-  .contact-dialog-photo img{object-position:center 48%}
+  .contact-dialog-photo img{width:100%;object-fit:contain;object-position:center center}
   .contact-dialog-shell::after{
     background:linear-gradient(180deg,rgba(4,11,15,.02) 0%,rgba(4,11,15,.03) 19%,rgba(4,11,15,.42) 34%,rgba(5,13,18,.95) 48%,#071116 58%,#071116 100%);
   }
@@ -3133,8 +3143,9 @@ button,a{-webkit-tap-highlight-color:transparent}
     max-height:none;
   }
   .contact-dialog-photo img{
-    object-fit:cover;
-    object-position:center 50%;
+    width:100%;
+    object-fit:contain;
+    object-position:center center;
   }
   .contact-dialog-content{
     margin-top:calc(var(--contact-photo-height) + 10px);
