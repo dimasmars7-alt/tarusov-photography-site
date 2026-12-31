@@ -3120,20 +3120,21 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 
 
-/* Keep the portrait source image recognizable in the wide contact dialog. */
+/* Keep the original portrait photo full-height while its blurred duplicate fills the modal. */
 @media(min-width:851px){
   .contact-dialog-photo{
-    right:auto;
-    width:58%;
+    right:0;
+    width:100%;
+    height:100%;
   }
   .contact-dialog-photo img{
-    object-fit:contain;
-    object-position:left center;
+    width:42%;
+    height:100%;
+    object-fit:cover;
+    object-position:center center;
   }
   .contact-dialog-shell::after{
-    background:
-      linear-gradient(90deg,rgba(4,11,15,.02) 0%,rgba(4,11,15,.06) 38%,rgba(4,11,15,.68) 53%,rgba(5,13,18,.97) 76%,rgba(5,13,18,.99) 100%),
-      linear-gradient(0deg,rgba(3,9,13,.28),transparent 42%);
+    background:linear-gradient(0deg,rgba(3,9,13,.34),rgba(3,9,13,.04) 42%,rgba(3,9,13,.18));
   }
 }
 @media(max-width:850px){
