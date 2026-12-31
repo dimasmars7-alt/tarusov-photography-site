@@ -2500,3 +2500,90 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .service-dialog[data-active-service="business"] .dialog-tab{scroll-behavior:auto}
 }
+
+
+/* Compact technical-service rows share the TARUSOV icon language. */
+.service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-rows{
+  display:grid;
+  width:100%;
+  border-top:1px solid rgba(244,241,234,.16);
+}
+.service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-row{
+  display:grid;
+  grid-template-columns:24px minmax(0,1fr);
+  align-items:start;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px solid rgba(244,241,234,.16);
+}
+.service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-row>svg,
+.service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-stage-heading svg{
+  width:20px;
+  height:20px;
+  flex:none;
+  fill:none;
+  stroke:#ed7a42;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-copy{
+  display:grid;
+  grid-template-columns:minmax(112px,150px) minmax(0,1fr);
+  gap:10px;
+  align-items:start;
+  min-width:0;
+}
+.service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-label{
+  color:#e8794e;
+  font:700 13px/1.4 var(--font-body);
+}
+.service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-copy p,
+.service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-value{
+  margin:0;
+  color:#d7d9d4;
+  font:400 13px/1.45 var(--font-head);
+  overflow-wrap:anywhere;
+}
+.service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-value{
+  color:#ff7829;
+  font:700 15px/1.35 var(--font-body);
+  white-space:nowrap;
+}
+.service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-stage-heading{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+.service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-stage-heading svg{
+  width:19px;
+  height:19px;
+}
+@media(max-width:850px){
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .dialog-content{overflow-x:hidden}
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .dialog-tabs{
+    display:flex;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-inline:contain;
+    scroll-snap-type:x proximity;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(232,121,78,.55) transparent;
+    padding-bottom:3px;
+  }
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .dialog-tab{
+    flex:0 0 auto;
+    min-width:94px;
+    scroll-snap-align:start;
+  }
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-row{gap:9px;padding:8px 0}
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-copy{display:block}
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-label{display:block;margin-bottom:2px}
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-copy p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .dialog-tab{scroll-behavior:auto}
+}
