@@ -970,9 +970,9 @@ footer#contacts nav a{font-size:13px;font-weight:600}
   padding:36px 0 24px;
 }
 .contact-dialog-content h2{
-  margin:0 54px 12px 0;
+  margin:0 0 12px;
   color:var(--sand);
-  font:500 clamp(32px,3.6vw,48px)/1.12 var(--font-head);
+  font:500 clamp(30px,3.2vw,44px)/1.12 var(--font-head);
 }
 .contact-dialog-content>p{
   max-width:490px;
