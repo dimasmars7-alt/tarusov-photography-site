@@ -2374,3 +2374,37 @@ button,a{-webkit-tap-highlight-color:transparent}
     padding:2px 0 9px;
   }
 }
+
+/* Keep longer service terms readable in the desktop dialog without overlap. */
+@media(min-width:851px){
+  .service-dialog .dialog-content{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:8px;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(217,181,140,.42) transparent;
+  }
+  .service-dialog .dialog-content>*{flex:0 0 auto}
+  .service-dialog .dialog-details{
+    flex:1 0 auto;
+    min-height:0;
+    overflow:visible;
+    margin:4px 0 0;
+  }
+  .service-dialog .dialog-stage-table th,
+  .service-dialog .dialog-stage-table td{padding-top:8px;padding-bottom:8px}
+  .service-dialog .dialog-actions{
+    position:sticky;
+    bottom:0;
+    z-index:3;
+    margin-top:auto;
+    background:linear-gradient(180deg,rgba(13,23,29,.92),#0d171d 28%);
+    padding-top:10px;
+    padding-bottom:2px;
+  }
+}
