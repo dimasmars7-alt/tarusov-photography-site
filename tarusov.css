@@ -2587,3 +2587,36 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .dialog-tab{scroll-behavior:auto}
 }
+
+@media(min-width:851px){
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-row--compact{
+    grid-template-columns:22px minmax(0,1fr);
+    gap:9px;
+    align-items:center;
+    padding:5px 0;
+  }
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-row--compact .business-detail-copy{
+    display:block;
+  }
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-row--compact .business-detail-label{
+    display:block;
+    margin:0;
+    color:#d7d9d4;
+    font-size:12.5px;
+    line-height:1.28;
+  }
+}
+@media(max-width:850px){
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-row--compact{
+    padding:6px 0;
+  }
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-row--compact .business-detail-copy{
+    display:block;
+  }
+  .service-dialog:is([data-active-service="boat"],[data-active-service="auto"]) .business-detail-row--compact .business-detail-label{
+    margin:0;
+    color:#d7d9d4;
+    font-size:13px;
+    line-height:1.32;
+  }
+}
