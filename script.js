@@ -675,16 +675,50 @@ if ('IntersectionObserver' in window) {
 
 const serviceTabContent = {
 boat:{
-format:[{title:'Формат',items:['Для владельцев, верфей, сервисов, дилеров, проката и продавцов водной техники','Стоянка, причал, яхт-клуб, производство, сервис или съёмка на воде']}],
-composition:[{title:'Что входит',steps:[["Подготовка","Обсуждаем задачу и результат. Помогаем выбрать время, маршрут и локацию."],["Съёмка","Съёмка до 1,5 часа: общий вид судна, детали, оборудование и рабочее место капитана."],["Результат","От 15 фотографий в авторской обработке, версии для сайта, объявлений и соцсетей. Передача через онлайн-галерею."]]}],
-terms:[{title:'Стоимость',type:'cost',text:'Фотосъёмка — от 8 000 ₽. Итог зависит от локации, длительности, размера судна и выбранного формата.'}],
-extras:[{title:'Дополнительно',items:['Видеосъёмка и вертикальный ролик','Съёмка с другого судна и аэросъёмка','Сложный монтаж','Выезд за пределы Санкт-Петербурга']}]
+format:[{title:'Формат',hideTitle:true,rows:[
+{icon:'people',label:'Для кого',text:'Владельцы, верфи, сервисы, дилеры, прокат и продажа водной техники.'},
+{icon:'location',label:'Где проходит',text:'На стоянке, причале, в яхт-клубе, на производстве, в сервисе или во время движения по воде.'}
+]}],
+composition:[{title:'Состав',hideTitle:true,steps:[
+["Подготовка","Обсуждение задачи и желаемого результата. Помощь с выбором времени, маршрута и локации.","clipboard"],
+["Съёмка","До 1,5 часа. Общий вид судна, детали, оборудование и рабочее место капитана.","boat"],
+["Результат","От 15 фотографий в авторской обработке. Версии для сайта, объявлений и социальных сетей. Передача через онлайн-галерею.","image"]
+]}],
+terms:[{title:'Цена и сроки',hideTitle:true,rows:[
+{icon:'coins',label:'Стоимость',value:'От 8 000 ₽'},
+{icon:'clock',label:'Длительность',text:'До 1,5 часа.'},
+{icon:'info',label:'От чего зависит цена',text:'От локации, продолжительности съёмки, размера судна и выбранного формата.'}
+]}],
+extras:[{title:'Дополнительно',hideTitle:true,rows:[
+{icon:'video',label:'Видеосъёмка'},
+{icon:'video',label:'Вертикальный ролик'},
+{icon:'boat',label:'Съёмка с другого судна'},
+{icon:'drone',label:'Аэросъёмка'},
+{icon:'edit',label:'Сложный монтаж'},
+{icon:'location',label:'Выезд за пределы Санкт-Петербурга'}
+]}]
 },
 auto:{
-format:[{title:'Формат',items:['Личное портфолио, соцсети, продажа, автоклуб или бизнес','Локацию и подачу выбираем под задачу и автомобиль']}],
-composition:[{title:'Что входит',steps:[["Подготовка","Обсуждаем идею и желаемый результат, подбираем локацию и время съёмки."],["Съёмка","Фотосъёмка автомобиля продолжительностью до 1,5 часа."],["Результат","15 фотографий в авторской цветокоррекции, ретушь выбранных кадров, файлы в полном разрешении и версии для соцсетей. Передача через онлайн-галерею."]]}],
-terms:[{title:'Стоимость',type:'cost',text:'Фотосъёмка — от 6 000 ₽. Итог зависит от задачи, локации, времени и необходимости видео.'},{title:'Срок передачи',text:'Согласуется индивидуально.'}],
-extras:[{title:'Дополнительно',items:['Динамичное видео или Reels','Съёмка автомобиля в движении','Дополнительные фотографии','Выезд по Ленинградской области']}]
+format:[{title:'Формат',hideTitle:true,rows:[
+{icon:'car',label:'Для чего',text:'Личное портфолио, социальные сети, продажа автомобиля, автоклуб или бизнес.'},
+{icon:'plan',label:'Как проходит',text:'Локацию и подачу выбираем под задачу и автомобиль. Съёмку автомобиля в движении согласовываем отдельно.'}
+]}],
+composition:[{title:'Состав',hideTitle:true,steps:[
+["Подготовка","Обсуждение идеи и желаемого результата. Помощь с выбором подходящей локации.","clipboard"],
+["Съёмка","Фотосъёмка продолжительностью до 1,5 часа.","camera"],
+["Результат","15 фотографий в авторской цветокоррекции, ретушь выбранных кадров, файлы в полном разрешении и версии для социальных сетей. Передача через онлайн-галерею.","image"]
+]}],
+terms:[{title:'Цена и сроки',hideTitle:true,rows:[
+{icon:'coins',label:'Стоимость',value:'От 6 000 ₽'},
+{icon:'clock',label:'Длительность',text:'До 1,5 часа.'},
+{icon:'info',label:'От чего зависит цена',text:'От задачи, локации, продолжительности и необходимости видеосъёмки.'}
+]}],
+extras:[{title:'Дополнительно',hideTitle:true,rows:[
+{icon:'car',label:'Съёмка автомобиля в движении'},
+{icon:'video',label:'Динамичное видео или вертикальный ролик'},
+{icon:'image',label:'Дополнительные фотографии'},
+{icon:'location',label:'Выезд по Ленинградской области'}
+]}]
 },
 business:{
 format:[{title:'Формат',hideTitle:true,rows:[
@@ -784,7 +818,7 @@ function renderServiceTab(key){
         const row=document.createElement('tr');
         const headingCell=document.createElement('th');
         headingCell.scope='row';
-        if(activeServiceKey==='business'&&iconName){
+        if(['business','boat','auto'].includes(activeServiceKey)&&iconName){
           const stageLabel=document.createElement('span');stageLabel.className='business-stage-heading';
           stageLabel.append(createBusinessIcon(iconName));
           const stageText=document.createElement('span');stageText.textContent=stageName;
@@ -840,7 +874,7 @@ function selectService(key){
   });
   const firstTab=availableTabs.includes('composition')?'composition':availableTabs[0];
   if(firstTab)renderServiceTab(firstTab);
-  dialogPortfolio.textContent=key==='business'?'Примеры бизнес-съёмки':service.portfolioLabel;dialogPortfolio.dataset.portfolioCategory=service.portfolio;dialogCta.textContent=key==='business'?'Обсудить съёмку':service.discussLabel;dialogCta.href=key==='business'?'#contacts':'https://t.me/Tarusov_99';
+  dialogPortfolio.textContent=key==='business'?'Примеры бизнес-съёмки':(['boat','auto'].includes(key)?'Примеры съёмки':service.portfolioLabel);dialogPortfolio.dataset.portfolioCategory=service.portfolio;dialogCta.textContent=(key==='business'||['boat','auto'].includes(key))?'Обсудить съёмку':service.discussLabel;dialogCta.href=key==='business'?'#contacts':'https://t.me/Tarusov_99';
   if(serviceDialog.open)serviceDialog.scrollTop=0;
 }
 
