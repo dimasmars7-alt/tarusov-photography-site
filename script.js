@@ -839,7 +839,7 @@ function renderServiceTab(key){
       section.append(table);
     }
     if(item.rows?.length){
-      const rows=document.createElement('div');rows.className='business-detail-rows';
+      const rows=document.createElement('div');rows.className='business-detail-rows'+(key==='extras'&&['boat','auto'].includes(activeServiceKey)?' business-detail-rows--options-grid':'');
       item.rows.forEach((data)=>{
         const row=document.createElement('div');row.className='business-detail-row';
         if(!data.text&&!data.value)row.classList.add('business-detail-row--compact');
