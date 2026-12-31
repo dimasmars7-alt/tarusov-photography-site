@@ -790,7 +790,13 @@ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v
 studio:'<path d="M4 20h16M6 20V8l6-4 6 4v12M9 11h.01M15 11h.01M10 20v-5h4v5"/>',
 people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/>',
 makeup:'<path d="M7 3v8M4 3v4a3 3 0 0 0 6 0V3M7 10v11M16 3v18M16 3c3 2 4 5 4 8h-4"/>',
-stylist:'<path d="M4 4h16l-2 5H6zM12 9v12M7 21h10M8 4l4 5 4-5"/>'
+stylist:'<path d="M4 4h16l-2 5H6zM12 9v12M7 21h10M8 4l4 5 4-5"/>',
+location:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+car:'<path d="m4 15 1.5-5h13l1.5 5v4H4zM6 10l2-4h8l2 4M7 19v2M17 19v2"/><circle cx="7.5" cy="15.5" r="1"/><circle cx="16.5" cy="15.5" r="1"/>',
+video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',
+drone:'<path d="M12 9v6M9 12h6M5 5l4 4M19 5l-4 4M5 19l4-4M19 19l-4-4"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>',
+boat:'<path d="m3 16 2-1h14l2 1-3 4H7zM5 15l2-8h8l3 8M9 7V4h4l2 3M6 21c1.5-1 2.5-1 4 0s2.5 1 4 0 2.5-1 4 0"/>',
+edit:'<path d="m4 16-.8 4.8L8 20l11-11-4-4zM13.5 6.5l4 4"/>'
 };
 function createBusinessIcon(name){
   const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
