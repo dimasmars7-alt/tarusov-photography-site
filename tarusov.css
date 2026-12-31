@@ -2407,3 +2407,96 @@ button,a{-webkit-tap-highlight-color:transparent}
   .service-dialog .dialog-stage-table th,
   .service-dialog .dialog-stage-table td{padding-top:7px;padding-bottom:7px}
 }
+
+
+/* Business service window rows with unified TARUSOV outline icons. */
+.service-dialog[data-active-service="business"] .business-detail-rows{
+  display:grid;
+  width:100%;
+  border-top:1px solid rgba(244,241,234,.16);
+}
+.service-dialog[data-active-service="business"] .business-detail-row{
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr);
+  align-items:start;
+  gap:10px;
+  padding:8px 0;
+  border-bottom:1px solid rgba(244,241,234,.16);
+}
+.service-dialog[data-active-service="business"] .business-detail-row>svg,
+.service-dialog[data-active-service="business"] .business-stage-heading svg{
+  width:19px;
+  height:19px;
+  flex:none;
+  fill:none;
+  stroke:#ed7a42;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.service-dialog[data-active-service="business"] .business-detail-copy{
+  display:grid;
+  grid-template-columns:minmax(104px,132px) minmax(0,1fr);
+  gap:8px;
+  align-items:start;
+  min-width:0;
+}
+.service-dialog[data-active-service="business"] .business-detail-label{
+  color:#e8794e;
+  font:700 12px/1.38 var(--font-body);
+}
+.service-dialog[data-active-service="business"] .business-detail-copy p,
+.service-dialog[data-active-service="business"] .business-detail-value{
+  margin:0;
+  color:#d7d9d4;
+  font:400 12px/1.42 var(--font-head);
+  overflow-wrap:anywhere;
+}
+.service-dialog[data-active-service="business"] .business-detail-value{
+  color:#ff7829;
+  font:700 14px/1.35 var(--font-body);
+  white-space:nowrap;
+}
+.service-dialog[data-active-service="business"] .business-detail-note{
+  margin:9px 0 0;
+  color:#aeb8ba;
+  font:400 11px/1.4 var(--font-head);
+}
+.service-dialog[data-active-service="business"] .business-stage-heading{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+.service-dialog[data-active-service="business"] .business-stage-heading svg{
+  width:18px;
+  height:18px;
+}
+@media(max-width:850px){
+  .service-dialog[data-active-service="business"] .dialog-content{overflow-x:hidden}
+  .service-dialog[data-active-service="business"] .dialog-tabs{
+    display:flex;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-inline:contain;
+    scroll-snap-type:x proximity;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(232,121,78,.55) transparent;
+    padding-bottom:3px;
+  }
+  .service-dialog[data-active-service="business"] .dialog-tab{
+    flex:0 0 auto;
+    min-width:94px;
+    scroll-snap-align:start;
+  }
+  .service-dialog[data-active-service="business"] .business-detail-row{gap:9px;padding:8px 0}
+  .service-dialog[data-active-service="business"] .business-detail-copy{display:block}
+  .service-dialog[data-active-service="business"] .business-detail-label{display:block;margin-bottom:2px}
+  .service-dialog[data-active-service="business"] .business-detail-copy p{font-size:12px}
+  .service-dialog[data-active-service="business"] .dialog-stage-table th{padding-top:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .service-dialog[data-active-service="business"] .dialog-tab{scroll-behavior:auto}
+}
