@@ -842,6 +842,7 @@ function renderServiceTab(key){
       const rows=document.createElement('div');rows.className='business-detail-rows';
       item.rows.forEach((data)=>{
         const row=document.createElement('div');row.className='business-detail-row';
+        if(!data.text&&!data.value)row.classList.add('business-detail-row--compact');
         row.append(createBusinessIcon(data.icon));
         const copy=document.createElement('div');copy.className='business-detail-copy';
         const label=document.createElement('strong');label.className='business-detail-label';label.textContent=data.label;copy.append(label);
