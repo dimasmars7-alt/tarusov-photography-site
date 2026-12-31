@@ -3091,3 +3091,46 @@ button,a{-webkit-tap-highlight-color:transparent}
     margin:0;
   }
 }
+
+
+/* Keep the portrait source image recognizable in the wide contact dialog. */
+@media(min-width:851px){
+  .contact-dialog-photo{
+    right:auto;
+    width:58%;
+  }
+  .contact-dialog-photo img{
+    object-fit:contain;
+    object-position:left center;
+  }
+  .contact-dialog-shell::after{
+    background:
+      linear-gradient(90deg,rgba(4,11,15,.02) 0%,rgba(4,11,15,.06) 38%,rgba(4,11,15,.68) 53%,rgba(5,13,18,.97) 76%,rgba(5,13,18,.99) 100%),
+      linear-gradient(0deg,rgba(3,9,13,.28),transparent 42%);
+  }
+}
+@media(max-width:850px){
+  .contact-dialog-photo{
+    right:0;
+    bottom:auto;
+    width:100%;
+  }
+}
+@media(max-width:420px){
+  .contact-dialog-photo{
+    --contact-photo-height:min(125vw,56svh);
+    height:var(--contact-photo-height);
+    min-height:0;
+    max-height:none;
+  }
+  .contact-dialog-photo img{
+    object-fit:cover;
+    object-position:center 50%;
+  }
+  .contact-dialog-content{
+    margin-top:calc(var(--contact-photo-height) + 10px);
+  }
+  .contact-dialog-shell::after{
+    background:linear-gradient(180deg,rgba(4,11,15,.02) 0%,rgba(4,11,15,.07) 28%,rgba(5,13,18,.86) 47%,#071116 59%,#071116 100%);
+  }
+}
