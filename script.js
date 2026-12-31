@@ -164,7 +164,7 @@ const services = {
   auto: {
     group: 'tech', label: 'Автомобильная съёмка', price: 'от 6 000 ₽',
     summary: 'Фотосъёмка автомобиля для портфолио, соцсетей, продажи, автоклуба или бизнеса. Помогаю выбрать локацию и подачу.',
-    portfolio: 'auto', portfolioLabel: 'Посмотреть съёмку автомобиля', discussLabel: 'Обсудить съёмку автомобиля',
+    portfolio: 'auto', portfolioLabel: 'Примеры автомобильной съёмки', discussLabel: 'Обсудить съёмку автомобиля',
     image: portfolio.auto.photos[0],
     details: [
       { title: 'Что входит', items: [
