@@ -923,11 +923,11 @@ footer#contacts nav a{font-size:13px;font-weight:600}
 .contact-dialog-logo{
   position:absolute;
   z-index:3;
-  top:28px;
-  left:38px;
+  top:18px;
+  left:22px;
   display:block;
-  width:176px;
-  height:68px;
+  width:112px;
+  height:44px;
 }
 .contact-dialog-logo img{
   display:block;
@@ -1091,10 +1091,10 @@ html.contact-modal-open,body.contact-modal-open{overflow:hidden}
     background:linear-gradient(180deg,rgba(4,11,15,.02) 0%,rgba(4,11,15,.03) 19%,rgba(4,11,15,.42) 34%,rgba(5,13,18,.95) 48%,#071116 58%,#071116 100%);
   }
   .contact-dialog-logo{
-    top:20px;
-    left:22px;
-    width:142px;
-    height:56px;
+    top:16px;
+    left:18px;
+    width:104px;
+    height:40px;
   }
   .contact-dialog-close{top:14px;right:14px;width:44px;height:44px}
   .contact-dialog-content{
@@ -1131,7 +1131,7 @@ html.contact-modal-open,body.contact-modal-open{overflow:hidden}
   .contact-dialog-shell::after{
     background:linear-gradient(180deg,rgba(4,11,15,.03) 0%,rgba(4,11,15,.08) 17%,rgba(4,11,15,.48) 31%,rgba(5,13,18,.97) 45%,#071116 57%,#071116 100%);
   }
-  .contact-dialog-logo{top:max(18px,env(safe-area-inset-top));left:18px;width:128px;height:52px}
+  .contact-dialog-logo{top:max(14px,env(safe-area-inset-top));left:14px;width:96px;height:38px}
   .contact-dialog-close{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px}
   .contact-dialog-content{
     margin-top:clamp(218px,31svh,280px);
