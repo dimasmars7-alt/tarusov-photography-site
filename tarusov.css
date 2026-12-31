@@ -2375,36 +2375,35 @@ button,a{-webkit-tap-highlight-color:transparent}
   }
 }
 
-/* Keep longer service terms readable in the desktop dialog without overlap. */
+
+/* Desktop service dialogs use seven content tracks. Keep the close control out of flow. */
 @media(min-width:851px){
   .service-dialog .dialog-content{
-    display:flex;
-    flex-direction:column;
-    align-items:stretch;
-    justify-content:flex-start;
-    gap:8px;
-    overflow-x:hidden;
-    overflow-y:auto;
-    overscroll-behavior:contain;
-    scrollbar-width:thin;
-    scrollbar-color:rgba(217,181,140,.42) transparent;
+    display:grid;
+    grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto;
+    align-content:stretch;
+    overflow:hidden;
+    padding-top:16px;
+    padding-bottom:16px;
+    gap:6px;
   }
-  .service-dialog .dialog-content>*{flex:0 0 auto}
+  .service-dialog .dialog-close{
+    position:absolute;
+    top:12px;
+    right:12px;
+    margin:0;
+  }
   .service-dialog .dialog-details{
-    flex:1 0 auto;
     min-height:0;
-    overflow:visible;
-    margin:4px 0 0;
+    max-height:none;
+    overflow:hidden;
+    margin:0;
+    padding:2px 2px 2px 0;
   }
+  .service-dialog .dialog-detail{padding:0}
+  .service-dialog .dialog-detail h3{margin-bottom:4px}
+  .service-dialog .dialog-detail-list{gap:4px 12px}
+  .service-dialog .dialog-detail-list li{line-height:1.32}
   .service-dialog .dialog-stage-table th,
-  .service-dialog .dialog-stage-table td{padding-top:8px;padding-bottom:8px}
-  .service-dialog .dialog-actions{
-    position:sticky;
-    bottom:0;
-    z-index:3;
-    margin-top:auto;
-    background:linear-gradient(180deg,rgba(13,23,29,.92),#0d171d 28%);
-    padding-top:10px;
-    padding-bottom:2px;
-  }
+  .service-dialog .dialog-stage-table td{padding-top:7px;padding-bottom:7px}
 }
