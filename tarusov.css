@@ -851,10 +851,10 @@ footer#contacts nav a{font-size:13px;font-weight:600}
 
 /* Contact discussion modal with full-image background and readable contact rows. */
 .contact-dialog{
-  width:min(1240px,calc(100vw - 56px));
-  height:min(650px,calc(100dvh - 60px));
+  width:min(1080px,calc(100vw - 48px));
+  height:min(560px,calc(100dvh - 48px));
   max-width:none;
-  max-height:calc(100dvh - 60px);
+  max-height:calc(100dvh - 48px);
   padding:0;
   overflow:hidden;
   border:1px solid rgba(217,181,140,.42);
