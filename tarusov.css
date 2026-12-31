@@ -900,6 +900,8 @@ footer#contacts nav a{font-size:13px;font-weight:600}
   object-fit:contain;
   object-position:left center;
   opacity:1;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 72%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 72%,transparent 100%);
 }
 .contact-dialog-shell::before{
   position:absolute;
@@ -1078,7 +1080,13 @@ html.contact-modal-open,body.contact-modal-open{overflow:hidden}
   }
   .contact-dialog-shell::before{display:none}
   .contact-dialog-photo{height:40%;min-height:220px}
-  .contact-dialog-photo img{width:100%;object-fit:contain;object-position:center center}
+  .contact-dialog-photo img{
+    width:100%;
+    object-fit:contain;
+    object-position:center center;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%);
+  }
   .contact-dialog-shell::after{
     background:linear-gradient(180deg,rgba(4,11,15,.02) 0%,rgba(4,11,15,.03) 19%,rgba(4,11,15,.42) 34%,rgba(5,13,18,.95) 48%,#071116 58%,#071116 100%);
   }
