@@ -883,23 +883,22 @@ footer#contacts nav a{font-size:13px;font-weight:600}
   overflow:hidden;
   background:#071116;
 }
-.contact-dialog-photo::before{
-  position:absolute;
-  inset:-26px;
-  content:"";
-  background:url("assets/contact-boat-camera-expanded.svg?v=112") center/cover no-repeat;
-  filter:blur(20px) brightness(.46) saturate(.82);
-  transform:scale(1.05);
-}
 .contact-dialog-photo img{
-  position:relative;
-  z-index:1;
   display:block;
   width:100%;
   height:100%;
-  object-fit:contain;
-  object-position:left center;
+  object-fit:cover;
+  object-position:center center;
   opacity:.92;
+}
+.contact-dialog-shell::before{
+  position:absolute;
+  inset:0 0 0 40%;
+  z-index:1;
+  content:"";
+  pointer-events:none;
+  backdrop-filter:blur(18px);
+  background:linear-gradient(90deg,rgba(5,13,18,.10) 0%,rgba(5,13,18,.38) 42%,rgba(5,13,18,.62) 100%);
 }
 .contact-dialog-shell::after{
   position:absolute;
@@ -907,9 +906,7 @@ footer#contacts nav a{font-size:13px;font-weight:600}
   z-index:1;
   content:"";
   pointer-events:none;
-  background:
-    linear-gradient(90deg,rgba(4,11,15,.04) 0%,rgba(4,11,15,.12) 34%,rgba(4,11,15,.48) 50%,rgba(5,13,18,.68) 74%,rgba(5,13,18,.74) 100%),
-    linear-gradient(0deg,rgba(3,9,13,.44),rgba(3,9,13,.12) 42%,rgba(3,9,13,.28));
+  background:linear-gradient(0deg,rgba(3,9,13,.34),rgba(3,9,13,.04) 42%,rgba(3,9,13,.18));
 }
 .contact-dialog-logo{
   position:absolute;
