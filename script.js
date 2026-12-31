@@ -687,10 +687,27 @@ terms:[{title:'Стоимость',type:'cost',text:'Фотосъёмка — о
 extras:[{title:'Дополнительно',items:['Динамичное видео или Reels','Съёмка автомобиля в движении','Дополнительные фотографии','Выезд по Ленинградской области']}]
 },
 business:{
-format:[{title:'Формат',items:['Контент для компаний, брендов, экспертов и предпринимателей','Съёмка для соцсетей, сайта, рекламы, презентаций и карточек товаров или услуг']}],
-composition:[{title:'Что входит',steps:[["Подготовка","Обсуждаем задачу, аудиторию и площадки. Готовим идею, визуальное направление, референсы и план съёмки."],["Съёмка","Фото- и/или видеосъёмка компании, продукта, команды или рабочего процесса. Состав и длительность согласуем под задачу."],["Результат","Обработанные фотографии и, если видео входит в заказ, смонтированные материалы. Готовим файлы под площадки и передаём через онлайн-галерею."]]}],
-terms:[{title:'Стоимость и сроки',type:'cost',items:['Стоимость — от 15 000 ₽','Срок готовности — 7–14 дней','Цена зависит от длительности, объёма фото и видео, сложности монтажа и состава команды','Предоплата для бронирования даты — 30%']}],
-extras:[{title:'Дополнительные расходы',items:['Аренда студии при необходимости','Услуги моделей, визажиста и стилиста при необходимости']}]
+format:[{title:'Формат',hideTitle:true,rows:[
+{icon:'briefcase',label:'Для чего',text:'Контент для компаний, брендов, экспертов и предпринимателей. Для социальных сетей, сайта, рекламы, презентаций и карточек товаров или услуг.'},
+{icon:'plan',label:'Как проходит',text:'До съёмки обсуждаем задачу, аудиторию и площадки. Затем подбираем визуальное направление, локацию и план кадров.'}
+]}],
+composition:[{title:'Что входит',hideTitle:true,steps:[
+["Подготовка","Обсуждение задачи и аудитории. Разработка идеи и визуального направления, подготовка референсов и плана съёмки.","clipboard"],
+["Съёмка","Профессиональная фото- и/или видеосъёмка компании, продукта, команды или рабочего процесса.","camera"],
+["Результат","Обработанные фотографии и, если видео входит в заказ, смонтированные видеоматериалы. Подготовка под согласованные площадки и передача через онлайн-галерею.","image"]
+]}],
+terms:[{title:'Цена и сроки',hideTitle:true,rows:[
+{icon:'coins',label:'Стоимость',value:'От 15 000 ₽'},
+{icon:'clock',label:'Срок готовности',text:'7–14 дней.'},
+{icon:'info',label:'От чего зависит стоимость',text:'От длительности съёмки, количества фотографий и видео, сложности монтажа и состава команды.'},
+{icon:'calendar',label:'Бронирование',text:'Для бронирования даты требуется предоплата 30%.'}
+]}],
+extras:[{title:'Дополнительно',hideTitle:true,rows:[
+{icon:'studio',label:'Аренда студии',text:'Оплачивается отдельно при необходимости.'},
+{icon:'people',label:'Услуги моделей',text:'Оплачиваются отдельно при необходимости.'},
+{icon:'makeup',label:'Услуги визажиста',text:'Оплачиваются отдельно при необходимости.'},
+{icon:'stylist',label:'Услуги стилиста',text:'Оплачиваются отдельно при необходимости.'}
+]}]
 },
 report:{
 format:[{title:'Формат',items:['Концерты и выступления, конференции и деловые мероприятия','Презентации, открытия, корпоративные и частные события','Спортивные соревнования, производство и рабочие процессы']}],
@@ -726,6 +743,27 @@ const serviceGroups = {
   portraits: { title: 'Портреты', items: ['studio', 'walk'] }
 };
 
+const businessIconMarkup={
+briefcase:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/>',
+plan:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M8 10h8M8 14h8M8 18h5"/>',
+clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8 10h8M8 14h8M8 18h4"/>',
+camera:'<path d="M3 8a2 2 0 0 1 2-2h3l1.5-2h4L15 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>',
+image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 3-4 5 6"/>',
+coins:'<ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v4c0 1.7 2.7 3 6 3 1.2 0 2.4-.2 3.4-.5M3 10v4c0 1.7 2.7 3 6 3M3 14v4c0 1.7 2.7 3 6 3"/><circle cx="17" cy="15" r="4"/><path d="M17 12.5v5M15.5 14h3"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>',
+studio:'<path d="M4 20h16M6 20V8l6-4 6 4v12M9 11h.01M15 11h.01M10 20v-5h4v5"/>',
+people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/>',
+makeup:'<path d="M7 3v8M4 3v4a3 3 0 0 0 6 0V3M7 10v11M16 3v18M16 3c3 2 4 5 4 8h-4"/>',
+stylist:'<path d="M4 4h16l-2 5H6zM12 9v12M7 21h10M8 4l4 5 4-5"/>'
+};
+function createBusinessIcon(name){
+  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.setAttribute('focusable','false');
+  icon.innerHTML=businessIconMarkup[name]||businessIconMarkup.info;
+  return icon;
+}
 const serviceTabLabels={format:'Формат',composition:'Состав',terms:'Цена и сроки',extras:'Дополнительно'};
 let activeServiceKey=null;
 function renderServiceTab(key){
@@ -736,17 +774,22 @@ function renderServiceTab(key){
   dialogDescription.setAttribute('aria-labelledby',activeTab?.id||'');
   dialogDescription.replaceChildren(...sections.map((item)=>{
     const section=document.createElement('section');section.className=item.type==='cost'?'dialog-detail dialog-detail-cost':'dialog-detail';
-    const heading=document.createElement('h3');heading.textContent=item.title;section.append(heading);
+    if(!item.hideTitle){const heading=document.createElement('h3');heading.textContent=item.title;section.append(heading)}
     if(item.steps?.length){
       const table=document.createElement('table');
       table.className='dialog-stage-table';
       table.setAttribute('aria-label','Этапы съёмки');
       const body=document.createElement('tbody');
-      item.steps.forEach(([stageName,description])=>{
+      item.steps.forEach(([stageName,description,iconName])=>{
         const row=document.createElement('tr');
         const headingCell=document.createElement('th');
         headingCell.scope='row';
-        headingCell.textContent=stageName;
+        if(activeServiceKey==='business'&&iconName){
+          const stageLabel=document.createElement('span');stageLabel.className='business-stage-heading';
+          stageLabel.append(createBusinessIcon(iconName));
+          const stageText=document.createElement('span');stageText.textContent=stageName;
+          stageLabel.append(stageText);headingCell.append(stageLabel);
+        }else headingCell.textContent=stageName;
         const descriptionCell=document.createElement('td');
         descriptionCell.textContent=description;
         row.append(headingCell,descriptionCell);
@@ -755,6 +798,20 @@ function renderServiceTab(key){
       table.append(body);
       section.append(table);
     }
+    if(item.rows?.length){
+      const rows=document.createElement('div');rows.className='business-detail-rows';
+      item.rows.forEach((data)=>{
+        const row=document.createElement('div');row.className='business-detail-row';
+        row.append(createBusinessIcon(data.icon));
+        const copy=document.createElement('div');copy.className='business-detail-copy';
+        const label=document.createElement('strong');label.className='business-detail-label';label.textContent=data.label;copy.append(label);
+        if(data.value){const value=document.createElement('strong');value.className='business-detail-value';value.textContent=data.value;copy.append(value)}
+        else if(data.text){const text=document.createElement('p');text.textContent=data.text;copy.append(text)}
+        row.append(copy);rows.append(row);
+      });
+      section.append(rows);
+      if(item.note){const note=document.createElement('p');note.className='business-detail-note';note.textContent=item.note;section.append(note)}
+    }
     if(item.items){const list=document.createElement('ul');list.className='dialog-detail-list';item.items.forEach((text)=>{const li=document.createElement('li');li.textContent=text;list.append(li)});section.append(list)}
     if(item.text){const paragraph=document.createElement('p');paragraph.textContent=item.text;section.append(paragraph)}
     return section;
@@ -762,6 +819,8 @@ function renderServiceTab(key){
 }
 function selectService(key){
   const service=services[key];if(!service)return;activeServiceKey=key;
+  serviceDialog.dataset.activeService=key;
+  if(key==='business')dialogTitle.textContent='Фото и видео для бизнеса';
   dialogOptions.querySelectorAll('.dialog-option').forEach((button)=>{const selected=button.dataset.service===key;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected))});
   dialogImage.src=service.image.src;dialogImage.alt=service.image.alt;dialogIntro.textContent=service.summary;
   dialogTabs.replaceChildren();
@@ -781,7 +840,7 @@ function selectService(key){
   });
   const firstTab=availableTabs.includes('composition')?'composition':availableTabs[0];
   if(firstTab)renderServiceTab(firstTab);
-  dialogPortfolio.textContent=service.portfolioLabel;dialogPortfolio.dataset.portfolioCategory=service.portfolio;dialogCta.textContent=service.discussLabel;
+  dialogPortfolio.textContent=key==='business'?'Примеры бизнес-съёмки':service.portfolioLabel;dialogPortfolio.dataset.portfolioCategory=service.portfolio;dialogCta.textContent=key==='business'?'Обсудить съёмку':service.discussLabel;dialogCta.href=key==='business'?'#contacts':'https://t.me/Tarusov_99';
   if(serviceDialog.open)serviceDialog.scrollTop=0;
 }
 
