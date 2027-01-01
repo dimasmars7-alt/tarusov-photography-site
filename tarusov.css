@@ -3163,3 +3163,45 @@ button,a{-webkit-tap-highlight-color:transparent}
     background:linear-gradient(180deg,rgba(4,11,15,.02) 0%,rgba(4,11,15,.07) 28%,rgba(5,13,18,.86) 47%,#071116 59%,#071116 100%);
   }
 }
+
+/* Mobile-first QA layer: preserve desktop layout while tightening phone and tablet behavior. */
+@media (max-width: 767px) {
+  html { scroll-padding-top: 68px; }
+  body { overflow-x: clip; }
+  .site-header { min-height: 60px; padding-inline: 16px; }
+  .brand-logo-header { max-width: 58px; height: 44px; }
+  .menu-toggle { min-width: 44px; min-height: 44px; }
+  .section-shell { padding-inline: 18px; }
+  .hero { min-height: min(760px, calc(100svh - 60px)); }
+  .hero-copy { width: min(100% - 36px, 560px); padding: 92px 0 42px; }
+  .hero h1 { font-size: clamp(42px, 13vw, 72px); }
+  .hero h2 { font-size: clamp(25px, 7vw, 38px); }
+  .hero p { font-size: 15px; line-height: 1.55; }
+  .hero-actions { flex-wrap: wrap; gap: 10px; }
+  .hero-action { min-height: 48px; }
+  .directions, .portfolio, .services, .process, .about { padding-block: 52px; }
+  .section-shell h2 { font-size: clamp(25px, 7vw, 36px); line-height: 1.2; }
+  .portfolio-track, .portfolio-gallery, .portfolio-grid { max-width: 100%; }
+  .portfolio img { max-width: 100%; height: auto; }
+  .service-carousel, .services-track { max-width: 100%; }
+  .service-card { min-width: min(84vw, 360px); }
+  .service-card img { max-width: 100%; }
+  .service-dialog, .contact-dialog { width: calc(100vw - 16px); max-width: none; max-height: calc(100dvh - 16px); }
+  .service-dialog { overflow-y: auto; overscroll-behavior: contain; }
+  .service-dialog .dialog-content { min-width: 0; overflow-x: hidden; }
+  .dialog-tabs { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+  .dialog-tab, .service-dialog button, .contact-dialog a { min-height: 44px; }
+  .contact-dialog-email { overflow-wrap: anywhere; white-space: normal; }
+  footer { padding: 36px 18px calc(28px + env(safe-area-inset-bottom)); }
+  .footer-contact-links { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .footer-contact-email { overflow-wrap: anywhere; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #e8794e; outline-offset: 3px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .section-shell { padding-inline: 28px; }
+  .hero-copy { width: min(54vw, 620px); }
+  .service-dialog { width: min(94vw, 980px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
