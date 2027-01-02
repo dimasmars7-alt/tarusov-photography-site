@@ -3693,3 +3693,22 @@ button,a{-webkit-tap-highlight-color:transparent}
     border-left: 0 !important;
   }
 }
+
+
+/* Replace the pale mobile timeline rail with short warm transition marks. */
+@media (max-width: 850px) {
+  .process-steps::before {
+    display: none !important;
+  }
+  .process-steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    bottom: 2px;
+    display: block;
+    width: 2px;
+    height: 8px;
+    border-radius: 2px;
+    background: rgba(232, 106, 46, .72);
+  }
+}
