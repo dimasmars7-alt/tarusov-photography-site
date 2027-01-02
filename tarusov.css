@@ -4343,3 +4343,59 @@ button,a{-webkit-tap-highlight-color:transparent}
     grid-column: 1 / -1;
   }
 }
+
+
+/* Mobile footer layout with only the primary contact methods */
+@media (max-width: 850px) {
+  footer#contacts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 18px calc(16px + env(safe-area-inset-bottom));
+  }
+  footer#contacts .footer-contact-links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  footer#contacts .footer-contact-links .footer-contact-link {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 18px;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 2px;
+    border: 0;
+    border-bottom: 1px solid rgba(217,181,140,.13);
+    border-radius: 0;
+    background: transparent;
+  }
+  footer#contacts .footer-contact-link-email .footer-contact-copy {
+    white-space: nowrap;
+    font-size: clamp(10px, 3.2vw, 12px);
+    letter-spacing: -.035em;
+  }
+  footer#contacts nav {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    overflow: visible;
+  }
+  footer#contacts nav a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 851px) and (max-width: 1180px) {
+  footer#contacts {
+    grid-template-columns: minmax(110px, .48fr) minmax(360px, 1.35fr) minmax(250px, .9fr);
+    gap: 14px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
