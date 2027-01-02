@@ -3529,3 +3529,14 @@ button,a{-webkit-tap-highlight-color:transparent}
     filter: brightness(1.1) saturate(1.04);
   }
 }
+
+
+/* Mobile hero: enlarge the boat while keeping its full profile visible. */
+@media (max-width: 850px) {
+  .hero-photo {
+    object-position: 50% 58%;
+    transform: scale(1.42);
+    transform-origin: 65% 58%;
+    filter: brightness(1.12) saturate(1.04);
+  }
+}
