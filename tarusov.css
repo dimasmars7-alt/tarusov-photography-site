@@ -3684,20 +3684,3 @@ button,a{-webkit-tap-highlight-color:transparent}
     display: none;
   }
 }
-
-
-/* Keep mobile process stages clear of the decorative timeline rail. */
-@media (max-width: 850px) {
-  .process-steps::before,
-  .process-steps li::before {
-    display: none !important;
-    content: none !important;
-  }
-  .process-steps {
-    padding-left: 0 !important;
-  }
-  .process-steps li {
-    padding-left: 0 !important;
-    border-left: 0 !important;
-  }
-}
