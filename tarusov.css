@@ -4189,3 +4189,24 @@ button,a{-webkit-tap-highlight-color:transparent}
     position: static;
   }
 }
+
+
+/* Reserve a scrollable details area above the mobile service actions. */
+@media (max-width: 850px) {
+  .service-dialog .dialog-details {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .service-dialog .dialog-details::-webkit-scrollbar {
+    display: none;
+  }
+  .service-dialog .dialog-actions {
+    position: relative;
+    z-index: 1;
+    background: #07141b;
+  }
+}
