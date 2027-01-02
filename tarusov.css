@@ -3560,3 +3560,9 @@ button,a{-webkit-tap-highlight-color:transparent}
     transform-origin: 75% 58% !important;
   }
 }
+
+
+/* Mobile hero: leave breathing room beyond the boat's right edge. */
+@media (max-width: 850px) {
+  .hero-photo { transform-origin: 95% 58% !important; }
+}
