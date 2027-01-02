@@ -3712,3 +3712,12 @@ button,a{-webkit-tap-highlight-color:transparent}
     background: rgba(232, 106, 46, .72);
   }
 }
+
+
+/* Make the mobile step connectors readable while keeping them segmented. */
+@media (max-width: 850px) {
+  .process-steps li:not(:last-child)::after {
+    height: 16px;
+    background: rgba(217, 181, 140, .74);
+  }
+}
