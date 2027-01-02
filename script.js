@@ -891,6 +891,7 @@ const mobileServiceCopy=document.querySelector('#dialog-mobile-copy');
 function renderMobileServiceCopy(key){
   if(!mobileServiceCopy)return;
   mobileServiceCopy.replaceChildren();
+  mobileServiceCopy.scrollTop=0;
   const data=serviceTabContent[key]||{};
   const addBlock=(title,lines)=>{
     const clean=(lines||[]).map((line)=>String(line||'').trim()).filter(Boolean);
