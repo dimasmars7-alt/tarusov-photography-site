@@ -3828,3 +3828,29 @@ button,a{-webkit-tap-highlight-color:transparent}
   .footer-contact-links .footer-contact-link,
   .footer-contact-arrow{transition:none}
 }
+
+
+/* Keep every contact method readable in one consistent vertical list. */
+.footer-contact-links{
+  grid-template-columns:minmax(0,1fr);
+  gap:4px;
+}
+.footer-contact-links .footer-contact-link{
+  min-height:44px;
+  grid-template-columns:24px minmax(0,1fr) 18px;
+  padding:7px 10px;
+}
+.footer-contact-link-email .footer-contact-copy{
+  font-size:12px;
+}
+@media(max-width:850px){
+  .footer-contact-links{gap:5px}
+  .footer-contact-links .footer-contact-link{
+    min-height:48px;
+    grid-template-columns:26px minmax(0,1fr) 18px;
+    padding:8px 10px;
+  }
+  .footer-contact-link-email .footer-contact-copy{
+    font-size:clamp(10px,3.2vw,13px);
+  }
+}
