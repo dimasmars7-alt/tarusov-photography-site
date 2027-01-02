@@ -4241,3 +4241,90 @@ button,a{-webkit-tap-highlight-color:transparent}
   .service-dialog .dialog-mobile-section p { margin: 0; color: #d9dad6; font: 400 13px/1.48 var(--font-head); }
   .service-dialog .dialog-actions { flex: 0 0 auto; }
 }
+
+
+/* Compact desktop footer and final contact strip */
+@media (min-width: 851px) {
+  .about-cta.section-shell {
+    min-height: 118px;
+    padding: 18px 20px;
+  }
+  .about-cta-button {
+    min-height: 52px;
+    padding: 13px 26px;
+  }
+  footer#contacts {
+    min-height: 0;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    gap: clamp(16px, 2vw, 28px);
+  }
+  footer#contacts .footer-logo-window {
+    width: 104px;
+    height: 62px;
+  }
+  footer#contacts .footer-logo-window .brand-home-footer,
+  footer#contacts .footer-logo-window .brand-logo-footer {
+    width: 104px;
+    height: 74px;
+  }
+  footer#contacts .footer-brand-caption {
+    margin-top: 2px;
+    font-size: 9px;
+  }
+  footer#contacts .footer-contacts h2 {
+    margin: 0 0 6px;
+    font-size: 12px;
+  }
+  footer#contacts .footer-contact-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 14px;
+  }
+  footer#contacts .footer-contact-links .footer-contact-link {
+    min-height: 38px;
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) 14px;
+    gap: 7px;
+    padding: 4px 2px;
+    border: 0;
+    border-bottom: 1px solid rgba(217,181,140,.12);
+    border-radius: 0;
+    background: transparent;
+    font-size: 12px;
+  }
+  footer#contacts .footer-contact-links .footer-contact-link-email {
+    grid-column: auto;
+  }
+  footer#contacts nav {
+    gap: 10px 16px;
+  }
+  footer#contacts nav a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .about-cta.section-shell {
+    min-height: 104px;
+    padding: 16px 20px;
+    margin: 0;
+  }
+  .about-cta-button {
+    min-height: 48px;
+    padding: 12px 20px;
+  }
+  footer#contacts {
+    gap: 8px;
+    padding-top: 12px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+  footer#contacts .footer-contacts {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  footer#contacts .footer-contacts h2 {
+    margin-bottom: 6px;
+  }
+  footer#contacts .footer-contact-links {
+    gap: 4px;
+  }
+}
