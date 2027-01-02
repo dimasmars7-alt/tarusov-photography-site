@@ -3462,3 +3462,39 @@ button,a{-webkit-tap-highlight-color:transparent}
   .hero-photo { object-position: right bottom; }
   .hero-copy { margin-left: 16px; margin-right: 16px; }
 }
+
+
+/* Mobile cover balance: keep calls to action on the left and reveal the boat on the right. */
+@media (max-width: 850px) {
+  .hero:before {
+    background:
+      linear-gradient(90deg, rgba(4, 14, 20, .92) 0%, rgba(4, 14, 20, .68) 34%, rgba(4, 14, 20, .2) 67%, rgba(4, 14, 20, .04) 100%),
+      linear-gradient(180deg, rgba(4, 14, 20, .34) 0%, rgba(4, 14, 20, .02) 52%, rgba(4, 14, 20, .22) 100%);
+  }
+  .hero-photo {
+    object-fit: contain;
+    object-position: right bottom;
+    filter: brightness(1.08) saturate(.98);
+  }
+  .hero-copy {
+    width: min(74vw, 300px);
+    max-width: min(74vw, 300px);
+    margin-left: max(16px, env(safe-area-inset-left));
+    margin-right: 0;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 9.5vw, 42px);
+    letter-spacing: .085em;
+  }
+  .hero h2 { font-size: clamp(20px, 5.7vw, 25px); }
+  .hero-actions {
+    width: min(100%, 245px);
+    max-width: 245px;
+  }
+  .hero-action { padding-inline: 10px; font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .hero-copy { width: min(76vw, 270px); max-width: min(76vw, 270px); }
+  .hero h1 { font-size: clamp(30px, 9vw, 34px); }
+  .hero-actions { max-width: 230px; }
+}
