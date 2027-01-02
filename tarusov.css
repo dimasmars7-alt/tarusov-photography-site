@@ -3379,3 +3379,86 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion: reduce) {
   .mobile-menu a { transition: none; }
 }
+
+
+/* Mobile home cover: logo-only overlay and a full, uncropped boat image. */
+@media (max-width: 850px) {
+  .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    height: calc(58px + env(safe-area-inset-top));
+    min-height: calc(58px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-left)) 0;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .site-header .menu-toggle {
+    display: none !important;
+  }
+  .brand-home-header {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .brand-mark-viewport {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 48px;
+    height: 44px;
+    overflow: visible;
+  }
+  .brand-logo-header {
+    display: block;
+    width: 46px !important;
+    height: 38px !important;
+    max-width: 46px;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .hero {
+    position: relative;
+    height: min(660px, calc(100svh - 12px));
+    min-height: 540px;
+    overflow: hidden;
+  }
+  .hero-photo {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+  .hero:before {
+    background:
+      linear-gradient(90deg, rgba(4, 14, 20, .84) 0%, rgba(4, 14, 20, .62) 43%, rgba(4, 14, 20, .12) 100%),
+      linear-gradient(180deg, rgba(4, 14, 20, .5) 0%, rgba(4, 14, 20, .08) 48%, rgba(4, 14, 20, .54) 100%);
+  }
+  .hero-copy {
+    width: min(100% - 32px, 430px);
+    max-width: min(100% - 32px, 430px);
+    margin: calc(78px + env(safe-area-inset-top)) 16px 22px;
+    padding: 0 0 24px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 10.5vw, 52px);
+    letter-spacing: .1em;
+  }
+}
+@media (max-width: 420px) {
+  .hero-photo { object-position: right bottom; }
+  .hero-copy { margin-left: 16px; margin-right: 16px; }
+}
