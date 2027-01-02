@@ -3540,3 +3540,14 @@ button,a{-webkit-tap-highlight-color:transparent}
     filter: brightness(1.12) saturate(1.04);
   }
 }
+
+
+/* Mobile hero: make the boat a clearly readable focal subject. */
+@media (max-width: 850px) {
+  .hero-photo {
+    object-position: 50% 58%;
+    transform: scale(1.8) !important;
+    transform-origin: 62% 58% !important;
+    filter: brightness(1.14) saturate(1.04);
+  }
+}
