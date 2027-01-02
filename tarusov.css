@@ -3305,3 +3305,53 @@ button,a{-webkit-tap-highlight-color:transparent}
     border-color: rgba(232, 121, 78, .35);
   }
 }
+
+
+/* Mobile section navigation: swipeable horizontal CTA buttons. */
+@media (max-width: 850px) {
+  .mobile-menu {
+    display: flex !important;
+    flex-flow: row nowrap;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 18px 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    background: #030609;
+    border-bottom: 1px solid rgba(244, 241, 234, .08);
+    touch-action: pan-x;
+  }
+  .mobile-menu::-webkit-scrollbar { display: none; }
+  .mobile-menu a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 126px;
+    min-height: 48px;
+    padding: 10px 15px;
+    border: 1px solid rgba(244, 241, 234, .2);
+    border-radius: 8px;
+    background: rgba(15, 24, 29, .82);
+    color: var(--white);
+    text-align: center;
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 1.2;
+    scroll-snap-align: start;
+  }
+  .mobile-menu a::after {
+    content: none;
+  }
+  .mobile-menu a:active,
+  .mobile-menu a:focus-visible {
+    border-color: #e8794e;
+    background: rgba(232, 121, 78, .14);
+  }
+}
