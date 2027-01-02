@@ -3205,3 +3205,68 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Mobile home cover and below-cover section navigation */
+@media (max-width: 850px) {
+  .site-header {
+    background: #030609 !important;
+    background-color: #030609 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border-bottom: 1px solid rgba(244, 241, 234, .08);
+  }
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .mobile-menu {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 3;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 14px 18px 18px;
+    background: #030609;
+    border-bottom: 1px solid rgba(244, 241, 234, .08);
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+  .mobile-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid rgba(244, 241, 234, .16);
+    border-radius: 10px;
+    color: var(--white);
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.25;
+    background: rgba(15, 24, 29, .72);
+  }
+  .mobile-menu a:active {
+    border-color: var(--accent);
+    background: rgba(232, 121, 78, .14);
+  }
+  #mobile-menu { scroll-margin-top: 68px; }
+  .hero-photo { object-position: 45% 56% !important; }
+}
+@media (max-width: 767px) {
+  .hero {
+    height: min(640px, calc(100svh - 60px));
+    min-height: min(640px, calc(100svh - 60px));
+  }
+}
+@media (min-width: 851px) {
+  .mobile-menu { display: none !important; }
+}
