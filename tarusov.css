@@ -3581,3 +3581,9 @@ button,a{-webkit-tap-highlight-color:transparent}
     filter: brightness(1.12) saturate(1.04) !important;
   }
 }
+
+
+/* Mobile hero: raise the boat nearer to the portfolio action. */
+@media (max-width: 850px) {
+  .hero-photo { height: 44% !important; }
+}
