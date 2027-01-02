@@ -3611,3 +3611,12 @@ button,a{-webkit-tap-highlight-color:transparent}
       linear-gradient(180deg, rgba(4, 14, 20, .20) 0%, rgba(4, 14, 20, .06) 56%, rgba(4, 14, 20, .30) 100%);
   }
 }
+
+
+/* Mobile hero: bring the boat closer to the two calls to action. */
+@media (max-width: 850px) {
+  .hero-photo {
+    transform: scale(1.2) !important;
+    transform-origin: center bottom !important;
+  }
+}
