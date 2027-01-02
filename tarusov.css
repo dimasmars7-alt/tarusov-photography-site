@@ -3667,3 +3667,20 @@ button,a{-webkit-tap-highlight-color:transparent}
     background-repeat: no-repeat;
   }
 }
+
+
+/* Mobile portfolio relies on swipe and counter, so keep the frame area clean. */
+@media (max-width: 850px) {
+  .gallery-stage {
+    padding-bottom: 0 !important;
+  }
+  .gallery-track {
+    inset: 0 !important;
+  }
+  .gallery-arrow {
+    display: none !important;
+  }
+  .swipe-hint span {
+    display: none;
+  }
+}
