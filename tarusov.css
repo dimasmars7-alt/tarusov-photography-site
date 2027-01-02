@@ -4328,3 +4328,18 @@ button,a{-webkit-tap-highlight-color:transparent}
     gap: 4px;
   }
 }
+
+
+/* Give footer contacts enough room and keep email on its own full row */
+@media (min-width: 851px) {
+  footer#contacts {
+    grid-template-columns: minmax(130px, .58fr) minmax(460px, 1.35fr) minmax(320px, .92fr);
+    gap: clamp(16px, 2vw, 28px);
+  }
+  footer#contacts .footer-contact-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  footer#contacts .footer-contact-links .footer-contact-link-email {
+    grid-column: 1 / -1;
+  }
+}
