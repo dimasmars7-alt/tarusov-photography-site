@@ -3721,3 +3721,15 @@ button,a{-webkit-tap-highlight-color:transparent}
     background: rgba(217, 181, 140, .74);
   }
 }
+
+
+/* Connect each mobile timeline point with its own warm segment. */
+@media (max-width: 850px) {
+  .process-steps li:not(:last-child)::after {
+    top: 14px;
+    bottom: -6px;
+    height: auto;
+    border-radius: 2px;
+    background: rgba(232, 106, 46, .56);
+  }
+}
