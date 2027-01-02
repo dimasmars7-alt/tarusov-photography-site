@@ -4171,3 +4171,21 @@ button,a{-webkit-tap-highlight-color:transparent}
     display: inline !important;
   }
 }
+
+
+/* Keep long service content and actions in the same mobile scroll area. */
+@media (max-width: 850px) {
+  .service-dialog .dialog-content {
+    min-height: 0;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .service-dialog .dialog-details {
+    flex: 0 0 auto;
+  }
+  .service-dialog .dialog-actions {
+    flex: 0 0 auto;
+    position: static;
+  }
+}
