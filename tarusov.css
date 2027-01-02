@@ -3893,3 +3893,55 @@ button,a{-webkit-tap-highlight-color:transparent}
     background-color:transparent!important;
   }
 }
+
+
+/* Footer section links use a compact, swipeable row on phones. */
+@media(max-width:850px){
+  footer#contacts nav{
+    display:flex!important;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    align-items:center;
+    width:100%;
+    max-width:100%;
+    gap:8px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:4px 1px 9px;
+    overscroll-behavior-inline:contain;
+    scroll-snap-type:x proximity;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  footer#contacts nav::-webkit-scrollbar{display:none}
+  footer#contacts nav a{
+    flex:0 0 auto;
+    min-height:46px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 15px;
+    border:1px solid rgba(217,181,140,.28);
+    border-radius:9px;
+    color:#eeeae2;
+    background:rgba(14,29,37,.64);
+    box-shadow:0 0 12px rgba(232,106,46,.07);
+    font-size:12px;
+    font-weight:600;
+    white-space:nowrap;
+    scroll-snap-align:start;
+    transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease;
+  }
+  footer#contacts nav a:hover,
+  footer#contacts nav a:focus-visible,
+  footer#contacts nav a:active{
+    color:#fff;
+    border-color:rgba(232,106,46,.78);
+    background:rgba(232,106,46,.12);
+    box-shadow:0 0 17px rgba(232,106,46,.2);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  footer#contacts nav a{transition:none}
+}
