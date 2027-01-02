@@ -3551,3 +3551,12 @@ button,a{-webkit-tap-highlight-color:transparent}
     filter: brightness(1.14) saturate(1.04);
   }
 }
+
+
+/* Mobile hero: keep the full boat in frame after increasing its scale. */
+@media (max-width: 850px) {
+  .hero-photo {
+    transform: scale(1.5) !important;
+    transform-origin: 75% 58% !important;
+  }
+}
