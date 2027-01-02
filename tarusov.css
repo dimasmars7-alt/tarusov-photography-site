@@ -3566,3 +3566,18 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media (max-width: 850px) {
   .hero-photo { transform-origin: 95% 58% !important; }
 }
+
+
+/* Mobile hero: show the complete boat with a wider, left-shifted image crop. */
+@media (max-width: 850px) {
+  .hero-photo {
+    left: -8% !important;
+    right: auto !important;
+    width: 130% !important;
+    height: 38% !important;
+    object-fit: cover !important;
+    object-position: center 58% !important;
+    transform: none !important;
+    filter: brightness(1.12) saturate(1.04) !important;
+  }
+}
