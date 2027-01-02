@@ -3355,3 +3355,27 @@ button,a{-webkit-tap-highlight-color:transparent}
     background: rgba(232, 121, 78, .14);
   }
 }
+
+
+/* Mobile section buttons: restrained TARUSOV orange glow. */
+@media (max-width: 850px) {
+  .mobile-menu a {
+    border-color: rgba(232, 121, 78, .48);
+    box-shadow:
+      0 0 8px rgba(232, 88, 20, .2),
+      inset 0 0 10px rgba(232, 88, 20, .045);
+    transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+  }
+  .mobile-menu a:hover,
+  .mobile-menu a:active,
+  .mobile-menu a:focus-visible {
+    border-color: #ef7a36;
+    box-shadow:
+      0 0 14px rgba(239, 103, 27, .42),
+      0 0 28px rgba(239, 103, 27, .16),
+      inset 0 0 12px rgba(239, 103, 27, .09);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu a { transition: none; }
+}
