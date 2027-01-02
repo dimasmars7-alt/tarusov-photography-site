@@ -893,20 +893,19 @@ function renderMobileServiceCopy(key){
   mobileServiceCopy.replaceChildren();
   mobileServiceCopy.scrollTop=0;
   const data=serviceTabContent[key]||{};
-  const addBlock=(title,lines)=>{
+  const addRow=(title,lines)=>{
     const clean=(lines||[]).map((line)=>String(line||'').trim()).filter(Boolean);
     if(!clean.length)return;
-    const block=document.createElement('section');
-    block.className='dialog-mobile-section';
+    const row=document.createElement('section');
+    row.className='dialog-mobile-row';
     const heading=document.createElement('h3');
     heading.textContent=title;
-    block.append(heading);
     const paragraph=document.createElement('p');
     paragraph.textContent=clean.join(' ');
-    block.append(paragraph);
-    mobileServiceCopy.append(block);
+    row.append(heading,paragraph);
+    mobileServiceCopy.append(row);
   };
-  const flatten=(sections,skipFinalStep=false)=>{
+  const rowsFrom=(sections)=>{
     const lines=[];
     (sections||[]).forEach((item)=>{
       if(item.rows)item.rows.forEach((row)=>{
@@ -915,23 +914,18 @@ function renderMobileServiceCopy(key){
       });
       if(item.items)lines.push(...item.items);
       if(item.text)lines.push(item.text);
-      if(item.steps){
-        const steps=skipFinalStep?item.steps.slice(0,-1):item.steps;
-        steps.forEach(([label,description])=>lines.push(label+': '+description));
-      }
     });
     return lines;
   };
-  const composition=data.composition||[];
-  const steps=composition.flatMap((item)=>item.steps||[]);
-  const included=steps.length?steps.slice(0,-1).map(([label,description])=>label+': '+description):flatten(composition);
-  const result=steps.length?[steps[steps.length-1][1]]:[];
-  addBlock('Формат',flatten(data.format));
-  addBlock('Что входит',included);
-  addBlock('Результат',result);
-  addBlock('Стоимость и сроки',flatten(data.terms));
-  addBlock('Дополнительно',flatten(data.extras));
+  const steps=(data.composition||[]).flatMap((item)=>item.steps||[]);
+  const format=rowsFrom(data.format);
+  const result=steps.length?[steps[steps.length-1][1]]:rowsFrom(data.composition);
+  const costs=rowsFrom(data.terms);
+  addRow('Формат',format);
+  addRow('Результат',result);
+  addRow('Стоимость',costs);
 }
+
 function selectService(key){
   const service=services[key];if(!service)return;activeServiceKey=key;
   serviceDialog.dataset.activeService=key;
