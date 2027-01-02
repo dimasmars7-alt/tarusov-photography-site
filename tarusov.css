@@ -3620,3 +3620,25 @@ button,a{-webkit-tap-highlight-color:transparent}
     transform-origin: center bottom !important;
   }
 }
+
+
+/* Mobile section navigation continues the sunset image into the directions section. */
+@media (max-width: 850px) {
+  .mobile-menu {
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(180deg, rgba(3, 8, 11, .38) 0%, rgba(3, 8, 11, .62) 60%, rgba(3, 8, 11, .94) 100%),
+      url("assets/hero-mobile-sunset.png") center bottom / 100% auto no-repeat,
+      #030609 !important;
+    border-bottom-color: rgba(244, 241, 234, .06);
+  }
+  .directions {
+    background-image:
+      linear-gradient(180deg, rgba(5, 12, 16, .97) 0%, rgba(5, 12, 16, .94) 100%),
+      url("assets/hero-mobile-sunset.png");
+    background-size: cover, 100% auto;
+    background-position: center, center bottom;
+    background-repeat: no-repeat;
+  }
+}
