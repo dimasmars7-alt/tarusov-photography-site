@@ -3520,3 +3520,12 @@ button,a{-webkit-tap-highlight-color:transparent}
       linear-gradient(180deg, rgba(4, 14, 20, .48) 0%, rgba(4, 14, 20, .12) 42%, transparent 64%);
   }
 }
+
+
+/* Place the complete boat nearer the right edge in the mobile cover crop. */
+@media (max-width: 850px) {
+  .hero-photo {
+    object-position: 25% 58%;
+    filter: brightness(1.1) saturate(1.04);
+  }
+}
