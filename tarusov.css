@@ -4210,3 +4210,34 @@ button,a{-webkit-tap-highlight-color:transparent}
     background: #07141b;
   }
 }
+
+
+/* Mobile service dialogs use plain highlighted copy, with the photo kept prominent. */
+.dialog-mobile-copy{display:none}
+@media (max-width: 850px) {
+  .service-dialog .dialog-image {
+    height: clamp(150px, 24svh, 200px);
+    min-height: 150px;
+    max-height: 200px;
+  }
+  .service-dialog .dialog-tabs,
+  .service-dialog .dialog-details { display: none !important; }
+  .service-dialog .dialog-mobile-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 0 8px;
+  }
+  .service-dialog .dialog-mobile-copy::-webkit-scrollbar { display: none; }
+  .service-dialog .dialog-mobile-section { margin: 0; padding: 0 0 10px; border-bottom: 1px solid rgba(217,181,140,.17); }
+  .service-dialog .dialog-mobile-section h3 { margin: 0 0 4px; color: #e8794e; font: 700 12px/1.35 var(--font-body); letter-spacing: .04em; text-transform: uppercase; }
+  .service-dialog .dialog-mobile-section p { margin: 0; color: #d9dad6; font: 400 13px/1.48 var(--font-head); }
+  .service-dialog .dialog-actions { flex: 0 0 auto; }
+}
